@@ -1,0 +1,54 @@
+{
+  "scenario": "reset_peer_downstream",
+  "timestamp_utc": "2026-11-22T19:49:31.145773+00:00",
+  "results_during_failure": [
+    {
+      "http_status": 503,
+      "duration_ms": 39.84,
+      "detail": "{\"detail\":\"Base Oracle temporairement indisponible\"}"
+    },
+    {
+      "http_status": 503,
+      "duration_ms": 137.9,
+      "detail": "{\"detail\":\"Base Oracle temporairement indisponible\"}"
+    },
+    {
+      "http_status": 503,
+      "duration_ms": 364.59,
+      "detail": "{\"detail\":\"Base Oracle temporairement indisponible\"}"
+    },
+    {
+      "http_status": 503,
+      "duration_ms": 55.57,
+      "detail": "{\"detail\":\"Base Oracle temporairement indisponible\"}"
+    },
+    {
+      "http_status": 503,
+      "duration_ms": 61.21,
+      "detail": "{\"detail\":\"Base Oracle temporairement indisponible\"}"
+    }
+  ],
+  "results_after_recovery": [
+    {
+      "http_status": 200,
+      "duration_ms": 270.17,
+      "detail": "[{\"inventory_id\":1,\"product_name\":\"Ordinateur HP\",\"quantity\":45,\"unit_price\":6500.0},{\"inventory_id\":2,\"product_name\":\"Imprimante Canon\",\"quantity\":30,\"unit_price\":1800.0},{\"inventory_id\":3,\"product_name\":\"Ecran Samsung\",\"quantity\":25,\"unit"
+    },
+    {
+      "http_status": 200,
+      "duration_ms": 10.78,
+      "detail": "[{\"inventory_id\":1,\"product_name\":\"Ordinateur HP\",\"quantity\":45,\"unit_price\":6500.0},{\"inventory_id\":2,\"product_name\":\"Imprimante Canon\",\"quantity\":30,\"unit_price\":1800.0},{\"inventory_id\":3,\"product_name\":\"Ecran Samsung\",\"quantity\":25,\"unit"
+    },
+    {
+      "http_status": 200,
+      "duration_ms": 40.98,
+      "detail": "[{\"inventory_id\":1,\"product_name\":\"Ordinateur HP\",\"quantity\":45,\"unit_price\":6500.0},{\"inventory_id\":2,\"product_name\":\"Imprimante Canon\",\"quantity\":30,\"unit_price\":1800.0},{\"inventory_id\":3,\"product_name\":\"Ecran Samsung\",\"quantity\":25,\"unit"
+    }
+  ],
+  "baseline": {
+    "http_status": 200,
+    "duration_ms": 20.02,
+    "detail": "[{\"inventory_id\":1,\"product_name\":\"Ordinateur HP\",\"quantity\":45,\"unit_price\":6500.0},{\"inventory_id\":2,\"product_name\":\"Imprimante Canon\",\"quantity\":30,\"unit_price\":1800.0},{\"inventory_id\":3,\"product_name\":\"Ecran Samsung\",\"quantity\":25,\"unit"
+  },
+  "cleanup_ok": true
+}

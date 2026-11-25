@@ -1,0 +1,11 @@
+﻿apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: dg4p136ryv01sf
+    type: prometheus
+    access: proxy
+    orgId: 1
+    url: http://prometheus-lab:9090
+    isDefault: true
+    editable: false

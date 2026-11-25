@@ -1,0 +1,38 @@
+
+PROJET : TESTS DE RESILIENCE ORACLE
+EXPERIENCE 27 : COUPURE RESEAU SUPERVISEE
+
+Environnement :
+- Oracle Docker : FREEPDB1
+- Application : FastAPI
+- Injection de panne : Toxiproxy
+- Supervision : Prometheus et Grafana
+
+Scenario :
+- Desactivation du proxy Oracle pendant 15 secondes.
+- Execution de 10 requetes GET /inventory pendant la coupure.
+- Reactivation automatique du proxy.
+- Verification du retour a la normale.
+
+Resultats :
+- Pendant la coupure : 10 requetes HTTP 503 sur 10.
+- Temps de reponse pendant la coupure :
+  minimum : 9.292 ms
+  maximum : 65.626 ms
+- Grafana : pic d'erreurs HTTP 5xx visible.
+- Disponibilite de /metrics : maintenue pendant le test.
+- Apres recuperation : HTTP 200 en 645.471 ms.
+- Etat final du proxy : enabled = true.
+
+Conclusion :
+La coupure du proxy reseau rend les operations de
+lecture Oracle indisponibles, tandis que FastAPI reste
+accessible. Apres retablissement du proxy, une nouvelle
+requete GET /inventory reussit sans redemarrage de
+l'application.
+
+Limites :
+- Experience limitee a GET /inventory.
+- Dix requetes pendant la coupure.
+- Une requete de recuperation mesuree.
+- Integrite des transactions non encore testee.

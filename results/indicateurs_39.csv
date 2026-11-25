@@ -1,0 +1,8 @@
+﻿scenario,phase,requêtes,succes_http_2xx,echecs_ou_autres,taux_succes_pct,temps_moyen_ms,p95_ms
+arret_oracle,avant,1,1,0,100.0,250.61,250.61
+arret_oracle,pendant_arret,3,0,3,0.0,3014.27,3019.81
+arret_oracle,phase_reprise,14,3,11,21.43,322.78,1600.21
+pool_sature,concurrence,6,5,1,83.33,7415.17,8466.75
+reset_tcp,avant,1,1,0,100.0,20.02,20.02
+reset_tcp,pendant,5,0,5,0.0,131.82,319.25
+reset_tcp,apres,3,3,0,100.0,107.31,247.25

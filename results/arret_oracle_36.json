@@ -1,0 +1,99 @@
+{
+  "scenario": "Arret du conteneur Oracle (docker stop)",
+  "container": "oracle-lab",
+  "baseline_http": 200,
+  "baseline_latency_ms": 250.61,
+  "outage_seconds_requested": 12,
+  "samples_during_outage": [
+    {
+      "http": 503,
+      "latency_ms": 3017.99
+    },
+    {
+      "http": 503,
+      "latency_ms": 3004.82
+    },
+    {
+      "http": 503,
+      "latency_ms": 3020.01
+    }
+  ],
+  "samples_during_recovery": [
+    {
+      "seconds_since_restart": 2.87,
+      "http": 503,
+      "latency_ms": 2023.39
+    },
+    {
+      "seconds_since_restart": 4.88,
+      "http": 503,
+      "latency_ms": 9.33
+    },
+    {
+      "seconds_since_restart": 6.91,
+      "http": 503,
+      "latency_ms": 28.45
+    },
+    {
+      "seconds_since_restart": 8.92,
+      "http": 503,
+      "latency_ms": 15.44
+    },
+    {
+      "seconds_since_restart": 10.97,
+      "http": 503,
+      "latency_ms": 44.63
+    },
+    {
+      "seconds_since_restart": 13.04,
+      "http": 503,
+      "latency_ms": 67.03
+    },
+    {
+      "seconds_since_restart": 15.09,
+      "http": 503,
+      "latency_ms": 47.5
+    },
+    {
+      "seconds_since_restart": 17.11,
+      "http": 503,
+      "latency_ms": 18.06
+    },
+    {
+      "seconds_since_restart": 19.12,
+      "http": 503,
+      "latency_ms": 12.57
+    },
+    {
+      "seconds_since_restart": 21.42,
+      "http": 503,
+      "latency_ms": 304.69
+    },
+    {
+      "seconds_since_restart": 24.8,
+      "http": 503,
+      "latency_ms": 1372.34
+    },
+    {
+      "seconds_since_restart": 27.32,
+      "http": 200,
+      "latency_ms": 521.91
+    },
+    {
+      "seconds_since_restart": 29.34,
+      "http": 200,
+      "latency_ms": 22.73
+    },
+    {
+      "seconds_since_restart": 31.37,
+      "http": 200,
+      "latency_ms": 30.81
+    }
+  ],
+  "recovery_definition": "3 reponses HTTP 200 consecutives; temps depuis la commande docker start",
+  "stopped_at_utc": "2026-11-22T17:51:01+00:00",
+  "restart_command_at_utc": "2026-11-22T17:51:14+00:00",
+  "restart_command_succeeded": true,
+  "recovery_confirmed": true,
+  "recovery_seconds": 31.37
+}

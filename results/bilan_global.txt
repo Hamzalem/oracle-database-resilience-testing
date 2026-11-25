@@ -1,0 +1,103 @@
+﻿==================================================
+PROJET : RESILIENCE ORACLE PAR INJECTION DE PANNES
+BILAN GLOBAL DES EXPERIENCES
+==================================================
+
+1. ENVIRONNEMENT
+- Base de donnees : Oracle Docker (FREEPDB1)
+- Backend : Python FastAPI
+- Injection de pannes : Toxiproxy
+- Supervision : Prometheus et Grafana
+
+2. TESTS DE LATENCE RESEAU
+
+Experience avec latence de 2000 ms :
+- Avant : 11,44 ms
+- Pendant : 6436,07 ms
+- Apres : 7,80 ms
+- Toutes les requetes : HTTP 200
+
+Experience automatique avec latence de 500 ms :
+- Avant : 25,41 ms
+- Pendant : 1520,32 ms
+- Apres : 17,69 ms
+- Toutes les requetes : HTTP 200
+
+Interpretation :
+Les perturbations augmentent fortement le temps
+de reponse. Apres leur suppression, les performances
+reviennent a un niveau proche de la situation initiale.
+
+3. TESTS DE COUPURE RESEAU
+
+- Pendant la coupure : HTTP 503
+- Apres recuperation : HTTP 200
+
+Interpretation :
+L'application detecte l'indisponibilite de la base
+et peut fonctionner de nouveau apres restauration
+de la communication reseau.
+
+4. INTEGRITE DES TRANSACTIONS
+
+Test de coupure pendant une transaction :
+- Reponse : HTTP 503
+- Temps de reponse : 10,91 secondes
+- Stock HP avant : 48
+- Stock HP apres : 48
+- Commandes avant : 1
+- Commandes apres : 1
+
+Interpretation :
+Aucune modification partielle n'a ete enregistree.
+Une tentative de ROLLBACK a ete observee,
+mais sa bonne execution n'a pas ete confirmee.
+
+5. IDEMPOTENCE
+
+- Premiere commande : HTTP 201
+- Repetition identique : HTTP 200
+- Identifiant reutilise avec donnees differentes : HTTP 409
+- Deux requetes simultanees : HTTP 201 et HTTP 200
+- Une seule commande enregistree pour le REQUEST_ID teste
+
+Interpretation :
+L'identifiant REQUEST_ID et la contrainte UNIQUE
+permettent d'eviter les doublons dans les cas testes.
+
+6. IDEMPOTENCE APRES PANNE
+
+- Creation initiale : HTTP 201
+- Tentative pendant la panne : HTTP 503
+- Nouvelle tentative apres recuperation : HTTP 200
+- Stock HP : 46 avant, 45 apres la commande initiale
+- Commandes portant le REQUEST_ID : 1
+
+Interpretation :
+La repetition apres recuperation n'a pas provoque
+une nouvelle diminution du stock.
+
+7. SUPERVISION
+
+- Prometheus collecte les metriques HTTP.
+- Grafana affiche la disponibilite et la latence.
+- Les erreurs HTTP 4xx sont visibles dans Grafana.
+- Les erreurs HTTP 5xx sont visibles dans Grafana.
+
+8. LIMITES
+
+- Les mesures sont realisees dans un laboratoire local.
+- Les echantillons de latence comprennent 5 requetes
+  par phase.
+- Le cas d'une coupure au moment exact du COMMIT
+  n'a pas encore ete valide.
+- Les resultats ne garantissent pas l'absence de
+  problemes dans tous les scenarios de panne.
+
+CONCLUSION
+Les experiences montrent que l'application detecte
+les pannes reseau, retrouve son fonctionnement apres
+retablissement et preserve la coherence des donnees
+dans les scenarios testes.
+
+==================================================

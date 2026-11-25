@@ -1,0 +1,106 @@
+{
+  "avertissement": "Taux de succes = pourcentage d'HTTP 2xx par phase, pas une disponibilite SLA. P95 descriptif sur de petits echantillons : interpretation prudente. La reprise Oracle est mesuree depuis la commande docker start.",
+  "methode_p95": "Interpolation lineaire entre observations ordonnees, position (n-1)*0.95",
+  "statistiques": [
+    {
+      "scenario": "arret_oracle",
+      "phase": "avant",
+      "requêtes": 1,
+      "succes_http_2xx": 1,
+      "echecs_ou_autres": 0,
+      "taux_succes_pct": 100.0,
+      "temps_moyen_ms": 250.61,
+      "p95_ms": 250.61,
+      "statuts_http": {
+        "200": 1
+      }
+    },
+    {
+      "scenario": "arret_oracle",
+      "phase": "pendant_arret",
+      "requêtes": 3,
+      "succes_http_2xx": 0,
+      "echecs_ou_autres": 3,
+      "taux_succes_pct": 0.0,
+      "temps_moyen_ms": 3014.27,
+      "p95_ms": 3019.81,
+      "statuts_http": {
+        "503": 3
+      }
+    },
+    {
+      "scenario": "arret_oracle",
+      "phase": "phase_reprise",
+      "requêtes": 14,
+      "succes_http_2xx": 3,
+      "echecs_ou_autres": 11,
+      "taux_succes_pct": 21.43,
+      "temps_moyen_ms": 322.78,
+      "p95_ms": 1600.21,
+      "statuts_http": {
+        "200": 3,
+        "503": 11
+      }
+    },
+    {
+      "scenario": "pool_sature",
+      "phase": "concurrence",
+      "requêtes": 6,
+      "succes_http_2xx": 5,
+      "echecs_ou_autres": 1,
+      "taux_succes_pct": 83.33,
+      "temps_moyen_ms": 7415.17,
+      "p95_ms": 8466.75,
+      "statuts_http": {
+        "200": 5,
+        "503": 1
+      }
+    },
+    {
+      "scenario": "reset_tcp",
+      "phase": "avant",
+      "requêtes": 1,
+      "succes_http_2xx": 1,
+      "echecs_ou_autres": 0,
+      "taux_succes_pct": 100.0,
+      "temps_moyen_ms": 20.02,
+      "p95_ms": 20.02,
+      "statuts_http": {
+        "200": 1
+      }
+    },
+    {
+      "scenario": "reset_tcp",
+      "phase": "pendant",
+      "requêtes": 5,
+      "succes_http_2xx": 0,
+      "echecs_ou_autres": 5,
+      "taux_succes_pct": 0.0,
+      "temps_moyen_ms": 131.82,
+      "p95_ms": 319.25,
+      "statuts_http": {
+        "503": 5
+      }
+    },
+    {
+      "scenario": "reset_tcp",
+      "phase": "apres",
+      "requêtes": 3,
+      "succes_http_2xx": 3,
+      "echecs_ou_autres": 0,
+      "taux_succes_pct": 100.0,
+      "temps_moyen_ms": 107.31,
+      "p95_ms": 247.25,
+      "statuts_http": {
+        "200": 3
+      }
+    }
+  ],
+  "recuperation": {
+    "oracle_premier_http_200_s": 27.32,
+    "oracle_reprise_confirmee_s": 31.37,
+    "oracle_critere": "3 reponses HTTP 200 consecutives; temps depuis la commande docker start",
+    "oracle_reprise_confirmee": true,
+    "tcp_nettoyage_reussi": true
+  }
+}

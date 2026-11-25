@@ -1,0 +1,50 @@
+{
+  "scenario": "pool_saturation_37",
+  "timestamp_utc": "2026-11-22T18:38:10.360450+00:00",
+  "pool_max_configured": 5,
+  "pool_wait_timeout_ms_configured": 3000,
+  "concurrent_requests": 6,
+  "hold_seconds_configured": 8,
+  "summary": {
+    "200": 5,
+    "503": 1
+  },
+  "responses": [
+    {
+      "http_status": 200,
+      "seconds": 8.229,
+      "body": "{\"message\":\"Connexion Oracle liberee\",\"hold_seconds\":8}",
+      "request": 1
+    },
+    {
+      "http_status": 200,
+      "seconds": 8.403,
+      "body": "{\"message\":\"Connexion Oracle liberee\",\"hold_seconds\":8}",
+      "request": 2
+    },
+    {
+      "http_status": 503,
+      "seconds": 3.035,
+      "body": "{\"detail\":\"Pool Oracle sature ou indisponible\"}",
+      "request": 3
+    },
+    {
+      "http_status": 200,
+      "seconds": 8.323,
+      "body": "{\"message\":\"Connexion Oracle liberee\",\"hold_seconds\":8}",
+      "request": 4
+    },
+    {
+      "http_status": 200,
+      "seconds": 8.488,
+      "body": "{\"message\":\"Connexion Oracle liberee\",\"hold_seconds\":8}",
+      "request": 5
+    },
+    {
+      "http_status": 200,
+      "seconds": 8.013,
+      "body": "{\"message\":\"Connexion Oracle liberee\",\"hold_seconds\":8}",
+      "request": 6
+    }
+  ]
+}
