@@ -391,3 +391,68 @@ A successful request should return the inventory records with HTTP 200.
 The startup script was tested successfully with all four laboratory containers already running. It confirmed that the Oracle proxy was enabled and had no active disruptions.
 
 Starting stopped containers and the complete installation from a clean machine still require separate validation.
+## 17. Automated Oracle Schema Initialization
+
+For a new installation, the Oracle application account and database schema can be initialized using the provided SQL scripts.
+
+### Step 1 — Create the Oracle application user
+
+Connect to the Docker Oracle database as an administrator:
+
+```powershell
+sqlplus system@//127.0.0.1:1522/FREEPDB1
+```
+
+Enter the administrator password when prompted.
+
+From SQL*Plus, execute the user creation script:
+
+```sql
+@sql/creer_utilisateur_logistique.sql
+```
+
+The script verifies that the current PDB is `FREEPDB1`, requests the application password, and creates the `LOGISTIQUE` account with the required privileges.
+
+### Step 2 — Initialize the logistics schema
+
+Open a new SQL*Plus session:
+
+```powershell
+sqlplus LOGISTIQUE@//127.0.0.1:1522/FREEPDB1
+```
+
+Enter the application password.
+
+Execute:
+
+```sql
+@sql/initialiser_schema.sql
+```
+
+This script creates the five logistics tables, inserts the demonstration data, and checks the record counts.
+
+### Step 3 — Verify the configuration
+
+The expected initial data includes:
+
+- 3 warehouses
+- 3 inventory products
+- 0 orders
+- 0 shipments
+- 0 shipment events
+
+Configure the private `.env` file with the same `LOGISTIQUE` password and the Toxiproxy DSN:
+
+```dotenv
+DB_DSN=127.0.0.1:21521/FREEPDB1
+```
+
+### Safety Notes
+
+These scripts are intended for an empty Oracle laboratory schema.
+
+Do not execute them against the existing populated laboratory database.
+
+The SQL*Plus commands assume the terminal is opened in the project root directory.
+
+The scripts have been reviewed but still require validation on a fresh Oracle installation.
