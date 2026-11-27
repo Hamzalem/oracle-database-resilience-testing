@@ -336,7 +336,7 @@ Current limitations include:
 - Docker Compose clean deployment not yet validated.
 - Additional security and reproducibility controls required.
 
-Future improvements may include automated alerting, more extensive load testing, enhanced recovery procedures, stronger database health checks, and continuous integration.
+Future improvements may include automated alerting, more extensive load testing, enhanced recovery procedures, stronger database health checks, and additional CI integration tests.
 
 ## 15. Conclusion
 
@@ -347,3 +347,25 @@ The integration of FastAPI, Oracle, Toxiproxy, Prometheus, and Grafana enabled m
 The implementation also demonstrates an improvement in transaction reliability through an idempotency mechanism.
 
 The final objective is to deliver a documented, reproducible, and professionally justified solution for evaluating application behavior during Oracle database failures.
+
+## 16. Continuous Integration — GitHub Actions
+
+The project includes an automated validation workflow:
+
+`.github/workflows/validation.yml`
+
+The workflow runs on pushes and pull requests targeting the `main` branch.
+
+It performs the following checks:
+
+- Python syntax validation.
+- Docker Compose configuration validation.
+- Verification of required Oracle SQL scripts.
+- Verification of monitoring configuration files.
+- Grafana dashboard JSON validation.
+
+The first GitHub Actions execution completed successfully.
+
+**Limitation:** The current CI workflow performs static validation only.
+It does not start Oracle Database or run integration tests against
+a live database.
