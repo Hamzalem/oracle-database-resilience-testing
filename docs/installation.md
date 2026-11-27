@@ -352,3 +352,42 @@ A successful installation should demonstrate:
 This installation guide describes the structure and setup of the Oracle Resilience laboratory.
 
 The individual infrastructure components and monitoring integration have been tested successfully. A completely fresh installation remains a separate validation task before final project delivery.
+## 16. Restarting the Existing Laboratory
+
+After restarting Windows or Docker Desktop, the laboratory services can be restored using the PowerShell startup script.
+
+From the project root, execute:
+
+```powershell
+.\scripts\demarrer_laboratoire.ps1
+```
+
+The script performs the following operations:
+
+1. Checks the four required Docker containers.
+2. Starts any existing container that is stopped.
+3. Waits for the Toxiproxy administrative API.
+4. Creates the Oracle network proxy if it is missing.
+5. Verifies that the proxy is enabled and contains no active network disruptions.
+
+The script does not recreate the Docker containers or initialize the Oracle database schema. Docker Desktop must already be running, and the containers must already exist.
+
+**Important:** The FastAPI application runs separately on Windows and must be started in another PowerShell terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Finally, verify the application:
+
+```powershell
+curl.exe --noproxy "*" http://127.0.0.1:8000/inventory
+```
+
+A successful request should return the inventory records with HTTP 200.
+
+### Validation
+
+The startup script was tested successfully with all four laboratory containers already running. It confirmed that the Oracle proxy was enabled and had no active disruptions.
+
+Starting stopped containers and the complete installation from a clean machine still require separate validation.
