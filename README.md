@@ -369,3 +369,37 @@ The first GitHub Actions execution completed successfully.
 **Limitation:** The current CI workflow performs static validation only.
 It does not start Oracle Database or run integration tests against
 a live database.
+
+## 17. Emergency Stop and Safety Recovery
+
+The laboratory includes an emergency recovery script:
+
+`scripts/arret_urgence.ps1`
+
+This PowerShell script provides a controlled way to restore normal Toxiproxy network conditions after failure injection experiments.
+
+### Emergency recovery procedure
+
+1. Stop the currently running failure injection experiment.
+2. Open PowerShell in the project directory.
+3. Execute:
+
+   ```powershell
+   .\scripts\arret_urgence.ps1
+   ```
+
+4. Verify that the Oracle proxy is enabled and no active Toxiproxy toxics remain.
+
+### Safety measures
+
+- The laboratory uses local network endpoints.
+- The script removes active Toxiproxy network disturbances.
+- The Oracle proxy is re-enabled after cleanup.
+- The final proxy state is checked automatically.
+- The recovery mechanism was successfully tested using a controlled 50 ms network latency injection.
+
+### Limitations
+
+The emergency recovery script does not automatically restart a stopped Oracle database container or terminate ongoing testing processes. These operations must be handled separately when necessary.
+
+The script is intended exclusively for the isolated Oracle resilience testing laboratory.
