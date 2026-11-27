@@ -1,0 +1,39 @@
+name: Oracle Resilience - Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify Python syntax
+        run: python -m compileall -q backend scripts
+
+      - name: Validate Docker Compose
+        run: docker compose --env-file .env.example config --quiet
+
+      - name: Verify Oracle SQL scripts
+        run: |
+          test -f sql/schema.sql
+          test -f sql/seed.sql
+          test -f sql/creer_utilisateur_logistique.sql
+          test -f sql/initialiser_schema.sql
+
+      - name: Verify monitoring configuration files
+        run: |
+          test -f monitoring/prometheus.yml
+          test -f monitoring/grafana/oracle-resilience-dashboard.json
+          python -m json.tool monitoring/grafana/oracle-resilience-dashboard.json > /dev/null
