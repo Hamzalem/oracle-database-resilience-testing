@@ -353,3 +353,45 @@ def tester_saturation_pool(request: Request):
             status_code=503,
             detail="Pool Oracle sature ou indisponible"
         )
+# ==========================================
+# CHAOS CONTROL CENTER - LAB HEALTH
+# ==========================================
+from backend.lab_health import router as lab_health_router
+
+app.include_router(lab_health_router)
+
+# ==========================================
+# CHAOS CONTROL CENTER - EMERGENCY STOP
+# ==========================================
+from backend.lab_safety import router as lab_safety_router
+
+app.include_router(lab_safety_router)
+
+# ==========================================
+# CHAOS CONTROL CENTER - NETWORK LATENCY
+# ==========================================
+from backend.lab_latency import router as lab_latency_router
+
+app.include_router(lab_latency_router)
+
+
+# ==========================================
+# CHAOS CONTROL CENTER - NETWORK DISCONNECTION
+# ==========================================
+from backend.lab_disconnection import router as lab_disconnection_router
+
+app.include_router(lab_disconnection_router)
+
+
+# CHAOS CONTROL CENTER - EXPERIMENT CONTROLS
+from backend.lab_experiment_controls import (
+    router as experiment_controls_router
+)
+
+app.include_router(experiment_controls_router)
+
+
+# CHAOS CONTROL CENTER - CONNECTION TIMEOUT
+from backend.lab_timeout import router as lab_timeout_router
+
+app.include_router(lab_timeout_router)

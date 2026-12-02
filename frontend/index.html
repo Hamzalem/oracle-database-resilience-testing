@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Oracle Resilience Laboratory Dashboard">
+    <title>Chaos Control Center | Oracle Resilience</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div>
+                <h2>CHAOS CONTROL</h2>
+                <span>ORACLE RESILIENCE LAB</span>
+            </div>
+        </div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="#overview" class="nav-link active">◫ &nbsp; Overview</a>
+            <a href="#infrastructure" class="nav-link">◉ &nbsp; Infrastructure</a>
+            <a href="#performance" class="nav-link">▥ &nbsp; Performance</a>
+            <a href="#experiments" class="nav-link">⚡ &nbsp; Chaos Experiments</a>
+            <a href="#incidents" class="nav-link">▤ &nbsp; Incident History</a>
+            <a href="#safety" class="nav-link">⬡ &nbsp; Safety Center</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="environment-label">LOCAL LABORATORY</span>
+            <p>Oracle Database Resilience Testing</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">RESILIENCE ENGINEERING</span>
+                <h1>Chaos Control Center</h1>
+                <p>Monitoring, performance & controlled failure injection</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="lab-indicator" id="lab-status">Status: Unknown</span>
+                <span class="environment-tag">LOCAL ONLY</span>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="dashboard-section">
+            <div class="section-heading">
+                <h2>System Overview</h2>
+                <p>Historical test results and laboratory information</p>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-label">Successful SQL Requests</span>
+                    <strong class="stat-value" id="sql-requests">3,300</strong>
+                    <span class="stat-detail">12 successful benchmarks</span>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Successful HTTP Requests</span>
+                    <strong class="stat-value" id="http-requests">3,300</strong>
+                    <span class="stat-detail">12 successful benchmarks</span>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Successful Benchmark Runs</span>
+                    <strong class="stat-value" id="benchmark-count">24</strong>
+                    <span class="stat-detail">Historical completed tests</span>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Active Network Faults</span>
+                    <strong class="stat-value" id="active-faults">Unknown</strong>
+                    <span class="stat-detail">Live verification required</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- INFRASTRUCTURE -->
+        <section id="infrastructure" class="dashboard-section">
+            <div class="section-heading">
+                <h2>Infrastructure Health</h2>
+                <p>Live service states will be provided by the backend</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon">DB</div>
+                    <h3>Oracle Database</h3>
+                    <p>FREEPDB1</p>
+                    <span class="service-status" id="oracle-status">Not checked</span>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">API</div>
+                    <h3>FastAPI</h3>
+                    <p>127.0.0.1:8001</p>
+                    <span class="service-status" id="api-status">Not checked</span>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">NET</div>
+                    <h3>Toxiproxy</h3>
+                    <p>127.0.0.1:8474</p>
+                    <span class="service-status" id="proxy-status">Not checked</span>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">MON</div>
+                    <h3>Prometheus</h3>
+                    <p>127.0.0.1:9090</p>
+                    <span class="service-status" id="prometheus-status">Not checked</span>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">GRA</div>
+                    <h3>Grafana</h3>
+                    <p>127.0.0.1:3000</p>
+                    <span class="service-status" id="grafana-status">Not checked</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- PERFORMANCE -->
+        <section id="performance" class="dashboard-section">
+            <div class="section-heading">
+                <h2>Performance Analytics</h2>
+                <p>Oracle SQL vs FastAPI HTTP benchmarks</p>
+            </div>
+
+            <div class="charts-grid">
+                <article class="chart-card">
+                    <h3>Throughput Comparison</h3>
+                    <p>Average requests per second</p>
+                    <div id="throughput-chart" class="chart-container">
+                        <span>Chart awaiting JavaScript integration</span>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>P95 Latency</h3>
+                    <p>Median P95 across benchmark runs</p>
+                    <div id="latency-chart" class="chart-container">
+                        <span>Chart awaiting JavaScript integration</span>
+                    </div>
+                </article>
+            </div>
+
+            <article class="data-card">
+                <h3>Benchmark Results</h3>
+                <div class="table-wrapper">
+                    <table id="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Workload</th>
+                                <th>Clients</th>
+                                <th>Avg Throughput</th>
+                                <th>Median P95</th>
+                                <th>Errors</th>
+                            </tr>
+                        </thead>
+                        <tbody id="benchmark-body">
+                            <tr>
+                                <td colspan="5">Awaiting benchmark data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- CHAOS EXPERIMENTS -->
+        <section id="experiments" class="dashboard-section">
+            <div class="section-heading">
+                <h2>Chaos Experiments</h2>
+                <p>Controlled fault injection in the isolated local laboratory</p>
+            </div>
+
+            <div class="experiments-grid">
+                <article class="experiment-card">
+                    <h3>Network Latency</h3>
+                    <p>Simulate delayed Oracle network responses.</p>
+                    <button id="run-network-latency" class="experiment-btn" type="button" disabled>Run Experiment</button>
+                    <p id="network-latency-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                </article>
+
+                <article class="experiment-card">
+                    <h3>Network Disconnection</h3>
+                    <p>Evaluate application behavior during a proxy interruption.</p>
+                    <button id="run-network-disconnection" class="experiment-btn" type="button" disabled>Run Experiment</button>
+                    <p id="network-disconnection-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                </article>
+
+                <article class="experiment-card">
+                    <h3>Connection Timeout</h3>
+                    <p>Observe timeout handling and application recovery.</p>
+                    <button class="experiment-btn" disabled>Run Experiment</button>
+                </article>
+
+                <article class="experiment-card">
+                    <h3>Connection Pool Saturation</h3>
+                    <p>Evaluate database connection pool behavior.</p>
+                    <button class="experiment-btn" disabled>Run Experiment</button>
+                </article>
+            </div>
+
+            <p class="safety-note">
+                Network Latency and Network Disconnection have passed local laboratory validation. Only scenarios authorized by FastAPI can be launched. Connection Timeout and Connection Pool Saturation remain disabled. Emergency Stop remains available.
+            </p>
+        </section>
+
+        <!-- INCIDENTS -->
+        <section id="incidents" class="dashboard-section">
+            <div class="section-heading">
+                <h2>Incident History</h2>
+                <p>Recorded observations and resilience test evidence</p>
+            </div>
+
+            <article class="data-card">
+                <h3>Recent Laboratory Incident</h3>
+                <div class="incident-item">
+                    <span class="incident-tag">RECOVERED</span>
+                    <div>
+                        <h4>Toxiproxy configuration missing after Docker restart</h4>
+                        <p>28 November 2026 — The proxy was recreated and Oracle connectivity was verified.</p>
+                    </div>
+                </div>
+                <div id="incident-history"></div>
+            </article>
+        </section>
+
+        <!-- SAFETY -->
+        <section id="safety" class="dashboard-section">
+            <div class="section-heading">
+                <h2>Safety Center</h2>
+                <p>Emergency controls for local chaos engineering experiments</p>
+            </div>
+
+            <article class="emergency-card">
+                <div>
+                    <h3>Emergency Stop</h3>
+                    <p>
+                        Stop controlled fault injection and restore normal
+                        network connectivity without deleting Oracle data.
+                    </p>
+                    <p id="emergency-status">
+                        Emergency stop integration pending.
+                    </p>
+                </div>
+
+                <button id="emergency-stop" class="emergency-button" disabled>
+                    EMERGENCY STOP
+                </button>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <p>Chaos Control Center — Oracle Resilience Engineering Laboratory</p>
+            <p>Local environment only · No production operations</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

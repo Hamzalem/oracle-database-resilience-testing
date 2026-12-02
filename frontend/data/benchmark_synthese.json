@@ -1,0 +1,46 @@
+[
+  {
+    "clients": 5,
+    "essais_valides": 3,
+    "requetes_reussies": 300,
+    "debit_moyen": 102.26,
+    "debit_median": 77.64,
+    "debit_min": 58.38,
+    "debit_max": 170.76,
+    "p95_median_ms": 6.941,
+    "erreurs": 0
+  },
+  {
+    "clients": 10,
+    "essais_valides": 3,
+    "requetes_reussies": 600,
+    "debit_moyen": 160.93,
+    "debit_median": 156.73,
+    "debit_min": 83.76,
+    "debit_max": 242.29,
+    "p95_median_ms": 7.561,
+    "erreurs": 0
+  },
+  {
+    "clients": 15,
+    "essais_valides": 3,
+    "requetes_reussies": 900,
+    "debit_moyen": 125.33,
+    "debit_median": 108.46,
+    "debit_min": 74.17,
+    "debit_max": 193.35,
+    "p95_median_ms": 9.373,
+    "erreurs": 0
+  },
+  {
+    "clients": 25,
+    "essais_valides": 3,
+    "requetes_reussies": 1500,
+    "debit_moyen": 153.15,
+    "debit_median": 141.66,
+    "debit_min": 133.76,
+    "debit_max": 184.03,
+    "p95_median_ms": 5.465,
+    "erreurs": 0
+  }
+]

@@ -1,0 +1,659 @@
+﻿/* =========================================
+   CHAOS CONTROL CENTER
+   ORACLE RESILIENCE LABORATORY
+   ========================================= */
+
+:root {
+    --bg: #080d18;
+    --sidebar: #0d1524;
+    --card: #111b2c;
+    --card-hover: #17243a;
+    --border: #263348;
+    --text: #eaf0fa;
+    --muted: #91a0b7;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --green: #34d399;
+    --red: #fb7185;
+    --yellow: #fbbf24;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 255px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 16px;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 6px 42px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 750;
+}
+
+.brand span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    padding: 12px 15px;
+    border-radius: 9px;
+    color: var(--muted);
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--accent);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 8px 0;
+    border-top: 1px solid var(--border);
+}
+
+.environment-label {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 6px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-footer p,
+.sidebar-footer small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   MAIN LAYOUT
+   ========================================= */
+
+.main-content {
+    margin-left: 255px;
+    padding: 34px;
+    max-width: 1900px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.topbar h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -1px;
+    margin: 6px 0;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lab-indicator,
+.environment-tag {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.lab-indicator {
+    color: var(--yellow);
+    background: rgba(251, 191, 36, 0.08);
+}
+
+.environment-tag {
+    color: var(--green);
+    background: rgba(52, 211, 153, 0.07);
+}
+
+/* =========================================
+   SECTIONS
+   ========================================= */
+
+.dashboard-section {
+    margin-top: 40px;
+    scroll-margin-top: 24px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    letter-spacing: -0.4px;
+    margin: 0 0 4px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* =========================================
+   KPI CARDS
+   ========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card,
+.service-card,
+.chart-card,
+.data-card,
+.experiment-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    min-width: 0;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 2px solid var(--accent);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-value {
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.stat-detail {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   INFRASTRUCTURE
+   ========================================= */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.service-card {
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.service-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.service-card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.service-status {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--yellow);
+    border-radius: 6px;
+    padding: 5px 9px;
+    background: rgba(251, 191, 36, 0.09);
+}
+
+/* =========================================
+   PERFORMANCE CHARTS
+   ========================================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.chart-card h3,
+.data-card h3 {
+    margin: 0 0 3px;
+    font-size: 16px;
+}
+
+.chart-card > p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 12px;
+}
+
+.chart-container {
+    margin-top: 20px;
+    min-height: 270px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-align: center;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+.data-card {
+    margin-top: 16px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+td {
+    font-size: 12px;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* =========================================
+   CHAOS EXPERIMENTS
+   ========================================= */
+
+.experiments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.experiment-card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.experiment-card p {
+    min-height: 65px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.experiment-btn {
+    display: block;
+    width: 100%;
+    background: var(--accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 8px;
+    color: var(--accent);
+    padding: 11px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.experiment-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.safety-note {
+    margin-top: 15px;
+    padding: 13px 15px;
+    color: var(--yellow);
+    background: rgba(251, 191, 36, 0.07);
+    border-left: 3px solid var(--yellow);
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* =========================================
+   INCIDENT HISTORY
+   ========================================= */
+
+.incident-item {
+    margin-top: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 17px;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 10px;
+}
+
+.incident-tag {
+    flex-shrink: 0;
+    color: var(--green);
+    background: rgba(52, 211, 153, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.incident-item h4 {
+    margin: 0 0 5px;
+    font-size: 13px;
+}
+
+.incident-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   EMERGENCY STOP
+   ========================================= */
+
+.emergency-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+    border: 1px solid rgba(251, 113, 133, 0.4);
+    border-radius: var(--radius);
+    background: linear-gradient(
+        135deg,
+        rgba(251, 113, 133, 0.1),
+        var(--card) 75%
+    );
+}
+
+.emergency-card h3 {
+    font-size: 21px;
+    margin: 0 0 8px;
+    color: var(--red);
+}
+
+.emergency-card p {
+    color: var(--muted);
+    margin: 0 0 8px;
+    max-width: 600px;
+}
+
+.emergency-button {
+    padding: 16px 24px;
+    min-width: 185px;
+    background: #be123c;
+    color: white;
+    border: 1px solid var(--red);
+    border-radius: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+}
+
+.emergency-button:hover:not(:disabled) {
+    background: #e11d48;
+}
+
+.emergency-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1300px) {
+    .stats-grid,
+    .experiments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 950px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 9px 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 24px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid,
+    .services-grid,
+    .charts-grid,
+    .experiments-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .emergency-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .emergency-button {
+        width: 100%;
+    }
+
+    .incident-item {
+        flex-direction: column;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .service-card,
+    .nav-link {
+        transition: none;
+    }
+}
