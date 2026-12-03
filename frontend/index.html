@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -205,18 +205,79 @@
                 <article class="experiment-card">
                     <h3>Connection Timeout</h3>
                     <p>Observe timeout handling and application recovery.</p>
-                    <button class="experiment-btn" disabled>Run Experiment</button>
+                    <button id="run-connection-timeout" class="experiment-btn" type="button" disabled>Run Experiment</button>
+                    <p id="connection-timeout-status" role="status" aria-live="polite">Waiting for local controller.</p>
                 </article>
 
-                <article class="experiment-card">
+                <article class="experiment-card" id="connection-pool-card">
                     <h3>Connection Pool Saturation</h3>
-                    <p>Evaluate database connection pool behavior.</p>
-                    <button class="experiment-btn" disabled>Run Experiment</button>
+                    <p>Evaluate database connection pool behavior under controlled saturation.</p>
+
+                    <div class="pool-monitor">
+                        <div class="pool-metrics">
+                            <div class="pool-metric">
+                                <span>Busy Connections</span>
+                                <strong id="pool-busy">--</strong>
+                            </div>
+
+                            <div class="pool-metric">
+                                <span>Maximum Connections</span>
+                                <strong id="pool-max">--</strong>
+                            </div>
+
+                            <div class="pool-metric">
+                                <span>Available Connections</span>
+                                <strong id="pool-available">--</strong>
+                            </div>
+
+                            <div class="pool-metric">
+                                <span>Pool Utilization</span>
+                                <strong id="pool-utilization">--</strong>
+                            </div>
+                        </div>
+
+                        <progress
+                            id="pool-utilization-bar"
+                            class="pool-utilization-bar"
+                            max="100"
+                            aria-label="Oracle connection pool utilization">
+                        </progress>
+
+                        <div class="pool-configuration">
+                            <p>Acquisition timeout:
+                                <strong id="pool-wait-timeout">--</strong>
+                            </p>
+
+                            <p>Hold duration:
+                                <strong id="pool-hold-duration">--</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        id="run-connection-pool-saturation"
+                        class="experiment-btn"
+                        type="button"
+                        disabled>
+                        Run Experiment
+                    </button>
+
+                    <p id="connection-pool-saturation-status"
+                       role="status"
+                       aria-live="polite">
+                        Waiting for local controller.
+                    </p>
+
+                    <div id="pool-experiment-result"
+                         class="pool-experiment-result"
+                         aria-live="polite"
+                         hidden>
+                    </div>
                 </article>
             </div>
 
             <p class="safety-note">
-                Network Latency and Network Disconnection have passed local laboratory validation. Only scenarios authorized by FastAPI can be launched. Connection Timeout and Connection Pool Saturation remain disabled. Emergency Stop remains available.
+                Network Latency and Network Disconnection have passed local laboratory validation. Connection Timeout has passed API, watchdog and dashboard validation. Only scenarios authorized by FastAPI can be launched. Connection Pool Saturation has passed local backend validation. Dashboard launches require local safety authorization and confirmation. Emergency Stop remains available.
             </p>
         </section>
 

@@ -479,10 +479,15 @@ function afficherMessageEmergency(message, couleur) {
 async function executerEmergencyStop() {
     const bouton = document.getElementById("emergency-stop");
 
+    if (!bouton || emergencyPoolStopPending) {
+        return;
+    }
+
     const confirmation = window.prompt(
         "ARRET D'URGENCE DU LABORATOIRE LOCAL\n\n" +
         "Cette action supprime les perturbations Toxiproxy " +
-        "et reactive le proxy Oracle.\n\n" +
+        "et reactive le proxy Oracle.\n" +
+        "Demande aussi la liberation du pool Oracle.\n\n" +
         "Tapez ARRET pour confirmer :"
     );
 
@@ -492,6 +497,15 @@ async function executerEmergencyStop() {
             "#fbbf24"
         );
         return;
+    }
+
+    emergencyPoolStopPending = true;
+    poolEmergencyGeneration++;
+
+    const elementsPool = obtenirElementsPool();
+
+    if (elementsPool) {
+        elementsPool.button.disabled = true;
     }
 
     bouton.disabled = true;
@@ -605,6 +619,7 @@ async function executerEmergencyStop() {
 
     } finally {
         clearTimeout(limite);
+        emergencyPoolStopPending = false;
         bouton.disabled = false;
     }
 }
@@ -1190,3 +1205,1745 @@ document.addEventListener(
     "DOMContentLoaded",
     initialiserNetworkDisconnection
 );
+
+
+// ==========================================
+// CCC_TIMEOUT_UI_START
+// CHAOS CONTROL CENTER - CONNECTION TIMEOUT
+// ==========================================
+
+const CCC_TIMEOUT_URL =
+    "http://127.0.0.1:8001/lab/timeout/start";
+
+let cccTimeoutEnCours = false;
+let cccTimeoutVerification = false;
+let cccTimeoutResultat = false;
+
+function afficherStatutTimeout(
+    message,
+    couleur = "#91a0b7"
+) {
+    const element = document.getElementById(
+        "connection-timeout-status"
+    );
+
+    if (element) {
+        element.textContent = message;
+        element.style.color = couleur;
+    }
+}
+
+function timeoutAutorise(etat, droits) {
+    return (
+        etat.lab_status === "healthy" &&
+        etat.active_faults === 0 &&
+        etat.services?.oracle?.status === "healthy" &&
+        etat.services?.toxiproxy?.status === "healthy" &&
+        droits.network_timeout_enabled === true &&
+        droits.emergency_stop_enabled === true &&
+        droits.experiment_active === false
+    );
+}
+
+async function verifierDisponibiliteTimeout(
+    silencieux = false
+) {
+    const bouton = document.getElementById(
+        "run-connection-timeout"
+    );
+
+    if (
+        !bouton ||
+        cccTimeoutEnCours ||
+        cccTimeoutVerification
+    ) {
+        return;
+    }
+
+    bouton.disabled = true;
+
+    if (
+        window.location.origin !==
+        "http://127.0.0.1:5500"
+    ) {
+        afficherStatutTimeout(
+            "Disponible uniquement en laboratoire local.",
+            "#f87171"
+        );
+        return;
+    }
+
+    cccTimeoutVerification = true;
+
+    try {
+        const [etat, droits] = await Promise.all([
+            lireEtatNetworkLatency(),
+            lireAutorisationsCCC()
+        ]);
+
+        if (!timeoutAutorise(etat, droits)) {
+            if (!cccTimeoutResultat) {
+                afficherStatutTimeout(
+                    "Scenario indisponible ou experience active.",
+                    "#fbbf24"
+                );
+            }
+
+            return;
+        }
+
+        if (!cccTimeoutEnCours) {
+            bouton.disabled = false;
+        }
+
+        if (!silencieux && !cccTimeoutResultat) {
+            afficherStatutTimeout(
+                "Pret : watchdog actif, restauration automatique.",
+                "#34d399"
+            );
+        }
+
+    } catch (_) {
+        bouton.disabled = true;
+
+        if (!cccTimeoutResultat) {
+            afficherStatutTimeout(
+                "Verification FastAPI impossible.",
+                "#f87171"
+            );
+        }
+
+    } finally {
+        cccTimeoutVerification = false;
+    }
+}
+
+async function executerConnectionTimeout() {
+    if (
+        cccTimeoutEnCours ||
+        cccTimeoutVerification
+    ) {
+        return;
+    }
+
+    const bouton = document.getElementById(
+        "run-connection-timeout"
+    );
+
+    if (!bouton || bouton.disabled) return;
+
+    if (
+        window.location.origin !==
+        "http://127.0.0.1:5500"
+    ) {
+        return;
+    }
+
+    const confirmation = window.prompt(
+        "CONNECTION TIMEOUT - LABORATOIRE LOCAL\n\n" +
+        "Perturbation temporaire du proxy Oracle.\n" +
+        "Watchdog et restauration automatique.\n" +
+        "Emergency Stop reste disponible.\n\n" +
+        "Tapez TIMEOUT pour confirmer :"
+    );
+
+    if (confirmation !== "TIMEOUT") {
+        afficherStatutTimeout(
+            "Experience annulee : confirmation non fournie."
+        );
+
+        return;
+    }
+
+    cccTimeoutEnCours = true;
+    cccTimeoutResultat = false;
+
+    bouton.disabled = true;
+    bouton.setAttribute("aria-busy", "true");
+
+    let identifiant = null;
+
+    try {
+        // Verification avant lancement
+
+        const [etat, droits] = await Promise.all([
+            lireEtatNetworkLatency(),
+            lireAutorisationsCCC()
+        ]);
+
+        if (!timeoutAutorise(etat, droits)) {
+            throw new Error(
+                "Laboratoire non pret ou scenario interdit."
+            );
+        }
+
+        afficherStatutTimeout(
+            "Demarrage du watchdog et du timeout...",
+            "#fbbf24"
+        );
+
+        const controle = new AbortController();
+
+        const timer = setTimeout(
+            () => controle.abort(),
+            25000
+        );
+
+        let reponse;
+
+        try {
+            reponse = await fetch(CCC_TIMEOUT_URL, {
+                method: "POST",
+                mode: "cors",
+                credentials: "omit",
+                headers: {
+                    "X-Lab-Confirm": "START_LOCAL_TIMEOUT"
+                },
+                signal: controle.signal
+            });
+
+        } finally {
+            clearTimeout(timer);
+        }
+
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+            throw new Error(
+                resultat.detail || "HTTP " + reponse.status
+            );
+        }
+
+        if (
+            resultat.status !== "started" ||
+            resultat.scenario !== "connection_timeout" ||
+            !resultat.experiment_id
+        ) {
+            throw new Error(
+                "Reponse de lancement inattendue."
+            );
+        }
+
+        identifiant = resultat.experiment_id;
+
+        afficherStatutTimeout(
+            "Timeout lance. Attente de la restauration...",
+            "#fbbf24"
+        );
+
+        // Surveillance de la restauration
+
+        let restaure = false;
+
+        const echeance = Date.now() + 90000;
+
+        while (Date.now() < echeance) {
+
+            await attendreNetworkLatency(2000);
+
+            try {
+                const [sante, controles] =
+                    await Promise.all([
+                        lireEtatNetworkLatency(),
+                        lireAutorisationsCCC()
+                    ]);
+
+                if (
+                    sante.lab_status === "healthy" &&
+                    sante.active_faults === 0 &&
+                    sante.services?.oracle?.status === "healthy" &&
+                    sante.services?.toxiproxy?.status === "healthy" &&
+                    controles.experiment_active === false
+                ) {
+                    restaure = true;
+                    break;
+                }
+
+            } catch (_) {
+                // Continuer la surveillance.
+            }
+        }
+
+        if (!restaure) {
+            throw new Error(
+                "Restauration non confirmee."
+            );
+        }
+
+        cccTimeoutResultat = true;
+
+        afficherStatutTimeout(
+            "Reseau retabli. Oracle et Toxiproxy Healthy. " +
+            "Experience : " + identifiant.slice(0, 8) +
+            ". Verifier le journal watchdog.",
+            "#34d399"
+        );
+
+    } catch (erreur) {
+        cccTimeoutResultat = true;
+
+        afficherStatutTimeout(
+            "Resultat non confirme : " +
+            erreur.message +
+            ". Verifier le laboratoire ou utiliser Emergency Stop.",
+            "#f87171"
+        );
+
+        console.error(
+            "Connection Timeout :",
+            erreur
+        );
+
+    } finally {
+        cccTimeoutEnCours = false;
+        bouton.removeAttribute("aria-busy");
+
+        await verifierDisponibiliteTimeout(true);
+    }
+}
+
+function initialiserConnectionTimeout() {
+    const bouton = document.getElementById(
+        "run-connection-timeout"
+    );
+
+    if (!bouton) return;
+
+    bouton.addEventListener(
+        "click",
+        executerConnectionTimeout
+    );
+
+    verifierDisponibiliteTimeout();
+
+    setInterval(() => {
+        if (!cccTimeoutEnCours) {
+            verifierDisponibiliteTimeout(true);
+        }
+    }, 5000);
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initialiserConnectionTimeout
+);
+
+// CCC_TIMEOUT_UI_END
+
+/* =========================================
+   CONNECTION POOL SATURATION CONTROLLER
+   ========================================= */
+
+const POOL_STATUS_URL =
+    "http://127.0.0.1:8001/lab/pool/status";
+
+const POOL_START_URL =
+    "http://127.0.0.1:8001/lab/pool/start";
+
+const POOL_EXPECTED_SCENARIO =
+    "connection_pool_saturation";
+
+const POOL_CONFIRMATION_HEADER =
+    "START_LOCAL_POOL";
+
+const POOL_DOM_IDS = Object.freeze({
+    card: "connection-pool-card",
+    button: "run-connection-pool-saturation",
+    status: "connection-pool-saturation-status",
+    busy: "pool-busy",
+    max: "pool-max",
+    available: "pool-available",
+    utilization: "pool-utilization",
+    bar: "pool-utilization-bar",
+    waitTimeout: "pool-wait-timeout",
+    holdDuration: "pool-hold-duration",
+    result: "pool-experiment-result"
+});
+
+let poolExperimentRunning = false;
+let poolStatusRequestPending = false;
+let poolMonitoringTimer = null;
+
+function obtenirElementsPool() {
+
+    const elements = {};
+
+    for (const [cle, identifiant] of Object.entries(POOL_DOM_IDS)) {
+
+        const element = document.getElementById(identifiant);
+
+        if (!element) {
+            return null;
+        }
+
+        elements[cle] = element;
+    }
+
+    return elements;
+}
+
+/* -----------------------------------------
+   POOL STATUS READER
+   ----------------------------------------- */
+
+function validerEtatPool(donnees) {
+
+    if (
+        !donnees ||
+        typeof donnees !== "object" ||
+        Array.isArray(donnees)
+    ) {
+        throw new Error("Invalid pool status object");
+    }
+
+    if (donnees.scenario !== POOL_EXPECTED_SCENARIO) {
+        throw new Error("Unexpected pool scenario");
+    }
+
+    const champsNumeriques = [
+        "pool_min",
+        "pool_max",
+        "pool_opened",
+        "pool_busy",
+        "wait_timeout_ms",
+        "hold_seconds"
+    ];
+
+    for (const champ of champsNumeriques) {
+
+        if (
+            !Number.isSafeInteger(donnees[champ]) ||
+            donnees[champ] < 0
+        ) {
+            throw new Error(
+                "Invalid pool field: " + champ
+            );
+        }
+    }
+
+    if (
+        donnees.pool_max === 0 ||
+        donnees.pool_min > donnees.pool_max ||
+        donnees.pool_opened > donnees.pool_max ||
+        donnees.pool_busy > donnees.pool_opened ||
+        donnees.wait_timeout_ms === 0 ||
+        donnees.hold_seconds === 0
+    ) {
+        throw new Error("Inconsistent pool capacity");
+    }
+
+    if (
+        typeof donnees.stop_requested !== "boolean" ||
+        typeof donnees.execution_enabled !== "boolean"
+    ) {
+        throw new Error("Invalid pool safety flags");
+    }
+
+    return Object.freeze({
+        scenario: donnees.scenario,
+        pool_min: donnees.pool_min,
+        pool_max: donnees.pool_max,
+        pool_opened: donnees.pool_opened,
+        pool_busy: donnees.pool_busy,
+        wait_timeout_ms: donnees.wait_timeout_ms,
+        hold_seconds: donnees.hold_seconds,
+        stop_requested: donnees.stop_requested,
+        execution_enabled: donnees.execution_enabled,
+        pool_available:
+            donnees.pool_max - donnees.pool_busy,
+        utilization_pct:
+            Math.round(
+                donnees.pool_busy /
+                donnees.pool_max * 100
+            )
+    });
+}
+
+
+async function lireEtatPool() {
+
+    const controleur = new AbortController();
+
+    const timer = setTimeout(
+        () => controleur.abort(),
+        10000
+    );
+
+    try {
+
+        const reponse = await fetch(
+            POOL_STATUS_URL,
+            {
+                method: "GET",
+                cache: "no-store",
+                signal: controleur.signal
+            }
+        );
+
+        if (!reponse.ok) {
+            throw new Error(
+                "Pool status HTTP " + reponse.status
+            );
+        }
+
+        const donnees = await reponse.json();
+
+        return validerEtatPool(donnees);
+
+    } finally {
+
+        clearTimeout(timer);
+    }
+}
+
+/* -----------------------------------------
+   POOL DISPLAY FUNCTIONS
+   ----------------------------------------- */
+
+function afficherStatutPool(
+    message,
+    couleur = "var(--muted)"
+) {
+
+    const element = document.getElementById(
+        POOL_DOM_IDS.status
+    );
+
+    if (!element) {
+        return;
+    }
+
+    element.textContent = message;
+    element.style.color = couleur;
+}
+
+
+function afficherEtatPool(etat) {
+
+    const elements = obtenirElementsPool();
+
+    if (!elements) {
+        throw new Error("Pool DOM elements missing");
+    }
+
+    const donnees = validerEtatPool(etat);
+
+    elements.busy.textContent =
+        String(donnees.pool_busy);
+
+    elements.max.textContent =
+        String(donnees.pool_max);
+
+    elements.available.textContent =
+        String(donnees.pool_available);
+
+    elements.utilization.textContent =
+        donnees.utilization_pct + "%";
+
+    elements.waitTimeout.textContent =
+        donnees.wait_timeout_ms + " ms";
+
+    elements.holdDuration.textContent =
+        donnees.hold_seconds + " s";
+
+    elements.bar.max = 100;
+
+    elements.bar.value =
+        donnees.utilization_pct;
+
+    if (donnees.utilization_pct === 100) {
+
+        elements.bar.dataset.state = "saturated";
+
+        elements.utilization.style.color =
+            "var(--red)";
+
+    } else if (donnees.utilization_pct >= 80) {
+
+        elements.bar.dataset.state = "warning";
+
+        elements.utilization.style.color =
+            "var(--yellow)";
+
+    } else {
+
+        elements.bar.dataset.state = "normal";
+
+        elements.utilization.style.color =
+            "var(--green)";
+    }
+
+    return donnees;
+}
+
+
+function afficherPoolIndisponible() {
+
+    const elements = obtenirElementsPool();
+
+    if (elements) {
+
+        for (const cle of [
+            "busy",
+            "max",
+            "available",
+            "utilization",
+            "waitTimeout",
+            "holdDuration"
+        ]) {
+
+            elements[cle].textContent = "--";
+        }
+
+        elements.utilization.style.color =
+            "var(--muted)";
+
+        elements.bar.removeAttribute("value");
+
+        elements.bar.dataset.state = "unknown";
+
+        elements.button.disabled = true;
+    }
+
+    afficherStatutPool(
+        "Pool status unavailable.",
+        "var(--red)"
+    );
+}
+
+/* -----------------------------------------
+   POOL MONITORING ENGINE
+   ----------------------------------------- */
+
+const POOL_MONITORING_INTERVAL_MS = 1000;
+
+let poolMonitoringGeneration = 0;
+
+
+async function actualiserEtatPool() {
+
+    if (poolStatusRequestPending) {
+        return null;
+    }
+
+    const elements = obtenirElementsPool();
+
+    if (!elements) {
+
+        const bouton = document.getElementById(
+            POOL_DOM_IDS.button
+        );
+
+        if (bouton) {
+            bouton.disabled = true;
+        }
+
+        return null;
+    }
+
+    const generation = poolMonitoringGeneration;
+    const generationUI = poolUiGeneration;
+    const generationEmergency = poolEmergencyGeneration;
+
+    poolStatusRequestPending = true;
+
+    // Conserver la derniere autorisation valide.
+    // Ne desactiver que si une condition l'exige.
+    if (lancementPoolBloque()) {
+        elements.button.disabled = true;
+    }
+
+    try {
+
+        const etat = await lireEtatPool();
+
+        if (generation !== poolMonitoringGeneration) {
+            return null;
+        }
+
+        afficherEtatPool(etat);
+
+        if (
+            etat.stop_requested ||
+            etat.pool_busy !== 0 ||
+            !etat.execution_enabled ||
+            lancementPoolBloque()
+        ) {
+            elements.button.disabled = true;
+        }
+
+        // Pendant une experience, lire uniquement
+        // les indicateurs du pool.
+
+        if (poolLaunchPreparing || poolExperimentRunning) {
+            return etat;
+        }
+
+        if (emergencyPoolStopPending) {
+
+            afficherStatutPool(
+                "Emergency Stop in progress.",
+                "var(--yellow)"
+            );
+
+            return etat;
+        }
+
+        if (
+            poolLaunchUncertain ||
+            verrouPoolPersistantActif()
+        ) {
+
+            afficherStatutPool(
+                "Safety lock active. Laboratory verification required.",
+                "var(--red)"
+            );
+
+            return etat;
+        }
+
+        if (
+            etat.stop_requested ||
+            etat.pool_busy !== 0 ||
+            !etat.execution_enabled ||
+            lancementPoolBloque()
+        ) {
+
+            afficherStatutPool(
+                "Pool launch unavailable.",
+                "var(--yellow)"
+            );
+
+            return etat;
+        }
+
+        const [laboratoire, droits] = await Promise.all([
+            lireEtatNetworkLatency(),
+            lireAutorisationsCCC()
+        ]);
+
+        if (
+            generation !== poolMonitoringGeneration ||
+            generationUI !== poolUiGeneration ||
+            generationEmergency !== poolEmergencyGeneration ||
+            lancementPoolBloque()
+        ) {
+            elements.button.disabled = true;
+            return etat;
+        }
+
+        const autorise = poolAutorise(
+            laboratoire,
+            droits,
+            etat
+        );
+
+        elements.button.disabled = !autorise;
+
+        if (autorise) {
+
+            const dernier = poolLastExperimentResult
+                ? "Last experiment: " +
+                  poolLastExperimentResult.status.toUpperCase() +
+                  ". "
+                : "";
+
+            afficherStatutPool(
+                dernier + "Ready for controlled pool saturation.",
+                "var(--green)"
+            );
+
+        } else {
+
+            afficherStatutPool(
+                "Safety conditions not satisfied.",
+                "var(--yellow)"
+            );
+        }
+
+        return etat;
+
+    } catch (erreur) {
+
+        if (generation === poolMonitoringGeneration) {
+
+            const conserver =
+                poolLaunchPreparing ||
+                poolExperimentRunning ||
+                emergencyPoolStopPending;
+
+            const message = elements.status.textContent;
+            const couleur = elements.status.style.color;
+
+            afficherPoolIndisponible();
+
+            if (conserver) {
+
+                afficherStatutPool(message, couleur);
+
+            } else if (
+                poolLaunchUncertain ||
+                verrouPoolPersistantActif()
+            ) {
+
+                afficherStatutPool(
+                    "Safety lock active. Verification required.",
+                    "var(--red)"
+                );
+            }
+        }
+
+        return null;
+
+    } finally {
+
+        poolStatusRequestPending = false;
+    }
+}
+
+
+function demarrerMonitoringPool() {
+
+    if (poolMonitoringTimer !== null) {
+        return false;
+    }
+
+    if (!obtenirElementsPool()) {
+        return false;
+    }
+
+    poolMonitoringGeneration++;
+
+    poolMonitoringTimer = setInterval(() => {
+
+        void actualiserEtatPool();
+
+    }, POOL_MONITORING_INTERVAL_MS);
+
+    void actualiserEtatPool();
+
+    return true;
+}
+
+
+function arreterMonitoringPool() {
+
+    poolMonitoringGeneration++;
+
+    if (poolMonitoringTimer !== null) {
+
+        clearInterval(poolMonitoringTimer);
+
+        poolMonitoringTimer = null;
+    }
+
+    afficherPoolIndisponible();
+
+    afficherStatutPool(
+        "Pool monitoring stopped.",
+        "var(--muted)"
+    );
+}
+
+
+function initialiserMonitoringPool() {
+
+    const elements = obtenirElementsPool();
+
+    if (!elements) {
+
+        const bouton = document.getElementById(
+            POOL_DOM_IDS.button
+        );
+
+        if (bouton) {
+            bouton.disabled = true;
+        }
+
+        return false;
+    }
+
+    elements.button.disabled = true;
+
+    return demarrerMonitoringPool();
+}
+
+/* -----------------------------------------
+   POOL MONITORING LIFECYCLE
+   ----------------------------------------- */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initialiserMonitoringPool,
+    { once: true }
+);
+
+window.addEventListener(
+    "pagehide",
+    arreterMonitoringPool
+);
+
+window.addEventListener(
+    "pageshow",
+    function (evenement) {
+
+        if (evenement.persisted) {
+
+            initialiserMonitoringPool();
+        }
+    }
+);
+
+/* -----------------------------------------
+   POOL LAUNCH AUTHORIZATION
+   ----------------------------------------- */
+
+const POOL_ALLOWED_ORIGIN =
+    "http://127.0.0.1:5500";
+
+
+function poolAutorise(laboratoire, droits, etat) {
+
+    if (
+        !laboratoire ||
+        !droits ||
+        !etat ||
+        window.location.origin !== POOL_ALLOWED_ORIGIN ||
+        poolExperimentRunning
+    ) {
+        return false;
+    }
+
+    let pool;
+
+    try {
+
+        pool = validerEtatPool(etat);
+
+    } catch (_) {
+
+        return false;
+    }
+
+    return (
+
+        laboratoire.lab_status === "healthy" &&
+
+        laboratoire.active_faults === 0 &&
+
+        laboratoire.services?.oracle?.status
+            === "healthy" &&
+
+        laboratoire.services?.toxiproxy?.status
+            === "healthy" &&
+
+        droits.connection_pool_saturation_enabled
+            === true &&
+
+        droits.emergency_stop_enabled === true &&
+
+        droits.experiment_active === false &&
+
+        pool.execution_enabled === true &&
+
+        pool.stop_requested === false &&
+
+        pool.pool_busy === 0 &&
+
+        pool.pool_min === 1 &&
+
+        pool.pool_max === 5 &&
+
+        pool.wait_timeout_ms === 3000 &&
+
+        pool.hold_seconds === 8
+    );
+}
+
+
+async function lirePreconditionsLancementPool() {
+
+    if (
+        window.location.origin !== POOL_ALLOWED_ORIGIN ||
+        poolExperimentRunning
+    ) {
+        return null;
+    }
+
+    const [laboratoire, droits, pool] =
+        await Promise.all([
+
+            lireEtatNetworkLatency(),
+
+            lireAutorisationsCCC(),
+
+            lireEtatPool()
+        ]);
+
+    return Object.freeze({
+
+        laboratoire,
+
+        droits,
+
+        pool,
+
+        autorise: poolAutorise(
+            laboratoire,
+            droits,
+            pool
+        )
+    });
+}
+
+/* -----------------------------------------
+   POOL LAUNCH CONFIRMATION
+   ----------------------------------------- */
+
+function confirmerLancementPool() {
+
+    if (
+        window.location.origin !== POOL_ALLOWED_ORIGIN ||
+        poolExperimentRunning
+    ) {
+        return false;
+    }
+
+    const confirmation = window.prompt(
+
+        "CONNECTION POOL SATURATION - LABORATOIRE LOCAL\n\n" +
+
+        "Cette experience occupe les cinq connexions Oracle.\n\n" +
+
+        "Capacite maximale : 5 connexions.\n" +
+
+        "Duree de maintien : 8 secondes.\n" +
+
+        "Timeout acquisition : 3000 ms.\n\n" +
+
+        "Les requetes applicatives peuvent temporairement echouer.\n" +
+
+        "Emergency Stop reste disponible.\n" +
+
+        "Les connexions seront liberees automatiquement.\n\n" +
+
+        "Tapez POOL pour confirmer :"
+    );
+
+    return confirmation === "POOL";
+}
+
+/* -----------------------------------------
+   POOL SECURE POST REQUEST
+   ----------------------------------------- */
+
+const POOL_START_TIMEOUT_MS = 45000;
+
+let poolStartRequestPending = false;
+
+
+async function envoyerRequeteSaturationPool() {
+
+    if (
+        window.location.origin !== POOL_ALLOWED_ORIGIN
+    ) {
+        throw new Error("Invalid laboratory origin");
+    }
+
+    if (poolExperimentRunning !== true) {
+
+        throw new Error(
+            "Pool launch not registered"
+        );
+    }
+
+    if (poolStartRequestPending) {
+
+        throw new Error(
+            "Pool start request already pending"
+        );
+    }
+
+    poolStartRequestPending = true;
+
+    const controleur = new AbortController();
+
+    const timer = setTimeout(
+        () => controleur.abort(),
+        POOL_START_TIMEOUT_MS
+    );
+
+    try {
+
+        const reponse = await fetch(
+            POOL_START_URL,
+            {
+                method: "POST",
+
+                mode: "cors",
+
+                credentials: "omit",
+
+                cache: "no-store",
+
+                redirect: "error",
+
+                headers: {
+
+                    "X-Lab-Confirm":
+                        POOL_CONFIRMATION_HEADER
+                },
+
+                signal: controleur.signal
+            }
+        );
+
+        if (!reponse.ok) {
+
+            const erreur = new Error(
+                "Pool start HTTP " + reponse.status
+            );
+
+            erreur.httpStatus = reponse.status;
+
+            throw erreur;
+        }
+
+        const resultat = await reponse.json();
+
+        if (
+            !resultat ||
+            typeof resultat !== "object" ||
+            Array.isArray(resultat) ||
+            resultat.scenario !== POOL_EXPECTED_SCENARIO
+        ) {
+
+            throw new Error(
+                "Invalid pool experiment response"
+            );
+        }
+
+        if (
+            typeof resultat.experiment_id !== "string" ||
+            !/^[a-f0-9]{32}$/.test(
+                resultat.experiment_id
+            )
+        ) {
+
+            throw new Error(
+                "Invalid pool experiment identifier"
+            );
+        }
+
+        if (
+            ![
+                "completed",
+                "cancelled",
+                "failed",
+                "inconclusive"
+            ].includes(resultat.status)
+        ) {
+
+            throw new Error(
+                "Invalid pool experiment status"
+            );
+        }
+
+        return resultat;
+
+    } finally {
+
+        clearTimeout(timer);
+
+        poolStartRequestPending = false;
+    }
+}
+
+/* -----------------------------------------
+   POOL LAUNCH ORCHESTRATOR
+   ----------------------------------------- */
+
+let poolLaunchPreparing = false;
+let poolLaunchUncertain = false;
+let poolLastExperimentResult = null;
+
+
+async function executerConnectionPoolSaturation() {
+
+    if (
+        window.location.origin !== POOL_ALLOWED_ORIGIN ||
+        !POOL_LAUNCH_UI_ENABLED ||
+        poolMonitoringTimer === null ||
+        autresScenariosLocauxActifs() ||
+        emergencyPoolStopPending ||
+        verrouPoolPersistantActif() ||
+        poolLaunchPreparing ||
+        poolExperimentRunning ||
+        poolStartRequestPending ||
+        poolLaunchUncertain
+    ) {
+        return null;
+    }
+
+    const elements = obtenirElementsPool();
+
+    if (!elements) {
+
+        const bouton = document.getElementById(
+            POOL_DOM_IDS.button
+        );
+
+        if (bouton) {
+            bouton.disabled = true;
+        }
+
+        return null;
+    }
+
+    poolLaunchPreparing = true;
+    poolUiGeneration++;
+
+    elements.button.disabled = true;
+
+    let postDemande = false;
+    let jeton = null;
+
+    const generationEmergency = poolEmergencyGeneration;
+    const generationMonitoring = poolMonitoringGeneration;
+
+    try {
+
+        afficherStatutPool(
+            "Checking laboratory safety conditions.",
+            "var(--yellow)"
+        );
+
+        const preconditions =
+            await lirePreconditionsLancementPool();
+
+        if (
+            !preconditions ||
+            preconditions.autorise !== true
+        ) {
+
+            afficherStatutPool(
+                "Pool experiment not authorized.",
+                "var(--red)"
+            );
+
+            return null;
+        }
+
+        if (
+            emergencyPoolStopPending ||
+            generationEmergency !== poolEmergencyGeneration ||
+            generationMonitoring !== poolMonitoringGeneration
+        ) {
+
+            afficherStatutPool(
+                "Launch interrupted by Emergency Stop.",
+                "var(--yellow)"
+            );
+
+            return null;
+        }
+
+        if (!confirmerLancementPool()) {
+
+            afficherStatutPool(
+                "Experiment cancelled before launch.",
+                "var(--muted)"
+            );
+
+            return null;
+        }
+
+        afficherStatutPool(
+            "Rechecking laboratory safety conditions.",
+            "var(--yellow)"
+        );
+
+        const verificationFinale =
+            await lirePreconditionsLancementPool();
+
+        if (
+            !verificationFinale ||
+            verificationFinale.autorise !== true
+        ) {
+
+            afficherStatutPool(
+                "Safety conditions changed. Launch refused.",
+                "var(--red)"
+            );
+
+            return null;
+        }
+
+        if (
+            !poolAutorise(
+                verificationFinale.laboratoire,
+                verificationFinale.droits,
+                verificationFinale.pool
+            ) ||
+            emergencyPoolStopPending ||
+            generationEmergency !== poolEmergencyGeneration ||
+            generationMonitoring !== poolMonitoringGeneration ||
+            autresScenariosLocauxActifs() ||
+            verrouPoolPersistantActif() ||
+            poolStartRequestPending ||
+            poolLaunchUncertain
+        ) {
+
+            afficherStatutPool(
+                "Final safety verification failed.",
+                "var(--red)"
+            );
+
+            return null;
+        }
+
+        jeton = enregistrerVerrouPoolPersistant();
+
+        poolExperimentRunning = true;
+
+        poolLastExperimentResult = null;
+
+        elements.result.hidden = true;
+
+        afficherStatutPool(
+            "Pool saturation experiment running.",
+            "var(--yellow)"
+        );
+
+        postDemande = true;
+
+        const resultat =
+            await envoyerRequeteSaturationPool();
+
+        validerRapportPool(resultat);
+
+        poolLastExperimentResult = resultat;
+
+        if (resultat.status === "completed") {
+
+            afficherStatutPool(
+                "Pool saturation experiment completed.",
+                "var(--green)"
+            );
+
+        } else if (resultat.status === "cancelled") {
+
+            afficherStatutPool(
+                "Pool saturation experiment cancelled.",
+                "var(--yellow)"
+            );
+
+        } else if (resultat.status === "inconclusive") {
+
+            poolLaunchUncertain = true;
+
+            afficherStatutPool(
+                "Experiment inconclusive. Verification required.",
+                "var(--yellow)"
+            );
+
+        } else {
+
+            poolLaunchUncertain = true;
+
+            afficherStatutPool(
+                "Pool experiment failed. Verification required.",
+                "var(--red)"
+            );
+        }
+
+        afficherResultatPool(resultat);
+
+        if (
+            resultat.status === "completed" ||
+            resultat.status === "cancelled"
+        ) {
+
+            if (!libererVerrouPoolPersistant(jeton)) {
+
+                poolLaunchUncertain = true;
+
+                afficherStatutPool(
+                    "Result received. Safety lock requires verification.",
+                    "var(--yellow)"
+                );
+            }
+        }
+
+        return resultat;
+
+    } catch (erreur) {
+
+        if (postDemande) {
+
+            poolLaunchUncertain = true;
+
+            afficherStatutPool(
+                "Experiment state uncertain. Verify laboratory before restarting.",
+                "var(--red)"
+            );
+
+        } else {
+
+            afficherStatutPool(
+                "Unable to verify launch safety conditions.",
+                "var(--red)"
+            );
+        }
+
+        console.error(
+            "Pool launch error:",
+            erreur
+        );
+
+        return null;
+
+    } finally {
+
+        poolExperimentRunning = false;
+        poolLaunchPreparing = false;
+
+        // Le bouton reste verrouille pendant
+        // cette phase d'integration.
+
+        elements.button.disabled = true;
+    }
+}
+
+
+/* -----------------------------------------
+   POOL FINAL INTEGRATION
+   ----------------------------------------- */
+
+const POOL_LAUNCH_UI_ENABLED = true;
+
+const POOL_PERSISTENT_LOCK_KEY =
+    "ccc.pool.safety-lock.v1";
+
+let emergencyPoolStopPending = false;
+let poolEmergencyGeneration = 0;
+
+
+function verrouPoolPersistantActif() {
+
+    try {
+
+        return localStorage.getItem(
+            POOL_PERSISTENT_LOCK_KEY
+        ) !== null;
+
+    } catch (_) {
+
+        return true;
+    }
+}
+
+
+function enregistrerVerrouPoolPersistant() {
+
+    if (verrouPoolPersistantActif()) {
+
+        throw new Error(
+            "Persistent pool safety lock active"
+        );
+    }
+
+    const jeton = crypto.randomUUID();
+
+    localStorage.setItem(
+        POOL_PERSISTENT_LOCK_KEY,
+        jeton
+    );
+
+    if (
+        localStorage.getItem(
+            POOL_PERSISTENT_LOCK_KEY
+        ) !== jeton
+    ) {
+
+        throw new Error(
+            "Persistent pool safety lock not confirmed"
+        );
+    }
+
+    return jeton;
+}
+
+
+function libererVerrouPoolPersistant(jeton) {
+
+    try {
+
+        if (
+            !jeton ||
+            localStorage.getItem(
+                POOL_PERSISTENT_LOCK_KEY
+            ) !== jeton
+        ) {
+
+            return false;
+        }
+
+        localStorage.removeItem(
+            POOL_PERSISTENT_LOCK_KEY
+        );
+
+        return !verrouPoolPersistantActif();
+
+    } catch (_) {
+
+        return false;
+    }
+}
+
+
+function afficherResultatPool(resultat) {
+
+    const elements = obtenirElementsPool();
+
+    if (!elements) {
+        return false;
+    }
+
+    const rapport = validerRapportPool(resultat);
+
+    const monitoring = rapport.monitoring;
+
+    const acquises = rapport.results.filter(
+        worker => worker.acquired
+    ).length;
+
+    const liberees = rapport.results.filter(
+        worker => worker.acquired && worker.released
+    ).length;
+
+    const titre = document.createElement("strong");
+
+    titre.textContent =
+        "Experiment result: " +
+        rapport.status.toUpperCase();
+
+    const mesures = [
+        ["Experiment ID", rapport.experiment_id],
+        ["Duration", rapport.duration_s.toFixed(3) + " s"],
+        ["Peak connections", monitoring.peak_busy + "/5"],
+        ["Peak utilization", monitoring.peak_utilization_pct + "%"],
+        ["Monitoring samples", monitoring.samples],
+        ["Acquired connections", acquises + "/5"],
+        ["Released connections", liberees + "/" + acquises],
+        ["Busy after experiment", rapport.pool_busy_after],
+        ["Saturation detected", monitoring.saturation_detected ? "Yes" : "No"],
+        ["Monitoring errors", rapport.monitoring_errors.length]
+    ];
+
+    const lignes = mesures.map(([nom, valeur]) => {
+
+        const ligne = document.createElement("p");
+
+        ligne.textContent = nom + ": " + valeur;
+
+        return ligne;
+    });
+
+    elements.result.replaceChildren(
+        titre,
+        ...lignes
+    );
+
+    elements.result.hidden = false;
+
+    return true;
+}
+
+
+function initialiserBoutonPool() {
+
+    const elements = obtenirElementsPool();
+
+    if (!elements) {
+        return false;
+    }
+
+    elements.button.disabled = true;
+
+    if (
+        window.location.origin !== POOL_ALLOWED_ORIGIN
+    ) {
+
+        return false;
+    }
+
+    if (
+        elements.button.dataset.poolHandler === "ready"
+    ) {
+
+        return true;
+    }
+
+    elements.button.addEventListener(
+        "click",
+        function () {
+
+            if (
+                !POOL_LAUNCH_UI_ENABLED ||
+                elements.button.disabled ||
+                emergencyPoolStopPending ||
+                verrouPoolPersistantActif()
+            ) {
+
+                return;
+            }
+
+            void executerConnectionPoolSaturation();
+        }
+    );
+
+    elements.button.dataset.poolHandler = "ready";
+
+    return true;
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initialiserBoutonPool,
+    {once: true}
+);
+
+
+/* -----------------------------------------
+   POOL FINAL ACTIVATION HELPERS
+   ----------------------------------------- */
+
+let poolUiGeneration = 0;
+
+function autresScenariosLocauxActifs() {
+
+    return (
+        networkLatencyEnCours ||
+        cccDisconnectionEnCours ||
+        cccTimeoutEnCours
+    );
+}
+
+function lancementPoolBloque() {
+
+    return (
+        !POOL_LAUNCH_UI_ENABLED ||
+        window.location.origin !== POOL_ALLOWED_ORIGIN ||
+        poolMonitoringTimer === null ||
+        poolLaunchPreparing ||
+        poolExperimentRunning ||
+        poolStartRequestPending ||
+        poolLaunchUncertain ||
+        emergencyPoolStopPending ||
+        autresScenariosLocauxActifs() ||
+        verrouPoolPersistantActif()
+    );
+}
+
+function validerRapportPool(rapport) {
+
+    function entier(valeur) {
+        return Number.isSafeInteger(valeur) && valeur >= 0;
+    }
+
+    if (
+        !rapport ||
+        rapport.scenario !== POOL_EXPECTED_SCENARIO ||
+        rapport.workers !== 5 ||
+        rapport.pool_max_configured !== 5 ||
+        rapport.hold_seconds_configured !== 8 ||
+        !Number.isFinite(rapport.duration_s) ||
+        rapport.duration_s < 0 ||
+        !entier(rapport.pool_busy_after) ||
+        rapport.pool_busy_after > 5 ||
+        !Array.isArray(rapport.results) ||
+        rapport.results.length !== 5 ||
+        !Array.isArray(rapport.monitoring_errors)
+    ) {
+        throw new Error("Invalid pool report");
+    }
+
+    const monitoring = rapport.monitoring;
+
+    if (
+        !monitoring ||
+        !entier(monitoring.samples) ||
+        !entier(monitoring.peak_busy) ||
+        monitoring.peak_busy > 5 ||
+        !Number.isFinite(monitoring.peak_utilization_pct) ||
+        monitoring.peak_utilization_pct < 0 ||
+        monitoring.peak_utilization_pct > 100 ||
+        typeof monitoring.saturation_detected !== "boolean"
+    ) {
+        throw new Error("Invalid monitoring report");
+    }
+
+    for (const worker of rapport.results) {
+
+        if (
+            !worker ||
+            typeof worker.acquired !== "boolean" ||
+            typeof worker.released !== "boolean" ||
+            typeof worker.release_failed !== "boolean"
+        ) {
+            throw new Error("Invalid worker report");
+        }
+    }
+
+    if (
+        rapport.status === "completed" ||
+        rapport.status === "cancelled"
+    ) {
+
+        if (
+            rapport.pool_busy_after !== 0 ||
+            rapport.monitoring_errors.length !== 0 ||
+            rapport.results.some(
+                worker =>
+                    worker.release_failed ||
+                    (worker.acquired && !worker.released)
+            )
+        ) {
+            throw new Error("Pool restoration not confirmed");
+        }
+    }
+
+    if (
+        rapport.status === "completed" &&
+        (
+            monitoring.peak_busy !== 5 ||
+            monitoring.saturation_detected !== true ||
+            !rapport.results.every(
+                worker => worker.acquired && worker.released
+            )
+        )
+    ) {
+        throw new Error("Pool saturation not confirmed");
+    }
+
+    return rapport;
+}
+
+window.addEventListener("storage", function (evenement) {
+
+    if (
+        evenement.key === POOL_PERSISTENT_LOCK_KEY ||
+        evenement.key === null
+    ) {
+
+        const elements = obtenirElementsPool();
+
+        if (elements) {
+            elements.button.disabled = true;
+        }
+
+        void actualiserEtatPool();
+    }
+});

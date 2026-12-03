@@ -318,6 +318,14 @@ def lancer_disconnection(
         raise HTTPException(409, "Experiment launch in progress")
 
     try:
+        from backend import lab_pool_safety
+
+        if lab_pool_safety.experience_active():
+            raise HTTPException(
+                409,
+                "Connection Pool Saturation still active"
+            )
+
         verifier_experiences()
         verifier_proxy_initial()
         verifier_oracle()

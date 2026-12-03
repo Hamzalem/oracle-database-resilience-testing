@@ -8,6 +8,7 @@ import os
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from backend import lab_latency, lab_disconnection, lab_timeout
+from backend import lab_pool_safety
 
 router = APIRouter(prefix="/lab", tags=["Laboratory Controls"])
 
@@ -39,6 +40,7 @@ def experiment_controls(request: Request):
         actif(lab_latency.watchdog_process)
         or actif(lab_disconnection.watchdog_process)
         or actif(lab_timeout.watchdog_process)
+        or lab_pool_safety.experience_active()
     )
 
     informations = {
@@ -56,6 +58,11 @@ def experiment_controls(request: Request):
             chaos
             and urgence
             and os.getenv("ENABLE_LOCAL_TIMEOUT") == "1"
+        ),
+        "connection_pool_saturation_enabled": (
+            chaos
+            and urgence
+            and os.getenv("ENABLE_LOCAL_POOL_SATURATION") == "1"
         ),
         "emergency_stop_enabled": urgence,
         "experiment_active": experience_active

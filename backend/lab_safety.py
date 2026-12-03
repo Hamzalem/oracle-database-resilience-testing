@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import threading
+from backend import lab_pool_safety
 
 from pathlib import Path
 from urllib.request import ProxyHandler, build_opener
@@ -118,6 +119,9 @@ def arret_urgence(request: Request, response: Response):
         )
 
     try:
+        # Demander la liberation des connexions du test.
+        lab_pool_safety.demander_arret()
+
         if not SCRIPT.is_file():
             raise HTTPException(
                 503,

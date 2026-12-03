@@ -657,3 +657,134 @@ tbody tr:hover {
         transition: none;
     }
 }
+
+/* =========================================
+   CONNECTION POOL SATURATION
+   ========================================= */
+
+#connection-pool-card .pool-monitor {
+    margin: 14px 0 18px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+#connection-pool-card .pool-metrics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 100px), 1fr)
+    );
+    gap: 8px;
+}
+
+#connection-pool-card .pool-metric {
+    min-width: 0;
+    padding: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#connection-pool-card .pool-metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#connection-pool-card .pool-metric strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--accent);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+#connection-pool-card .pool-utilization-bar {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin: 14px 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 8px;
+    background: var(--border);
+    appearance: none;
+    color: var(--accent);
+    accent-color: var(--accent);
+}
+
+#connection-pool-card .pool-utilization-bar::-webkit-progress-bar {
+    background: var(--border);
+    border-radius: 8px;
+}
+
+#connection-pool-card .pool-utilization-bar::-webkit-progress-value {
+    background: currentColor;
+    border-radius: 8px;
+}
+
+#connection-pool-card .pool-utilization-bar::-moz-progress-bar {
+    background: currentColor;
+    border-radius: 8px;
+}
+
+#connection-pool-card .pool-utilization-bar[data-state="normal"] {
+    color: var(--green);
+}
+
+#connection-pool-card .pool-utilization-bar[data-state="warning"] {
+    color: var(--yellow);
+}
+
+#connection-pool-card .pool-utilization-bar[data-state="saturated"] {
+    color: var(--red);
+}
+
+#connection-pool-card .pool-utilization-bar[data-state="unknown"] {
+    color: var(--muted);
+}
+
+#connection-pool-card .pool-configuration p {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    min-height: 0;
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#connection-pool-card .pool-configuration strong {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+#connection-pool-card #connection-pool-saturation-status {
+    min-height: 0;
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+#connection-pool-card .pool-experiment-result {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#connection-pool-card .pool-experiment-result[hidden] {
+    display: none;
+}
+
+#connection-pool-card .pool-experiment-result p {
+    min-height: 0;
+    margin: 5px 0;
+}

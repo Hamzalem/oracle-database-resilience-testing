@@ -20,11 +20,15 @@ async def lifespan(app: FastAPI):
     database.initialiser_pool()
 
     try:
+        database.initialiser_pool_supervision()
         yield
     finally:
-        if database.pool is not None:
-            database.pool.close()
-            database.pool = None
+        try:
+            database.fermer_pool_supervision()
+        finally:
+            if database.pool is not None:
+                database.pool.close()
+                database.pool = None
 
 
 # ==========================================
@@ -395,3 +399,12 @@ app.include_router(experiment_controls_router)
 from backend.lab_timeout import router as lab_timeout_router
 
 app.include_router(lab_timeout_router)
+
+
+# ==========================================
+# CHAOS CONTROL CENTER - POOL SATURATION
+# ==========================================
+
+from backend.lab_pool_saturation import router as lab_pool_router
+
+app.include_router(lab_pool_router)

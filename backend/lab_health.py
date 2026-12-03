@@ -15,13 +15,13 @@ router = APIRouter(prefix="/lab", tags=["Local Laboratory"])
 
 
 def verifier_oracle():
-    """Verifie le pool Oracle existant."""
+    """Verifie Oracle via le pool de supervision."""
 
     try:
-        if database.pool is None:
+        if database.pool_supervision is None:
             return {"status": "unavailable"}
 
-        with database.pool.acquire() as connexion:
+        with database.pool_supervision.acquire() as connexion:
             connexion.call_timeout = 3000
 
             with connexion.cursor() as curseur:

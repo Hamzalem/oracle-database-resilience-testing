@@ -259,6 +259,14 @@ def lancer_latency(request: Request, response: Response):
         raise HTTPException(409, "Experiment operation in progress")
 
     try:
+        from backend import lab_pool_safety
+
+        if lab_pool_safety.experience_active():
+            raise HTTPException(
+                409,
+                "Connection Pool Saturation still active"
+            )
+
         if (
             watchdog_process is not None
             and watchdog_process.poll() is None
