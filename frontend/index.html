@@ -188,30 +188,99 @@
             </div>
 
             <div class="experiments-grid">
-                <article class="experiment-card">
+                <article class="experiment-card" id="network-latency-card">
                     <h3>Network Latency</h3>
-                    <p>Simulate delayed Oracle network responses.</p>
+                    <p class="experiment-description">Simulate delayed Oracle network responses.</p>
+
+                    <div class="pool-monitor">
+                        <div class="pool-metrics">
+                            <div class="pool-metric">
+                                <span>Target proxy</span>
+                                <strong>oracle-proxy</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Injected latency</span>
+                                <strong>150 ms</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Watchdog limit</span>
+                                <strong>30 s</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Recovery</span>
+                                <strong>Automatic</strong>
+                            </div>
+                        </div>
+                    </div>
+
                     <button id="run-network-latency" class="experiment-btn" type="button" disabled>Run Experiment</button>
-                    <p id="network-latency-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                    <p id="network-latency-status" class="experiment-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                    <div id="network-latency-result" class="pool-experiment-result" aria-live="polite" hidden></div>
                 </article>
 
-                <article class="experiment-card">
+                <article class="experiment-card" id="network-disconnection-card">
                     <h3>Network Disconnection</h3>
-                    <p>Evaluate application behavior during a proxy interruption.</p>
+                    <p class="experiment-description">Evaluate application behavior during a proxy interruption.</p>
+
+                    <div class="pool-monitor">
+                        <div class="pool-metrics">
+                            <div class="pool-metric">
+                                <span>Target proxy</span>
+                                <strong>oracle-proxy</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Disruption</span>
+                                <strong>Proxy disabled</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Watchdog limit</span>
+                                <strong>15 s</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Recovery</span>
+                                <strong>Automatic</strong>
+                            </div>
+                        </div>
+                    </div>
+
                     <button id="run-network-disconnection" class="experiment-btn" type="button" disabled>Run Experiment</button>
-                    <p id="network-disconnection-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                    <p id="network-disconnection-status" class="experiment-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                    <div id="network-disconnection-result" class="pool-experiment-result" aria-live="polite" hidden></div>
                 </article>
 
-                <article class="experiment-card">
+                <article class="experiment-card" id="connection-timeout-card">
                     <h3>Connection Timeout</h3>
-                    <p>Observe timeout handling and application recovery.</p>
+                    <p class="experiment-description">Observe timeout handling and application recovery.</p>
+
+                    <div class="pool-monitor">
+                        <div class="pool-metrics">
+                            <div class="pool-metric">
+                                <span>Target proxy</span>
+                                <strong>oracle-proxy</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Disruption</span>
+                                <strong>TCP timeout</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Watchdog limit</span>
+                                <strong>15 s</strong>
+                            </div>
+                            <div class="pool-metric">
+                                <span>Recovery</span>
+                                <strong>Automatic</strong>
+                            </div>
+                        </div>
+                    </div>
+
                     <button id="run-connection-timeout" class="experiment-btn" type="button" disabled>Run Experiment</button>
-                    <p id="connection-timeout-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                    <p id="connection-timeout-status" class="experiment-status" role="status" aria-live="polite">Waiting for local controller.</p>
+                    <div id="connection-timeout-result" class="pool-experiment-result" aria-live="polite" hidden></div>
                 </article>
 
                 <article class="experiment-card" id="connection-pool-card">
                     <h3>Connection Pool Saturation</h3>
-                    <p>Evaluate database connection pool behavior under controlled saturation.</p>
+                    <p class="experiment-description">Evaluate database connection pool behavior under controlled saturation.</p>
 
                     <div class="pool-monitor">
                         <div class="pool-metrics">
@@ -262,7 +331,7 @@
                         Run Experiment
                     </button>
 
-                    <p id="connection-pool-saturation-status"
+                    <p id="connection-pool-saturation-status" class="experiment-status"
                        role="status"
                        aria-live="polite">
                         Waiting for local controller.
@@ -279,8 +348,7 @@
 
                     <h3>Oracle Database Shutdown</h3>
 
-                    <p>Evaluate application resilience during a
-                       controlled Oracle database shutdown.</p>
+                    <p class="experiment-description">Evaluate application resilience during a controlled Oracle database shutdown.</p>
 
                     <div class="pool-monitor">
                         <div class="pool-metrics">
@@ -291,7 +359,7 @@
                             </div>
 
                             <div class="pool-metric">
-                                <span>Planned downtime</span>
+                                <span>Planned stopped period</span>
                                 <strong>12 s</strong>
                             </div>
 
@@ -315,7 +383,7 @@
                         Run Experiment
                     </button>
 
-                    <p id="oracle-shutdown-status"
+                    <p id="oracle-shutdown-status" class="experiment-status"
                        role="status"
                        aria-live="polite">
                         Waiting for local controller.
@@ -331,7 +399,7 @@
             </div>
 
             <p class="safety-note">
-                Network Latency and Network Disconnection have passed local laboratory validation. Connection Timeout has passed API, watchdog and dashboard validation. Only scenarios authorized by FastAPI can be launched. Connection Pool Saturation has passed local backend validation. Dashboard launches require local safety authorization and confirmation. Emergency Stop remains available.
+                All five scenarios have passed local functional validation. Failure injection is disabled by default. Only scenarios authorized by FastAPI can be launched, with explicit confirmation. Emergency Stop remains available. Network scenario observations must be checked against watchdog evidence.
             </p>
         </section>
 
