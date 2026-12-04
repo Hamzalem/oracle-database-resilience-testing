@@ -417,7 +417,7 @@ tbody tr:hover {
 
 .experiments-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
 }
 
@@ -427,7 +427,7 @@ tbody tr:hover {
 }
 
 .experiment-card p {
-    min-height: 65px;
+    min-height: 0;
     color: var(--muted);
     font-size: 12px;
 }
@@ -568,8 +568,7 @@ tbody tr:hover {
    ========================================= */
 
 @media (max-width: 1300px) {
-    .stats-grid,
-    .experiments-grid {
+    .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -662,45 +661,6 @@ tbody tr:hover {
    CONNECTION POOL SATURATION
    ========================================= */
 
-#connection-pool-card .pool-monitor {
-    margin: 14px 0 18px;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg);
-}
-
-#connection-pool-card .pool-metrics {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 100px), 1fr)
-    );
-    gap: 8px;
-}
-
-#connection-pool-card .pool-metric {
-    min-width: 0;
-    padding: 10px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-#connection-pool-card .pool-metric span {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.4;
-}
-
-#connection-pool-card .pool-metric strong {
-    display: block;
-    margin-top: 5px;
-    color: var(--accent);
-    font-size: 20px;
-    font-variant-numeric: tabular-nums;
-}
-
 #connection-pool-card .pool-utilization-bar {
     display: block;
     width: 100%;
@@ -762,95 +722,118 @@ tbody tr:hover {
     font-variant-numeric: tabular-nums;
 }
 
-#connection-pool-card #connection-pool-saturation-status {
-    min-height: 0;
-    margin: 12px 0 0;
-    overflow-wrap: anywhere;
-    font-size: 12px;
-}
-
-#connection-pool-card .pool-experiment-result {
-    margin-top: 12px;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 12px;
-    overflow-wrap: anywhere;
-}
-
-#connection-pool-card .pool-experiment-result[hidden] {
-    display: none;
-}
-
-#connection-pool-card .pool-experiment-result p {
-    min-height: 0;
-    margin: 5px 0;
-}
-
-/* ORACLE SHUTDOWN DESIGN FINAL */
-
-#oracle-shutdown-card {
-    grid-column: 1 / -1;
-}
-
-#oracle-shutdown-card p {
-    min-height: 0;
-    line-height: 1.6;
-}
-
-#oracle-shutdown-card .pool-monitor {
-    margin: 16px 0;
-}
-
-#oracle-shutdown-card .pool-metrics {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 150px), 1fr)
-    );
+/* Shared experiment card design */
+#experiments .experiment-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
 }
 
-#oracle-shutdown-card .pool-metric {
+#experiments .experiment-card h3,
+#experiments .experiment-description {
+    margin: 0;
+}
+
+#experiments .pool-monitor {
+    margin: 0;
+    min-width: 0;
+}
+
+#experiments .pool-metrics,
+#experiments .pool-experiment-result {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#experiments .pool-metric,
+#experiments .experiment-result-item {
+    min-width: 0;
     padding: 14px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
+    overflow-wrap: anywhere;
 }
 
-#oracle-shutdown-card .pool-metric span {
+#experiments .pool-metric span,
+#experiments .experiment-result-item span {
     display: block;
     color: var(--muted);
     font-size: 12px;
+    line-height: 1.4;
 }
 
-#oracle-shutdown-card .pool-metric strong {
+#experiments .pool-metric strong,
+#experiments .experiment-result-item strong {
     display: block;
-    margin-top: 8px;
+    margin-top: 6px;
     color: var(--accent);
     font-size: 20px;
+    font-variant-numeric: tabular-nums;
 }
 
-#oracle-shutdown-card .pool-experiment-result {
-    margin-top: 16px;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 220px), 1fr)
-    );
-    gap: 12px;
+#experiments .experiment-result-item strong {
+    font-size: 14px;
+    color: var(--text);
 }
 
-#oracle-shutdown-card .pool-experiment-result p {
-    min-height: 0;
+#experiments .experiment-result-item[data-state="success"] strong {
+    color: var(--green);
+}
+
+#experiments .experiment-result-item[data-state="warning"] strong {
+    color: var(--yellow);
+}
+
+#experiments .experiment-result-item[data-state="error"] strong {
+    color: var(--red);
+}
+
+#experiments .experiment-status {
     margin: 0;
     overflow-wrap: anywhere;
 }
 
-#oracle-shutdown-card .pool-experiment-result[hidden] {
+#experiments .pool-experiment-result {
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+}
+
+#experiments .pool-experiment-result[hidden] {
     display: none;
+}
+
+#experiments .experiment-result-heading {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: var(--text);
+}
+
+#experiments .experiment-result-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1150px) {
+    #experiments .pool-metrics,
+    #experiments .pool-experiment-result {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    #experiments .pool-metrics,
+    #experiments .pool-experiment-result {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #experiments .experiment-card {
+        padding: 16px;
+    }
 }
