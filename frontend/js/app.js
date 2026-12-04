@@ -678,6 +678,74 @@ const LATENCY_ENDPOINT =
 
 let networkLatencyEnCours = false;
 
+// Shared presentation only: does not grant permission or trigger requests.
+function afficherMesuresExperience(element, titre, mesures, note = "") {
+    if (!element) return;
+
+    const heading = document.createElement("strong");
+    heading.className = "experiment-result-heading";
+    heading.textContent = titre;
+
+    const items = mesures.map(([label, valeur, etat]) => {
+        const item = document.createElement("div");
+        item.className = "experiment-result-item";
+        if (etat) item.dataset.state = etat;
+
+        const nom = document.createElement("span");
+        nom.textContent = label;
+
+        const valeurElement = document.createElement("strong");
+        valeurElement.textContent = valeur === undefined || valeur === null
+            ? "Not reported"
+            : String(valeur);
+
+        item.append(nom, valeurElement);
+        return item;
+    });
+
+    element.replaceChildren(heading, ...items);
+    if (note) {
+        const detail = document.createElement("p");
+        detail.className = "experiment-result-note";
+        detail.textContent = note;
+        element.appendChild(detail);
+    }
+    element.hidden = false;
+}
+
+function debutObservationReseau(cle, donnees) {
+    const observation = {
+        id: typeof donnees.experiment_id === "string"
+            ? donnees.experiment_id : null,
+        limite: Number.isFinite(donnees.maximum_duration_s)
+            ? donnees.maximum_duration_s : null,
+        debut: performance.now()
+    };
+    afficherObservationReseau(cle, observation, "running");
+    return observation;
+}
+
+function afficherObservationReseau(cle, observation, statut) {
+    const element = document.getElementById(cle + "-result");
+    const observe = statut === "observed";
+    const running = statut === "running";
+    const duree = observation && !running
+        ? ((performance.now() - observation.debut) / 1000).toFixed(3) + " s"
+        : null;
+
+    afficherMesuresExperience(element, "Experiment observation", [
+        ["Experiment ID", observation?.id],
+        ["Status", running ? "Launch acknowledged" :
+            observe ? "Healthy state observed" : "Outcome not confirmed",
+            observe ? "success" : "warning"],
+        ["Watchdog limit", observation?.limite != null
+            ? observation.limite + " s" : null],
+        ["Time since acknowledgement", duree],
+        ["Supervision", observe ? "Healthy / no active faults" :
+            "Not confirmed", observe ? "success" : "warning"]
+    ], "Browser observation only. Verify the watchdog log for the final experiment outcome.");
+}
+
 function afficherStatutNetworkLatency(message, couleur = "#91a0b7") {
     const element = document.getElementById(
         "network-latency-status"
@@ -794,6 +862,7 @@ async function executerNetworkLatency() {
         return;
     }
 
+    let observation = null;
     networkLatencyEnCours = true;
     bouton.disabled = true;
     bouton.setAttribute("aria-busy", "true");
@@ -863,6 +932,7 @@ async function executerNetworkLatency() {
         }
 
         const id = experience.experiment_id || "inconnu";
+        observation = debutObservationReseau("network-latency", experience);
 
         afficherStatutNetworkLatency(
             "Experience " + id.slice(0, 8) +
@@ -909,6 +979,7 @@ async function executerNetworkLatency() {
             );
         }
 
+        afficherObservationReseau("network-latency", observation, "observed");
         afficherStatutNetworkLatency(
             "Reseau retabli. Oracle et Toxiproxy Healthy. " +
             "Consulter le journal pour confirmer le watchdog.",
@@ -916,6 +987,7 @@ async function executerNetworkLatency() {
         );
 
     } catch (erreur) {
+        afficherObservationReseau("network-latency", observation, "uncertain");
         afficherStatutNetworkLatency(
             "Echec ou resultat incertain : " +
             erreur.message +
@@ -1081,6 +1153,7 @@ async function executerNetworkDisconnection() {
         return;
     }
 
+    let observation = null;
     cccDisconnectionEnCours = true;
     bouton.disabled = true;
     bouton.setAttribute("aria-busy", "true");
@@ -1138,6 +1211,7 @@ async function executerNetworkDisconnection() {
             throw new Error("Reponse de lancement inattendue.");
         }
 
+        observation = debutObservationReseau("network-disconnection", resultat);
         afficherStatutDisconnection(
             "Coupure lancee. Attente de la restauration...",
             "#fbbf24"
@@ -1173,6 +1247,7 @@ async function executerNetworkDisconnection() {
             throw new Error("Restauration non confirmee.");
         }
 
+        afficherObservationReseau("network-disconnection", observation, "observed");
         afficherStatutDisconnection(
             "Reseau retabli : Oracle et Toxiproxy Healthy. " +
             "Verifier le journal watchdog.",
@@ -1180,6 +1255,7 @@ async function executerNetworkDisconnection() {
         );
 
     } catch (erreur) {
+        afficherObservationReseau("network-disconnection", observation, "uncertain");
         afficherStatutDisconnection(
             "Resultat incertain : " + erreur.message +
             ". Verifier Toxiproxy ou utiliser Emergency Stop.",
@@ -1378,6 +1454,7 @@ async function executerConnectionTimeout() {
     bouton.setAttribute("aria-busy", "true");
 
     let identifiant = null;
+    let observation = null;
 
     try {
         // Verification avant lancement
@@ -1441,6 +1518,7 @@ async function executerConnectionTimeout() {
         }
 
         identifiant = resultat.experiment_id;
+        observation = debutObservationReseau("connection-timeout", resultat);
 
         afficherStatutTimeout(
             "Timeout lance. Attente de la restauration...",
@@ -1488,6 +1566,7 @@ async function executerConnectionTimeout() {
 
         cccTimeoutResultat = true;
 
+        afficherObservationReseau("connection-timeout", observation, "observed");
         afficherStatutTimeout(
             "Reseau retabli. Oracle et Toxiproxy Healthy. " +
             "Experience : " + identifiant.slice(0, 8) +
@@ -1496,6 +1575,7 @@ async function executerConnectionTimeout() {
         );
 
     } catch (erreur) {
+        afficherObservationReseau("connection-timeout", observation, "uncertain");
         cccTimeoutResultat = true;
 
         afficherStatutTimeout(
@@ -2738,14 +2818,11 @@ function afficherResultatPool(resultat) {
         worker => worker.acquired && worker.released
     ).length;
 
-    const titre = document.createElement("strong");
-
-    titre.textContent =
-        "Experiment result: " +
-        rapport.status.toUpperCase();
-
     const mesures = [
         ["Experiment ID", rapport.experiment_id],
+        ["Status", rapport.status,
+            rapport.status === "completed" ? "success" :
+            rapport.status === "failed" ? "error" : "warning"],
         ["Duration", rapport.duration_s.toFixed(3) + " s"],
         ["Peak connections", monitoring.peak_busy + "/5"],
         ["Peak utilization", monitoring.peak_utilization_pct + "%"],
@@ -2757,21 +2834,7 @@ function afficherResultatPool(resultat) {
         ["Monitoring errors", rapport.monitoring_errors.length]
     ];
 
-    const lignes = mesures.map(([nom, valeur]) => {
-
-        const ligne = document.createElement("p");
-
-        ligne.textContent = nom + ": " + valeur;
-
-        return ligne;
-    });
-
-    elements.result.replaceChildren(
-        titre,
-        ...lignes
-    );
-
-    elements.result.hidden = false;
+    afficherMesuresExperience(elements.result, "Experiment report", mesures);
 
     return true;
 }
@@ -3052,32 +3115,27 @@ function afficherRapportShutdown(rapport) {
 
     if (!element) return;
 
+    const secondes = valeur => Number.isFinite(valeur)
+        ? valeur.toFixed(3) + " s" : null;
+
+    const ouiNon = valeur => valeur === true ? "Yes" :
+        valeur === false ? "No" : null;
+
     const champs = [
         ["Experiment ID", rapport.experiment_id],
-        ["Status", rapport.status],
-        ["Observed downtime", rapport.outage_seconds_observed],
-        ["Recovery time", rapport.recovery_seconds],
-        ["Recovery confirmed", rapport.recovery_confirmed],
-        ["Rescue required", rapport.rescue_required]
+        ["Status", rapport.status,
+            rapport.status === "completed" && rapport.recovery_confirmed === true
+                ? "success" : "warning"],
+        ["Observed stopped period", secondes(rapport.outage_seconds_observed)],
+        ["Watchdog recovery time", secondes(rapport.recovery_seconds)],
+        ["Recovery confirmed", ouiNon(rapport.recovery_confirmed),
+            rapport.recovery_confirmed === true ? "success" : "warning"],
+        ["Rescue required", ouiNon(rapport.rescue_required),
+            rapport.rescue_required === true ? "warning" : undefined]
     ];
 
-    element.replaceChildren();
-
-    for (const [nom, valeur] of champs) {
-
-        const ligne = document.createElement("p");
-
-        ligne.textContent = nom + ": " + (
-            valeur === undefined ? "--" :
-            typeof valeur === "number" ?
-                valeur.toFixed(3) + " s" :
-            String(valeur)
-        );
-
-        element.appendChild(ligne);
-    }
-
-    element.hidden = false;
+    afficherMesuresExperience(element, "Experiment report", champs,
+        "The stopped period is not the total application downtime.");
 }
 
 
@@ -3196,7 +3254,7 @@ async function actualiserShutdown() {
         if (!SHUTDOWN_UI_ENABLED || !etat.execution_enabled) {
 
             afficherStatutShutdown(
-                "Disabled - safety validation in progress.",
+                "Disabled - safe mode (failure injection not authorized).",
                 "#91a0b7"
             );
 
