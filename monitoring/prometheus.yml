@@ -11,4 +11,4 @@ scrape_configs:
   - job_name: "fastapi_oracle"
     metrics_path: /metrics
     static_configs:
-      - targets: ["host.docker.internal:8000"]
+      - targets: ["host.docker.internal:8001"]
