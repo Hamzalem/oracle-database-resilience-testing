@@ -408,3 +408,9 @@ app.include_router(lab_timeout_router)
 from backend.lab_pool_saturation import router as lab_pool_router
 
 app.include_router(lab_pool_router)
+
+
+# Oracle Database Shutdown
+from backend.lab_shutdown import router as lab_shutdown_router
+
+app.include_router(lab_shutdown_router)

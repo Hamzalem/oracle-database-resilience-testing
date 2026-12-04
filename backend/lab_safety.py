@@ -7,7 +7,9 @@ import json
 import os
 import subprocess
 import threading
+import re
 from backend import lab_pool_safety
+from backend.lab_experiment_guard import signal_shutdown_cancel
 
 from pathlib import Path
 from urllib.request import ProxyHandler, build_opener
@@ -53,6 +55,55 @@ def verifier_autorisation(request):
 
     if request.headers.get("x-lab-confirm") != CONFIRMATION:
         raise HTTPException(403, "Confirmation required")
+
+
+
+
+def demander_arret_shutdown(dossier=None):
+    """Demande une restauration sans executer Docker."""
+
+    if dossier is None:
+        dossier = PROJECT_DIR / "results" / "watchdog"
+
+    dossier = Path(dossier)
+
+    verrou = dossier / "oracle_shutdown.active"
+    manifeste = dossier / "oracle_shutdown.rescue.json"
+
+    try:
+        identifiant = verrou.read_text(
+            encoding="utf-8"
+        ).strip()
+
+    except FileNotFoundError:
+
+        if manifeste.exists():
+            raise RuntimeError(
+                "Etat Shutdown incoherent."
+            )
+
+        return None
+
+    if not re.fullmatch(r"[0-9a-f]{32}", identifiant):
+        raise RuntimeError(
+            "Identifiant Shutdown invalide."
+        )
+
+    signal = dossier / (
+        identifiant + ".shutdown.cancel"
+    )
+
+    try:
+
+        with signal.open("x", encoding="utf-8") as sortie:
+            sortie.write("CANCEL\n")
+
+    except FileExistsError:
+
+        if not signal.is_file():
+            raise RuntimeError("Signal annulation invalide.")
+
+    return identifiant
 
 
 def verifier_retablissement():
@@ -112,7 +163,32 @@ def arret_urgence(request: Request, response: Response):
     response.headers["Access-Control-Allow-Origin"] = ALLOWED_ORIGIN
     response.headers["Vary"] = "Origin"
 
+    signal_shutdown_cancel()
+
     if not operation_lock.acquire(blocking=False):
+
+        try:
+            shutdown_id = demander_arret_shutdown()
+
+            if shutdown_id is not None:
+
+                response.status_code = 202
+
+                return {
+                    "status": "recovery_requested",
+                    "scenario": "oracle_shutdown",
+                    "experiment_id": shutdown_id,
+                    "oracle_health": "pending",
+                    "proxy_status": "not_checked",
+                    "recovery_pending": True
+                }
+
+        except Exception:
+            raise HTTPException(
+                503,
+                "Shutdown cancellation not confirmed"
+            )
+
         raise HTTPException(
             status_code=409,
             detail="Emergency stop already running"
@@ -121,6 +197,15 @@ def arret_urgence(request: Request, response: Response):
     try:
         # Demander la liberation des connexions du test.
         lab_pool_safety.demander_arret()
+
+        try:
+            shutdown_id = demander_arret_shutdown()
+
+        except Exception:
+            raise HTTPException(
+                503,
+                "Oracle shutdown cancellation not confirmed"
+            )
 
         if not SCRIPT.is_file():
             raise HTTPException(
@@ -169,6 +254,19 @@ def arret_urgence(request: Request, response: Response):
                 503,
                 "Network restoration not confirmed"
             )
+
+        if shutdown_id is not None:
+
+            return {
+                "status": "recovery_requested",
+                "scenario": "oracle_shutdown",
+                "experiment_id": shutdown_id,
+                "proxy": "oracle-proxy",
+                "proxy_enabled": True,
+                "active_faults": 0,
+                "oracle_health": "pending",
+                "recovery_pending": True
+            }
 
         return {
             "status": "restored",

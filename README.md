@@ -79,7 +79,7 @@ The Oracle container uses the image `gvenzl/oracle-free:23-slim`. Image versions
 
 | Service | Port |
 |---|---|
-| FastAPI | 8000 |
+| FastAPI | 8001 |
 | Oracle Docker | 1522 |
 | Toxiproxy API | 8474 |
 | Toxiproxy Oracle proxy | 21521 |
@@ -160,15 +160,15 @@ The initialization script has been tested successfully in the local laboratory.
 
 Once Oracle, Toxiproxy, and the required environment variables are ready, start FastAPI:
 
-`python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`
+`python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001`
 
 The inventory endpoint is available at:
 
-`http://127.0.0.1:8000/inventory`
+`http://127.0.0.1:8001/inventory`
 
 The metrics endpoint is available at:
 
-`http://127.0.0.1:8000/metrics`
+`http://127.0.0.1:8001/metrics`
 
 ## 7. Database Schema
 
@@ -403,3 +403,50 @@ This PowerShell script provides a controlled way to restore normal Toxiproxy net
 The emergency recovery script does not automatically restart a stopped Oracle database container or terminate ongoing testing processes. These operations must be handled separately when necessary.
 
 The script is intended exclusively for the isolated Oracle resilience testing laboratory.
+
+## 18. Chaos Control Center
+
+| Failure Scenario | Validation |
+|---|---|
+| Network Latency | PASSED |
+| Network Disconnection | PASSED |
+| Connection Timeout | PASSED |
+| Connection Pool Saturation | PASSED |
+| Oracle Database Shutdown | PASSED |
+
+All five scenarios have passed local functional validation.
+
+- FastAPI: http://127.0.0.1:8001
+- Chaos Control Center: http://127.0.0.1:5500
+
+## 19. Oracle Shutdown Results
+
+| Experiment | Recovery time | Result |
+|---|---:|---|
+| Normal shutdown | 37.735 s | PASSED |
+| Emergency Stop | 36.191 s | PASSED |
+| Independent Windows rescue | 189.732 s | PASSED |
+| Dashboard test 1 | 34.761 s | PASSED |
+| Dashboard test 2 | 25.523 s | PASSED |
+
+Recovery measurements use different timing reference points.
+
+Detailed documentation: [Oracle Shutdown](docs/oracle_shutdown.md).
+
+## 20. Safety and Recovery
+
+- Failure injection disabled by default.
+- Emergency Stop available.
+- Mutual exclusion between experiments.
+- Independent watchdog and persistent recovery markers.
+- Permanent Windows recovery task every 60 seconds.
+- Oracle Data Pump backup and restoration validated.
+- Five tables and 12,510 restored rows verified.
+
+## 21. Current Limitations
+
+- Local laboratory only.
+- Fresh-machine deployment not yet validated.
+- Recovery depends on Windows and Docker Desktop.
+- Complete host failure recovery was not tested.
+- No production availability guarantees.

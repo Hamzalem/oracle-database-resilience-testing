@@ -274,6 +274,60 @@
                          hidden>
                     </div>
                 </article>
+                <article class="experiment-card"
+                         id="oracle-shutdown-card">
+
+                    <h3>Oracle Database Shutdown</h3>
+
+                    <p>Evaluate application resilience during a
+                       controlled Oracle database shutdown.</p>
+
+                    <div class="pool-monitor">
+                        <div class="pool-metrics">
+
+                            <div class="pool-metric">
+                                <span>Target container</span>
+                                <strong>oracle-lab</strong>
+                            </div>
+
+                            <div class="pool-metric">
+                                <span>Planned downtime</span>
+                                <strong>12 s</strong>
+                            </div>
+
+                            <div class="pool-metric">
+                                <span>Recovery timeout</span>
+                                <strong>360 s</strong>
+                            </div>
+
+                            <div class="pool-metric">
+                                <span>Rescue mechanism</span>
+                                <strong>Windows</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <button id="run-oracle-shutdown"
+                            class="experiment-btn"
+                            type="button"
+                            disabled>
+                        Run Experiment
+                    </button>
+
+                    <p id="oracle-shutdown-status"
+                       role="status"
+                       aria-live="polite">
+                        Waiting for local controller.
+                    </p>
+
+                    <div id="oracle-shutdown-result"
+                         class="pool-experiment-result"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                </article>
             </div>
 
             <p class="safety-note">

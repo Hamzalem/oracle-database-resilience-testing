@@ -487,7 +487,8 @@ async function executerEmergencyStop() {
         "ARRET D'URGENCE DU LABORATOIRE LOCAL\n\n" +
         "Cette action supprime les perturbations Toxiproxy " +
         "et reactive le proxy Oracle.\n" +
-        "Demande aussi la liberation du pool Oracle.\n\n" +
+        "Demande aussi la liberation du pool Oracle.\n" +
+        "Demande la restauration Oracle si Shutdown est actif.\n\n" +
         "Tapez ARRET pour confirmer :"
     );
 
@@ -539,6 +540,21 @@ async function executerEmergencyStop() {
         }
 
         const resultat = await reponse.json();
+
+        if (
+            resultat.status === "recovery_requested" &&
+            resultat.scenario === "oracle_shutdown" &&
+            resultat.recovery_pending === true
+        ) {
+
+            afficherMessageEmergency(
+                "Annulation Oracle demandee. " +
+                "Recuperation en attente de confirmation.",
+                "#fbbf24"
+            );
+
+            return;
+        }
 
         if (
             resultat.status !== "restored" ||
@@ -2946,4 +2962,401 @@ window.addEventListener("storage", function (evenement) {
 
         void actualiserEtatPool();
     }
+});
+
+
+/* ==========================================
+   ORACLE DATABASE SHUTDOWN - SUPERVISION
+   ========================================== */
+
+
+const SHUTDOWN_API = "http://127.0.0.1:8001";
+const SHUTDOWN_UI_ENABLED = false;
+
+const SHUTDOWN_STORAGE_KEY = "ccc.shutdown.experiment.v1";
+
+let shutdownStatusPending = false;
+let shutdownLaunching = false;
+
+
+function afficherStatutShutdown(message, couleur) {
+
+    const statut = document.getElementById(
+        "oracle-shutdown-status"
+    );
+
+    if (!statut) return;
+
+    statut.textContent = message;
+    statut.style.color = couleur;
+}
+
+
+async function requeteShutdown(path, options = {}, timeout = 8000) {
+
+    const controleur = new AbortController();
+
+    const timer = setTimeout(
+        () => controleur.abort(),
+        timeout
+    );
+
+    try {
+
+        const reponse = await fetch(SHUTDOWN_API + path, {
+            mode: "cors",
+            credentials: "omit",
+            cache: "no-store",
+            ...options,
+            signal: controleur.signal
+        });
+
+        return {
+            code: reponse.status,
+            data: await reponse.json()
+        };
+
+    } finally {
+
+        clearTimeout(timer);
+    }
+}
+
+
+function lireSuiviShutdown() {
+
+    const suivi = localStorage.getItem(
+        SHUTDOWN_STORAGE_KEY
+    );
+
+    if (!suivi) return null;
+
+    const objet = JSON.parse(suivi);
+
+    if (
+        objet.experiment_id !== null &&
+        !/^[a-f0-9]{32}$/.test(objet.experiment_id)
+    ) {
+        throw new Error("Invalid stored experiment");
+    }
+
+    return objet;
+}
+
+
+function afficherRapportShutdown(rapport) {
+
+    const element = document.getElementById(
+        "oracle-shutdown-result"
+    );
+
+    if (!element) return;
+
+    const champs = [
+        ["Experiment ID", rapport.experiment_id],
+        ["Status", rapport.status],
+        ["Observed downtime", rapport.outage_seconds_observed],
+        ["Recovery time", rapport.recovery_seconds],
+        ["Recovery confirmed", rapport.recovery_confirmed],
+        ["Rescue required", rapport.rescue_required]
+    ];
+
+    element.replaceChildren();
+
+    for (const [nom, valeur] of champs) {
+
+        const ligne = document.createElement("p");
+
+        ligne.textContent = nom + ": " + (
+            valeur === undefined ? "--" :
+            typeof valeur === "number" ?
+                valeur.toFixed(3) + " s" :
+            String(valeur)
+        );
+
+        element.appendChild(ligne);
+    }
+
+    element.hidden = false;
+}
+
+
+async function actualiserShutdown() {
+
+    const bouton = document.getElementById(
+        "run-oracle-shutdown"
+    );
+
+    if (!bouton || shutdownStatusPending || shutdownLaunching) {
+        return;
+    }
+
+    bouton.disabled = true;
+
+    if (window.location.origin !== "http://127.0.0.1:5500") {
+        return;
+    }
+
+    shutdownStatusPending = true;
+
+    try {
+
+        const suivi = lireSuiviShutdown();
+
+        const {code, data: etat} = await requeteShutdown(
+            "/lab/shutdown/status"
+        );
+
+        if (
+            code !== 200 ||
+            etat.scenario !== "oracle_shutdown" ||
+            typeof etat.experiment_active !== "boolean" ||
+            typeof etat.execution_enabled !== "boolean"
+        ) {
+            throw new Error("Invalid controller status");
+        }
+
+        if (suivi) {
+
+            if (!suivi.experiment_id) {
+
+                afficherStatutShutdown(
+                    "Launch uncertain. Manual verification required.",
+                    "#fbbf24"
+                );
+
+                return;
+            }
+
+            const resultat = await requeteShutdown(
+                "/lab/shutdown/report/" + suivi.experiment_id
+            );
+
+            if (resultat.code === 200) {
+
+                const rapport = resultat.data;
+
+                if (
+                    rapport.experiment_id !== suivi.experiment_id ||
+                    rapport.scenario !== "oracle_shutdown"
+                ) {
+                    throw new Error("Invalid report identity");
+                }
+
+                afficherRapportShutdown(rapport);
+
+                if (
+                    rapport.recovery_confirmed === true &&
+                    rapport.safety_lock_active === false &&
+                    etat.experiment_active === false
+                ) {
+
+                    localStorage.removeItem(SHUTDOWN_STORAGE_KEY);
+
+                    afficherStatutShutdown(
+                        "Recovery confirmed by experiment report.",
+                        "#34d399"
+                    );
+
+                } else {
+
+                    afficherStatutShutdown(
+                        "Recovery not confirmed. Verification required.",
+                        "#fbbf24"
+                    );
+                }
+
+            } else if (resultat.code === 404) {
+
+                afficherStatutShutdown(
+                    etat.experiment_active
+                        ? "Experiment or recovery in progress."
+                        : "Report pending. Verification required.",
+                    "#fbbf24"
+                );
+
+            } else {
+
+                throw new Error("Report unavailable");
+            }
+
+            return;
+        }
+
+        if (etat.experiment_active) {
+
+            afficherStatutShutdown(
+                "Experiment or recovery pending.",
+                "#fbbf24"
+            );
+
+            return;
+        }
+
+        if (!SHUTDOWN_UI_ENABLED || !etat.execution_enabled) {
+
+            afficherStatutShutdown(
+                "Disabled - safety validation in progress.",
+                "#91a0b7"
+            );
+
+            return;
+        }
+
+        const droits = await requeteShutdown(
+            "/lab/experiment-controls"
+        );
+
+        bouton.disabled = !(
+            droits.code === 200 &&
+            droits.data.oracle_shutdown_enabled === true &&
+            droits.data.experiment_active === false &&
+            droits.data.emergency_stop_enabled === true &&
+            !emergencyPoolStopPending &&
+            !shutdownLaunching &&
+            !verrouPoolPersistantActif()
+        );
+
+        afficherStatutShutdown(
+            bouton.disabled ? "Launch unavailable." : "Ready.",
+            "#91a0b7"
+        );
+
+    } catch (erreur) {
+
+        bouton.disabled = true;
+
+        afficherStatutShutdown(
+            "Controller or experiment status unavailable.",
+            "#fb7185"
+        );
+
+    } finally {
+
+        shutdownStatusPending = false;
+    }
+}
+
+
+async function executerOracleShutdown() {
+
+    const bouton = document.getElementById("run-oracle-shutdown");
+
+    if (
+        !SHUTDOWN_UI_ENABLED ||
+        !bouton ||
+        bouton.disabled ||
+        shutdownLaunching ||
+        emergencyPoolStopPending ||
+        window.location.origin !== "http://127.0.0.1:5500"
+    ) return;
+
+    const confirmation = window.prompt(
+        "ORACLE DATABASE SHUTDOWN - LOCAL LAB\n\n" +
+        "Target: oracle-lab\n" +
+        "Planned interruption: 12 seconds after shutdown.\n" +
+        "Emergency Stop remains available.\n\n" +
+        "Type SHUTDOWN to confirm:"
+    );
+
+    if (confirmation !== "SHUTDOWN") return;
+
+    shutdownLaunching = true;
+    bouton.disabled = true;
+
+    const generation = poolEmergencyGeneration;
+
+    try {
+
+        const droits = await requeteShutdown(
+            "/lab/experiment-controls"
+        );
+
+        const sante = await requeteShutdown("/lab/health");
+
+        if (
+            droits.code !== 200 ||
+            droits.data.oracle_shutdown_enabled !== true ||
+            droits.data.experiment_active !== false ||
+            droits.data.emergency_stop_enabled !== true ||
+            sante.code !== 200 ||
+            sante.data.lab_status !== "healthy" ||
+            sante.data.active_faults !== 0 ||
+            emergencyPoolStopPending ||
+            generation !== poolEmergencyGeneration ||
+            verrouPoolPersistantActif() ||
+            lireSuiviShutdown()
+        ) {
+            throw new Error("Launch conditions not satisfied");
+        }
+
+        localStorage.setItem(
+            SHUTDOWN_STORAGE_KEY,
+            JSON.stringify({experiment_id: null})
+        );
+
+        afficherStatutShutdown(
+            "Submitting controlled experiment...",
+            "#fbbf24"
+        );
+
+        const resultat = await requeteShutdown(
+            "/lab/shutdown/start",
+            {
+                method: "POST",
+                headers: {
+                    "X-Lab-Confirm": "START_LOCAL_SHUTDOWN"
+                }
+            },
+            120000
+        );
+
+        if (
+            resultat.code !== 202 ||
+            resultat.data.status !== "accepted" ||
+            resultat.data.scenario !== "oracle_shutdown" ||
+            !/^[a-f0-9]{32}$/.test(resultat.data.experiment_id)
+        ) {
+            throw new Error("Launch not confirmed");
+        }
+
+        localStorage.setItem(
+            SHUTDOWN_STORAGE_KEY,
+            JSON.stringify({
+                experiment_id: resultat.data.experiment_id
+            })
+        );
+
+        afficherStatutShutdown(
+            "Experiment accepted. Monitoring recovery...",
+            "#fbbf24"
+        );
+
+    } catch (erreur) {
+
+        afficherStatutShutdown(
+            "Launch refused or uncertain. Verify laboratory.",
+            "#fb7185"
+        );
+
+    } finally {
+
+        shutdownLaunching = false;
+
+        actualiserShutdown();
+    }
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const bouton = document.getElementById("run-oracle-shutdown");
+
+    if (!bouton) return;
+
+    bouton.addEventListener("click", executerOracleShutdown);
+
+    actualiserShutdown();
+
+    setInterval(actualiserShutdown, 3000);
 });

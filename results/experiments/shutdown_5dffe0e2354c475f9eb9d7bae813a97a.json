@@ -1,0 +1,13 @@
+{
+  "experiment_id": "5dffe0e2354c475f9eb9d7bae813a97a",
+  "scenario": "oracle_shutdown",
+  "status": "recovered_by_rescue",
+  "container": "oracle-lab",
+  "recovery_confirmed": true,
+  "rescue_required": false,
+  "rescue_used": true,
+  "watchdog_terminated": true,
+  "observed_recovery_seconds": 189.732,
+  "manual_validation_completed": true,
+  "finished_at_utc": "2026-12-04T16:02:01.572153+00:00"
+}

@@ -7,3 +7,11 @@ backups/
 !.env.example
 *.log
 .pytest_cache/
+
+# Runtime safety markers and database backups
+results/watchdog/
+*.dmp
+*.bkp
+*.pem
+*.key
+*.pfx

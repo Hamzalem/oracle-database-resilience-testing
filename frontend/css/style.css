@@ -788,3 +788,69 @@ tbody tr:hover {
     min-height: 0;
     margin: 5px 0;
 }
+
+/* ORACLE SHUTDOWN DESIGN FINAL */
+
+#oracle-shutdown-card {
+    grid-column: 1 / -1;
+}
+
+#oracle-shutdown-card p {
+    min-height: 0;
+    line-height: 1.6;
+}
+
+#oracle-shutdown-card .pool-monitor {
+    margin: 16px 0;
+}
+
+#oracle-shutdown-card .pool-metrics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 150px), 1fr)
+    );
+    gap: 12px;
+}
+
+#oracle-shutdown-card .pool-metric {
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#oracle-shutdown-card .pool-metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#oracle-shutdown-card .pool-metric strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+#oracle-shutdown-card .pool-experiment-result {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 220px), 1fr)
+    );
+    gap: 12px;
+}
+
+#oracle-shutdown-card .pool-experiment-result p {
+    min-height: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#oracle-shutdown-card .pool-experiment-result[hidden] {
+    display: none;
+}

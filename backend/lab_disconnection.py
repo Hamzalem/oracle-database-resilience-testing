@@ -319,6 +319,13 @@ def lancer_disconnection(
 
     try:
         from backend import lab_pool_safety
+        from backend.lab_experiment_guard import shutdown_active
+
+        if shutdown_active():
+            raise HTTPException(
+                409,
+                "Oracle Shutdown or recovery still active"
+            )
 
         if lab_pool_safety.experience_active():
             raise HTTPException(

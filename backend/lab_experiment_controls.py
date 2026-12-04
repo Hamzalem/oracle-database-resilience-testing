@@ -9,6 +9,9 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from backend import lab_latency, lab_disconnection, lab_timeout
 from backend import lab_pool_safety
+from backend.lab_experiment_guard import shutdown_active
+from backend.lab_shutdown import execution_enabled as shutdown_execution_enabled
+
 
 router = APIRouter(prefix="/lab", tags=["Laboratory Controls"])
 
@@ -36,7 +39,11 @@ def experiment_controls(request: Request):
     chaos = os.getenv("ENABLE_LOCAL_CHAOS") == "1"
     urgence = os.getenv("ENABLE_LOCAL_EMERGENCY_STOP") == "1"
 
+    oracle_shutdown_active = shutdown_active()
+
     experience_active = (
+        oracle_shutdown_active
+        or
         actif(lab_latency.watchdog_process)
         or actif(lab_disconnection.watchdog_process)
         or actif(lab_timeout.watchdog_process)
@@ -65,6 +72,8 @@ def experiment_controls(request: Request):
             and os.getenv("ENABLE_LOCAL_POOL_SATURATION") == "1"
         ),
         "emergency_stop_enabled": urgence,
+        "oracle_shutdown_enabled": shutdown_execution_enabled(),
+        "oracle_shutdown_active": oracle_shutdown_active,
         "experiment_active": experience_active
     }
 

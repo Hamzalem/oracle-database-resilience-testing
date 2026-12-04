@@ -1,0 +1,27 @@
+{
+  "experiment_id": "29f669b777d842eb875c33e388880f0b",
+  "emergency_response": {
+    "status": "recovery_requested",
+    "scenario": "oracle_shutdown",
+    "experiment_id": "29f669b777d842eb875c33e388880f0b",
+    "proxy": "oracle-proxy",
+    "proxy_enabled": true,
+    "active_faults": 0,
+    "oracle_health": "pending",
+    "recovery_pending": true
+  },
+  "watchdog_report": {
+    "experiment_id": "29f669b777d842eb875c33e388880f0b",
+    "scenario": "oracle_shutdown",
+    "status": "cancelled",
+    "container": "oracle-lab",
+    "outage_seconds_requested": 12,
+    "outage_seconds_observed": 0.0,
+    "recovery_seconds": 36.191,
+    "recovery_confirmed": true,
+    "timestamp_utc": "2026-12-04T15:40:55.998608+00:00",
+    "finished_at_utc": "2026-12-04T15:41:47.954452+00:00",
+    "safety_lock_active": false
+  },
+  "emergency_to_report_seconds": 38.217
+}

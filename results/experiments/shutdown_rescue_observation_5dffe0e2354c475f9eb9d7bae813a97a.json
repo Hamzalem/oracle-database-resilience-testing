@@ -1,0 +1,12 @@
+{
+  "experiment_id": "5dffe0e2354c475f9eb9d7bae813a97a",
+  "scenario": "oracle_shutdown_rescue",
+  "watchdog_pid": 3680,
+  "watchdog_terminated": true,
+  "rescue_confirmed": true,
+  "observed_recovery_seconds": 189.732,
+  "application_available": true,
+  "manual_validation_required": true,
+  "timestamp_utc": "2026-12-04T15:56:42.495344+00:00",
+  "rescue_log": "2026-12-04T15:53:34.224501+00:00 | Delai de securite non atteint.\r\n2026-12-04T15:54:33.653401+00:00 | Delai de securite non atteint.\r\n2026-12-04T15:55:33.768666+00:00 | SECOURS : redemarrage Oracle demande.\r\n2026-12-04T15:55:34.756499+00:00 | Commande docker start terminee.\r\n2026-12-04T15:55:34.975573+00:00 | Recuperation encore non confirmee.\r\n2026-12-04T15:56:33.958935+00:00 | Oracle deja actif.\r\n2026-12-04T15:56:35.278657+00:00 | Oracle et application disponibles.\r\n2026-12-04T15:56:35.280648+00:00 | Validation finale manuelle requise.\r\n"
+}

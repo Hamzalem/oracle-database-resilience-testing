@@ -116,6 +116,14 @@ def verifier_autorisation_pool(request):
 
 def verifier_preconditions_pool():
 
+    from backend.lab_experiment_guard import shutdown_active
+
+    if shutdown_active():
+        raise HTTPException(
+            409,
+            "Oracle Shutdown or recovery still active"
+        )
+
     if lab_pool_safety.experience_active():
         raise HTTPException(409, "Pool experiment already active")
 
