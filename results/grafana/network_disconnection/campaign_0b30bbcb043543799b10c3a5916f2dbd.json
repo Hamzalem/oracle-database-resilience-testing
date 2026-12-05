@@ -1,0 +1,762 @@
+{
+  "test_id": "0b30bbcb043543799b10c3a5916f2dbd",
+  "scenario": "network_disconnection",
+  "nominal_duration_s": 15,
+  "status": "validated",
+  "observations": [
+    {
+      "timestamp_utc": "2026-12-05T21:09:39.682396+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 101.829,
+      "started_elapsed_s": 0.13,
+      "finished_elapsed_s": 0.232,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:40.983223+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 24.616,
+      "started_elapsed_s": 1.431,
+      "finished_elapsed_s": 1.455,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:42.154844+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 20.021,
+      "started_elapsed_s": 2.602,
+      "finished_elapsed_s": 2.622,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:43.347075+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 23.011,
+      "started_elapsed_s": 3.794,
+      "finished_elapsed_s": 3.817,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:44.557584+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 19.63,
+      "started_elapsed_s": 5.005,
+      "finished_elapsed_s": 5.024,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:45.751959+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 30.522,
+      "started_elapsed_s": 6.199,
+      "finished_elapsed_s": 6.23,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:46.922377+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.747,
+      "started_elapsed_s": 7.37,
+      "finished_elapsed_s": 7.391,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:48.121762+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 22.702,
+      "started_elapsed_s": 8.569,
+      "finished_elapsed_s": 8.592,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:49.329298+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 20.437,
+      "started_elapsed_s": 9.777,
+      "finished_elapsed_s": 9.797,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:50.508900+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 22.954,
+      "started_elapsed_s": 10.956,
+      "finished_elapsed_s": 10.979,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:51.707153+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 19.401,
+      "started_elapsed_s": 12.154,
+      "finished_elapsed_s": 12.174,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:52.892143+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 32.063,
+      "started_elapsed_s": 13.339,
+      "finished_elapsed_s": 13.371,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:54.088968+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 27.914,
+      "started_elapsed_s": 14.536,
+      "finished_elapsed_s": 14.564,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:55.288128+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 31.616,
+      "started_elapsed_s": 15.735,
+      "finished_elapsed_s": 15.767,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:56.498230+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 17.88,
+      "started_elapsed_s": 16.945,
+      "finished_elapsed_s": 16.963,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:57.704967+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.029,
+      "started_elapsed_s": 18.152,
+      "finished_elapsed_s": 18.173,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:09:58.921474+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 17.987,
+      "started_elapsed_s": 19.369,
+      "finished_elapsed_s": 19.387,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:00.130722+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 19.959,
+      "started_elapsed_s": 20.578,
+      "finished_elapsed_s": 20.598,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:01.298527+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 18.632,
+      "started_elapsed_s": 21.746,
+      "finished_elapsed_s": 21.764,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:02.479074+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 22.785,
+      "started_elapsed_s": 22.926,
+      "finished_elapsed_s": 22.949,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:03.696874+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 20.14,
+      "started_elapsed_s": 24.144,
+      "finished_elapsed_s": 24.164,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:04.910253+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 24.076,
+      "started_elapsed_s": 25.357,
+      "finished_elapsed_s": 25.382,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:06.124421+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 20.43,
+      "started_elapsed_s": 26.572,
+      "finished_elapsed_s": 26.592,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:07.320848+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 22.884,
+      "started_elapsed_s": 27.768,
+      "finished_elapsed_s": 27.791,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:08.502543+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 20.193,
+      "started_elapsed_s": 28.95,
+      "finished_elapsed_s": 28.97,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:12.499948+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 29.093,
+      "started_elapsed_s": 32.947,
+      "finished_elapsed_s": 32.976,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:13.721986+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 5.058,
+      "started_elapsed_s": 34.169,
+      "finished_elapsed_s": 34.174,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:14.950754+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 22.946,
+      "started_elapsed_s": 35.398,
+      "finished_elapsed_s": 35.421,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:16.182043+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 6.643,
+      "started_elapsed_s": 36.629,
+      "finished_elapsed_s": 36.636,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:17.357060+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 5.176,
+      "started_elapsed_s": 37.804,
+      "finished_elapsed_s": 37.809,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:18.564450+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 6.053,
+      "started_elapsed_s": 39.012,
+      "finished_elapsed_s": 39.018,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:19.759925+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 16.324,
+      "started_elapsed_s": 40.207,
+      "finished_elapsed_s": 40.223,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:20.976544+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 14.883,
+      "started_elapsed_s": 41.424,
+      "finished_elapsed_s": 41.439,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:22.216086+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 6.019,
+      "started_elapsed_s": 42.663,
+      "finished_elapsed_s": 42.669,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:23.400711+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 4.989,
+      "started_elapsed_s": 43.848,
+      "finished_elapsed_s": 43.853,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:24.589688+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 8.145,
+      "started_elapsed_s": 45.037,
+      "finished_elapsed_s": 45.045,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:25.773570+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 15.544,
+      "started_elapsed_s": 46.221,
+      "finished_elapsed_s": 46.236,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:26.954998+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 4.538,
+      "started_elapsed_s": 47.402,
+      "finished_elapsed_s": 47.407,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:28.207345+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 179.688,
+      "started_elapsed_s": 48.655,
+      "finished_elapsed_s": 48.834,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:29.648998+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 28.898,
+      "started_elapsed_s": 50.096,
+      "finished_elapsed_s": 50.125,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:30.837903+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 19.105,
+      "started_elapsed_s": 51.285,
+      "finished_elapsed_s": 51.304,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:32.024360+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 40.915,
+      "started_elapsed_s": 52.472,
+      "finished_elapsed_s": 52.512,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:33.266696+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 23.377,
+      "started_elapsed_s": 53.714,
+      "finished_elapsed_s": 53.737,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:34.569495+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 40.648,
+      "started_elapsed_s": 55.017,
+      "finished_elapsed_s": 55.057,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:35.845726+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.052,
+      "started_elapsed_s": 56.293,
+      "finished_elapsed_s": 56.314,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:37.036866+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 25.344,
+      "started_elapsed_s": 57.484,
+      "finished_elapsed_s": 57.509,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:38.229391+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 20.686,
+      "started_elapsed_s": 58.677,
+      "finished_elapsed_s": 58.697,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:39.417084+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 18.754,
+      "started_elapsed_s": 59.864,
+      "finished_elapsed_s": 59.883,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:40.584802+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 19.002,
+      "started_elapsed_s": 61.032,
+      "finished_elapsed_s": 61.051,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:41.768820+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 32.26,
+      "started_elapsed_s": 62.216,
+      "finished_elapsed_s": 62.248,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:42.964242+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.59,
+      "started_elapsed_s": 63.411,
+      "finished_elapsed_s": 63.433,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:44.164745+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.668,
+      "started_elapsed_s": 64.612,
+      "finished_elapsed_s": 64.634,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:45.362433+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 259.798,
+      "started_elapsed_s": 65.81,
+      "finished_elapsed_s": 66.069,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:46.851571+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 61.271,
+      "started_elapsed_s": 67.299,
+      "finished_elapsed_s": 67.36,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:48.149749+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 31.966,
+      "started_elapsed_s": 68.597,
+      "finished_elapsed_s": 68.629,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:49.533466+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 47.384,
+      "started_elapsed_s": 69.981,
+      "finished_elapsed_s": 70.028,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:50.957243+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 37.461,
+      "started_elapsed_s": 71.404,
+      "finished_elapsed_s": 71.442,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:52.338813+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 40.441,
+      "started_elapsed_s": 72.786,
+      "finished_elapsed_s": 72.826,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:53.715531+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 48.823,
+      "started_elapsed_s": 74.163,
+      "finished_elapsed_s": 74.211,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:55.104443+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 39.049,
+      "started_elapsed_s": 75.552,
+      "finished_elapsed_s": 75.591,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:56.584993+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 50.657,
+      "started_elapsed_s": 77.032,
+      "finished_elapsed_s": 77.083,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:10:58.267642+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 52.518,
+      "started_elapsed_s": 78.715,
+      "finished_elapsed_s": 78.767,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    }
+  ],
+  "timestamp_utc": "2026-12-05T21:09:39.552749+00:00",
+  "grafana_from_ms": 1796504964552,
+  "experiment_id": "438f0ba4d2c24e3f9dd87195463b6164",
+  "observed_fault_duration_s": 15.767,
+  "proxy_restored_elapsed_s": 48.531,
+  "watchdog_log": "DISCONNECT_WATCHDOG_READY\nDISCONNECT_WATCHDOG : coupure detectee.\nDISCONNECT_WATCHDOG : delai maximal atteint.\nWATCHDOG : restauration confirmee.\nResultat : restored\n",
+  "final_health": {
+    "timestamp_utc": "2026-12-05T21:10:59.788136+00:00",
+    "lab_status": "healthy",
+    "active_faults": 0,
+    "services": {
+      "oracle": {
+        "status": "healthy"
+      },
+      "fastapi": {
+        "status": "healthy"
+      },
+      "toxiproxy": {
+        "status": "healthy",
+        "proxy_present": true,
+        "enabled": true,
+        "active_faults": 0
+      },
+      "prometheus": {
+        "status": "healthy"
+      },
+      "grafana": {
+        "status": "healthy"
+      }
+    }
+  },
+  "manifest_archived": true,
+  "summary": {
+    "baseline": {
+      "requests": 25,
+      "success_rate_pct": 100.0,
+      "errors": 0,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 25.778,
+      "median_ms": 21.747,
+      "p95_ms": 32.063,
+      "max_ms": 101.829
+    },
+    "injection": {
+      "requests": 13,
+      "success_rate_pct": 0.0,
+      "errors": 13,
+      "http_503": 13,
+      "transport_errors": 0,
+      "mean_ms": 11.185,
+      "median_ms": 6.643,
+      "p95_ms": 29.093,
+      "max_ms": 29.093
+    },
+    "transition": {
+      "requests": 0
+    },
+    "recovery": {
+      "requests": 24,
+      "success_rate_pct": 100.0,
+      "errors": 0,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 49.265,
+      "median_ms": 34.861,
+      "p95_ms": 179.688,
+      "max_ms": 259.798
+    }
+  },
+  "first_error_to_recovery_success_s": 15.858,
+  "grafana_to_ms": 1796505074819
+}
