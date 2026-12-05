@@ -42,6 +42,8 @@ CONFIRMATION = "START_LOCAL_DISCONNECTION"
 DURATION_S = 15
 watchdog_process = None
 
+LIVE_DISCONNECTION_ENABLED = False
+
 http = build_opener(ProxyHandler({}))
 
 
@@ -50,6 +52,9 @@ def autoriser(request):
 
     if adresse not in ("127.0.0.1", "::1"):
         raise HTTPException(403, "Local laboratory only")
+
+    if not LIVE_DISCONNECTION_ENABLED:
+        raise HTTPException(403, "Network safety validation pending")
 
     if os.getenv("ENABLE_LOCAL_CHAOS") != "1":
         raise HTTPException(403, "Chaos experiments disabled")
@@ -168,13 +173,14 @@ def demarrer_watchdog(identifiant):
     with journal.open("x", encoding="utf-8") as sortie:
         processus = subprocess.Popen(
             [
-                sys.executable,
+                str(Path(sys._base_executable).resolve(strict=True)),
                 "-u",
                 str(WATCHDOG),
                 "--watch"
             ],
             cwd=str(ROOT),
             env=environnement,
+            stdin=subprocess.DEVNULL,
             stdout=sortie,
             stderr=subprocess.STDOUT,
             creationflags=flags,
@@ -314,10 +320,25 @@ def lancer_disconnection(
 
     autoriser(request)
 
+    from backend import lab_safety
+    from backend import lab_network_protection as protection
+    from backend.lab_experiment_guard import shutdown_cancel_token
+
+    token = shutdown_cancel_token()
+    operation_acquise = False
+
     if not launch_lock.acquire(blocking=False):
         raise HTTPException(409, "Experiment launch in progress")
 
     try:
+
+        operation_acquise = lab_safety.operation_lock.acquire(
+            blocking=False
+        )
+
+        if not operation_acquise:
+            raise HTTPException(409, "Emergency Stop active")
+
         from backend import lab_pool_safety
         from backend.lab_experiment_guard import shutdown_active, network_recovery_pending
 
@@ -343,7 +364,13 @@ def lancer_disconnection(
         if not WATCHDOG.is_file() or not URGENCE.is_file():
             raise HTTPException(503, "Safety scripts missing")
 
+        try:
+            lab_latency.verifier_secours_windows()
+        except Exception:
+            raise HTTPException(503, "Network rescue preflight failed")
+
         identifiant = uuid.uuid4().hex
+        deadline = time.monotonic() + 7
 
         try:
             watchdog_process, journal = demarrer_watchdog(
@@ -355,27 +382,31 @@ def lancer_disconnection(
                 "Disconnect watchdog failed to start"
             )
 
-        # L'injection n'est permise qu'avec
-        # un watchdog encore vivant.
         try:
-            if watchdog_process.poll() is not None:
-                raise RuntimeError("Watchdog stopped before injection")
 
-            couper_proxy()
-
-            if watchdog_process.poll() is not None:
-                raise RuntimeError("Watchdog stopped after injection")
+            protection.injecter_protege(
+                identifiant,
+                "network_disconnection",
+                watchdog_process,
+                token,
+                couper_proxy,
+                deadline
+            )
 
         except Exception:
-            restaure = restauration_secours()
+
+            restaure = protection.restauration_secours(
+                identifiant,
+                "network_disconnection"
+            )
 
             raise HTTPException(
                 503,
-                "Disconnection not safely confirmed. "
+                "Injection not safely confirmed. "
                 + (
-                    "Emergency restoration verified."
+                    "Recovery verified."
                     if restaure
-                    else "Restoration NOT verified: check Toxiproxy."
+                    else "Recovery pending; verify Toxiproxy."
                 )
             )
 
@@ -413,4 +444,27 @@ def lancer_disconnection(
         return resultat
 
     finally:
+
+        if operation_acquise:
+            lab_safety.operation_lock.release()
+
         launch_lock.release()
+
+
+@router.post("/disconnection/close/{experiment_id}")
+def fermer_disconnection(
+    experiment_id: str,
+    request: Request
+):
+
+    from backend import lab_network_protection as protection
+
+    protection.autoriser_cloture(
+        request,
+        "CLOSE_LOCAL_DISCONNECTION"
+    )
+
+    return protection.cloturer_experience(
+        experiment_id,
+        "network_disconnection"
+    )

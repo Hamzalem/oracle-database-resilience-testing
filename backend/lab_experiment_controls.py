@@ -112,11 +112,13 @@ def experiment_controls(request: Request):
         "network_disconnection_enabled": (
             chaos
             and urgence
+            and lab_disconnection.LIVE_DISCONNECTION_ENABLED
             and os.getenv("ENABLE_LOCAL_DISCONNECTION") == "1"
         ),
         "network_timeout_enabled": (
             chaos
             and urgence
+            and lab_timeout.LIVE_TIMEOUT_ENABLED
             and os.getenv("ENABLE_LOCAL_TIMEOUT") == "1"
         ),
         "connection_pool_saturation_enabled": (

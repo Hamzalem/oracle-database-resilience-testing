@@ -33,24 +33,7 @@ def lire_proxy():
 
 
 def autorisation_valide(manifest, now):
-
-    if not isinstance(manifest, dict):
-        return False
-
-    identifiant = manifest.get("experiment_id")
-    timestamp = manifest.get("armed_epoch")
-
-    return (
-        isinstance(identifiant, str)
-        and re.fullmatch(r"[0-9a-f]{32}", identifiant)
-        is not None
-        and manifest.get("scenario") == "network_latency"
-        and manifest.get("toxic_name") == TOXIC_NAME
-        and manifest.get("injection_intent") is True
-        and type(timestamp) in (int, float)
-        and math.isfinite(timestamp)
-        and 0 < timestamp <= now
-    )
+    return policy.autorisation_valide(manifest, now)
 
 
 def proxy_valide(proxy):
@@ -66,28 +49,7 @@ def proxy_valide(proxy):
 
 
 def decider_action(manifest, proxy, now):
-
-    if manifest is None:
-        return "idle"
-
-    if not autorisation_valide(manifest, now):
-        return "refuse"
-
-    if not proxy_valide(proxy):
-        return "refuse"
-
-    toxics = proxy["toxics"]
-
-    if toxics and toxics != [EXPECTED_TOXIC]:
-        return "refuse"
-
-    if now - manifest["armed_epoch"] < SECURITY_DELAY:
-        return "wait"
-
-    if not toxics:
-        return "already_restored"
-
-    return "remove_latency"
+    return policy.decider_action(manifest, proxy, now)
 
 
 
@@ -99,6 +61,11 @@ if __package__:
     from .ccc_shutdown_coordination import verrou_docker
 else:
     from ccc_shutdown_coordination import verrou_docker
+
+if __package__:
+    from . import ccc_network_policy as policy
+else:
+    import ccc_network_policy as policy
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHDOG_DIR = ROOT / "results" / "watchdog"
@@ -126,24 +93,62 @@ def supprimer_latence():
             raise
 
 
+def reactiver_proxy():
+
+    client = build_opener(ProxyHandler({}))
+
+    requete = Request(
+        PROXY_URL,
+        data=json.dumps({"enabled": True}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    with client.open(requete, timeout=8) as response:
+
+        if response.status != 200:
+            raise RuntimeError("Reactivation non confirmee")
+
+
+def supprimer_timeout_toxic():
+
+    client = build_opener(ProxyHandler({}))
+
+    requete = Request(
+        PROXY_URL + "/toxics/ccc_connection_timeout",
+        method="DELETE"
+    )
+
+    try:
+
+        with client.open(requete, timeout=8) as response:
+
+            if response.status not in (200, 204):
+                raise RuntimeError("Suppression non confirmee")
+
+    except HTTPError as erreur:
+
+        if erreur.code != 404:
+            raise
+
+
 def executer_secours(
     dossier=WATCHDOG_DIR,
     lire=lire_proxy,
     supprimer=supprimer_latence,
-    horloge=time.time
+    horloge=time.time,
+    *,
+    reactiver=reactiver_proxy,
+    supprimer_timeout=supprimer_timeout_toxic
 ):
 
     dossier = Path(dossier)
 
     with verrou_docker(dossier / LOCK_NAME):
 
-        chemin = dossier / MANIFEST_NAME
+        manifest = lire_manifest(dossier)
 
-        try:
-            manifest = json.loads(
-                chemin.read_text(encoding="utf-8")
-            )
-        except FileNotFoundError:
+        if manifest is None:
             return "idle"
 
         now = horloge()
@@ -155,14 +160,20 @@ def executer_secours(
 
         action = decider_action(manifest, proxy, now)
 
-        if action != "remove_latency":
+        operations = {
+            "remove_latency": supprimer,
+            "enable_proxy": reactiver,
+            "remove_timeout": supprimer_timeout
+        }
+
+        if action not in operations:
             return action
 
-        supprimer()
+        operations[action]()
 
         final = lire()
 
-        if not proxy_valide(final) or final["toxics"]:
+        if not policy.proxy_sain(final):
             raise RuntimeError("Restauration non confirmee")
 
         return "restored"
@@ -187,8 +198,13 @@ def armer_secours(
     identifiant,
     dossier=WATCHDOG_DIR,
     lire=lire_proxy,
-    horloge=time.time
+    horloge=time.time,
+    *,
+    scenario="network_latency"
 ):
+    if not isinstance(scenario, str) or scenario not in policy.SCENARIOS:
+        raise ValueError("Scenario non autorise")
+
     dossier = Path(dossier)
     dossier.mkdir(parents=True, exist_ok=True)
 
@@ -206,8 +222,8 @@ def armer_secours(
 
         manifest = {
             "experiment_id": identifiant,
-            "scenario": "network_latency",
-            "toxic_name": TOXIC_NAME,
+            "scenario": scenario,
+            "toxic_name": policy.SCENARIOS[scenario]["toxic_name"],
             "injection_intent": True,
             "armed_epoch": now
         }
@@ -274,6 +290,9 @@ def restaurer_latence_autorisee(
         if manifest["experiment_id"] != identifiant:
             return "refuse"
 
+        if manifest["scenario"] != "network_latency":
+            return "refuse"
+
         proxy = lire()
 
         if not proxy_valide(proxy):
@@ -295,11 +314,112 @@ def restaurer_latence_autorisee(
         return "restored"
 
 
+
+def restaurer_reseau_autorise(
+    identifiant,
+    scenario,
+    dossier=WATCHDOG_DIR,
+    lire=lire_proxy,
+    supprimer=supprimer_latence,
+    horloge=time.time,
+    *,
+    reactiver=reactiver_proxy,
+    supprimer_timeout=supprimer_timeout_toxic
+):
+
+    dossier = Path(dossier)
+
+    with verrou_docker(dossier / LOCK_NAME):
+
+        manifest = lire_manifest(dossier)
+
+        if manifest is None:
+            return "no_authorization"
+
+        if not autorisation_valide(manifest, horloge()):
+            return "refuse"
+
+        if (
+            manifest["experiment_id"] != identifiant
+            or manifest["scenario"] != scenario
+        ):
+            return "refuse"
+
+        action = policy.etat_perturbation(
+            manifest, lire(), horloge()
+        )
+
+        if action in ("refuse", "already_restored"):
+            return action
+
+        operations = {
+            "remove_latency": supprimer,
+            "enable_proxy": reactiver,
+            "remove_timeout": supprimer_timeout
+        }
+
+        if action not in operations:
+            return "refuse"
+
+        operations[action]()
+
+        if not policy.proxy_sain(lire()):
+            raise RuntimeError("Restauration non confirmee")
+
+        return "restored"
+
+
+def restaurer_depuis_watchdog(scenario, valeur):
+
+    if __package__:
+        from .ccc_shutdown_coordination import CoordinationBusy
+    else:
+        from ccc_shutdown_coordination import CoordinationBusy
+
+    if not valeur:
+        raise RuntimeError("Signal READY absent")
+
+    signal = Path(valeur).resolve()
+
+    if (
+        signal.parent != WATCHDOG_DIR.resolve()
+        or signal.suffix != ".ready"
+        or not re.fullmatch(r"[0-9a-f]{32}", signal.stem)
+    ):
+        raise RuntimeError("Identifiant watchdog invalide")
+
+    limite = time.monotonic() + 10
+
+    while True:
+
+        try:
+            resultat = restaurer_reseau_autorise(
+                signal.stem, scenario
+            )
+            break
+
+        except CoordinationBusy:
+
+            if time.monotonic() >= limite:
+                raise RuntimeError("Verrou reseau indisponible")
+
+            time.sleep(0.5)
+
+    if resultat not in ("restored", "already_restored"):
+        raise RuntimeError(
+            "Restauration refusee : " + resultat
+        )
+
+    return resultat
+
+
 def cloturer_secours(
     identifiant,
     dossier=WATCHDOG_DIR,
     lire=lire_proxy,
-    horloge=time.time
+    horloge=time.time,
+    *,
+    scenario="network_latency"
 ):
 
     dossier = Path(dossier)
@@ -319,6 +439,9 @@ def cloturer_secours(
         if manifest["experiment_id"] != identifiant:
             return "refuse"
 
+        if manifest["scenario"] != scenario:
+            return "refuse"
+
         proxy = lire()
 
         action = decider_action(manifest, proxy, now)
@@ -330,7 +453,7 @@ def cloturer_secours(
             return "refuse"
 
         archive = dossier / (
-            "network_latency_" + identifiant + ".closed.json"
+            scenario + "_" + identifiant + ".closed.json"
         )
 
         if archive.exists():

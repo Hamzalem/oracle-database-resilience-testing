@@ -1,4 +1,4 @@
-﻿"""
+"""
 Chaos Control Center - Network Disconnection Watchdog.
 
 --check : verification sans modification.
@@ -50,42 +50,21 @@ def proxy_retabli():
 
 
 def restaurer():
-    if not URGENCE.is_file():
-        raise RuntimeError("Script d'urgence introuvable.")
 
-    print(
-        "DISCONNECT_WATCHDOG : restauration automatique...",
-        flush=True
+    if __package__:
+        from . import ccc_network_rescue as r
+    else:
+        import ccc_network_rescue as r
+
+    resultat = r.restaurer_depuis_watchdog(
+        "network_disconnection",
+        os.environ.get("CCC_DISCONNECT_READY_FILE")
     )
 
-    resultat = subprocess.run(
-        [
-            "powershell.exe",
-            "-NoProfile",
-            "-NonInteractive",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-File",
-            str(URGENCE)
-        ],
-        cwd=str(ROOT),
-        capture_output=True,
-        text=True,
-        errors="replace",
-        timeout=50,
-        shell=False
-    )
+    print("WATCHDOG : restauration confirmee.", flush=True)
+    print("Resultat :", resultat, flush=True)
 
-    if resultat.returncode != 0:
-        raise RuntimeError("Script de restauration en erreur.")
-
-    if not proxy_retabli():
-        raise RuntimeError("Restauration non confirmee.")
-
-    print(
-        "DISCONNECT_WATCHDOG : restauration confirmee.",
-        flush=True
-    )
+    return resultat
 
 
 def surveiller():

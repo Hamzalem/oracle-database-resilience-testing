@@ -29,12 +29,17 @@ TOXIC = "ccc_connection_timeout"
 http = build_opener(ProxyHandler({}))
 watchdog_process = None
 
+LIVE_TIMEOUT_ENABLED = False
+
 
 def autoriser(request):
     adresse = request.client.host if request.client else None
 
     if adresse not in ("127.0.0.1", "::1"):
         raise HTTPException(403, "Local laboratory only")
+
+    if not LIVE_TIMEOUT_ENABLED:
+        raise HTTPException(403, "Network safety validation pending")
 
     if os.getenv("ENABLE_LOCAL_CHAOS") != "1":
         raise HTTPException(403, "Chaos experiments disabled")
@@ -112,9 +117,10 @@ def demarrer_watchdog(identifiant):
 
     with journal.open("x", encoding="utf-8") as sortie:
         processus = subprocess.Popen(
-            [sys.executable, "-u", str(WATCHDOG), "--watch"],
+            [str(Path(sys._base_executable).resolve(strict=True)), "-u", str(WATCHDOG), "--watch"],
             cwd=str(ROOT),
             env=env,
+            stdin=subprocess.DEVNULL,
             stdout=sortie,
             stderr=subprocess.STDOUT,
             creationflags=flags,
@@ -238,10 +244,25 @@ def lancer_timeout(request: Request, response: Response):
 
     autoriser(request)
 
+    from backend import lab_safety
+    from backend import lab_network_protection as protection
+    from backend.lab_experiment_guard import shutdown_cancel_token
+
+    token = shutdown_cancel_token()
+    operation_acquise = False
+
     if not launch_lock.acquire(blocking=False):
         raise HTTPException(409, "Experiment launch in progress")
 
     try:
+
+        operation_acquise = lab_safety.operation_lock.acquire(
+            blocking=False
+        )
+
+        if not operation_acquise:
+            raise HTTPException(409, "Emergency Stop active")
+
         from backend import lab_pool_safety
         from backend.lab_experiment_guard import shutdown_active, network_recovery_pending
 
@@ -269,7 +290,13 @@ def lancer_timeout(request: Request, response: Response):
         if not WATCHDOG.is_file() or not URGENCE.is_file():
             raise HTTPException(503, "Safety scripts missing")
 
+        try:
+            lab_latency.verifier_secours_windows()
+        except Exception:
+            raise HTTPException(503, "Network rescue preflight failed")
+
         identifiant = uuid.uuid4().hex
+        deadline = time.monotonic() + 7
 
         try:
             watchdog_process, journal = demarrer_watchdog(
@@ -279,23 +306,30 @@ def lancer_timeout(request: Request, response: Response):
             raise HTTPException(503, "Watchdog startup failed")
 
         try:
-            if not actif(watchdog_process):
-                raise RuntimeError("Watchdog stopped")
 
-            injecter()
-
-            if not actif(watchdog_process):
-                raise RuntimeError("Watchdog stopped after injection")
+            protection.injecter_protege(
+                identifiant,
+                "connection_timeout",
+                watchdog_process,
+                token,
+                injecter,
+                deadline
+            )
 
         except Exception:
-            restaure = secours()
+
+            restaure = protection.restauration_secours(
+                identifiant,
+                "connection_timeout"
+            )
+
             raise HTTPException(
                 503,
                 "Injection not safely confirmed. "
                 + (
                     "Recovery verified."
                     if restaure
-                    else "Recovery NOT verified."
+                    else "Recovery pending; verify Toxiproxy."
                 )
             )
 
@@ -327,4 +361,27 @@ def lancer_timeout(request: Request, response: Response):
         return resultat
 
     finally:
+
+        if operation_acquise:
+            lab_safety.operation_lock.release()
+
         launch_lock.release()
+
+
+@router.post("/timeout/close/{experiment_id}")
+def fermer_timeout(
+    experiment_id: str,
+    request: Request
+):
+
+    from backend import lab_network_protection as protection
+
+    protection.autoriser_cloture(
+        request,
+        "CLOSE_LOCAL_TIMEOUT"
+    )
+
+    return protection.cloturer_experience(
+        experiment_id,
+        "connection_timeout"
+    )

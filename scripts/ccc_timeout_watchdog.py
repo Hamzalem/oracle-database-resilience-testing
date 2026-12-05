@@ -1,4 +1,4 @@
-﻿"""
+"""
 Chaos Control Center - Connection Timeout Watchdog.
 --check : verification sans injection.
 --watch : surveillance armee par le controleur local.
@@ -45,32 +45,21 @@ def proxy_normal():
 
 
 def restaurer():
-    if not URGENCE.is_file():
-        raise RuntimeError("Script d'urgence introuvable.")
 
-    print("TIMEOUT_WATCHDOG : restauration...", flush=True)
+    if __package__:
+        from . import ccc_network_rescue as r
+    else:
+        import ccc_network_rescue as r
 
-    resultat = subprocess.run(
-        [
-            "powershell.exe", "-NoProfile",
-            "-NonInteractive", "-ExecutionPolicy",
-            "Bypass", "-File", str(URGENCE)
-        ],
-        cwd=str(ROOT),
-        capture_output=True,
-        text=True,
-        errors="replace",
-        timeout=50,
-        shell=False
+    resultat = r.restaurer_depuis_watchdog(
+        "connection_timeout",
+        os.environ.get("CCC_TIMEOUT_READY_FILE")
     )
 
-    if resultat.returncode != 0 or not proxy_normal():
-        raise RuntimeError("Restauration non confirmee.")
+    print("WATCHDOG : restauration confirmee.", flush=True)
+    print("Resultat :", resultat, flush=True)
 
-    print(
-        "TIMEOUT_WATCHDOG : restauration confirmee.",
-        flush=True
-    )
+    return resultat
 
 
 def surveiller():

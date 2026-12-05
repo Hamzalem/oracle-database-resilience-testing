@@ -1,0 +1,271 @@
+{
+  "validation_id": "5c1fb1175df34e7d9e0a978078880112",
+  "experiment_id": "dab542ab25a546dcab5931be6b613324",
+  "scenario": "connection_timeout",
+  "timestamp_utc": "2026-12-05T20:50:28.729416+00:00",
+  "status": "passed",
+  "watchdog_pid": 26452,
+  "watchdog_terminated": true,
+  "orphaned_fault_detected": true,
+  "recovery_method": "windows_independent_rescue",
+  "observed_recovery_after_watchdog_loss_s": 47.564,
+  "rescue_log": "2026-12-05T20:51:20.553897+00:00 | NETWORK RESCUE : restored\r\n",
+  "manifest_archived": true,
+  "measurements": [
+    {
+      "elapsed_s": 0.14,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 1.188,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 2.246,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 3.313,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 4.357,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 5.416,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 6.487,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 7.544,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 8.604,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 9.655,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 10.708,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 11.76,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 12.807,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 13.862,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 14.91,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 15.956,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 17.022,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 18.083,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 19.154,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 20.197,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 21.245,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 22.297,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 23.345,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 24.39,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 25.436,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 26.512,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 27.568,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 28.634,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 29.708,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 30.753,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 31.796,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 32.836,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 33.882,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 34.943,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 36.004,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 37.073,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 38.119,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 39.167,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 40.231,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 41.283,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 42.34,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 43.382,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 44.427,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 45.469,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 46.518,
+      "active_toxics": 1,
+      "proxy_enabled": true
+    },
+    {
+      "elapsed_s": 47.564,
+      "active_toxics": 0,
+      "proxy_enabled": true
+    }
+  ],
+  "final_health": {
+    "timestamp_utc": "2026-12-05T20:51:21.705379+00:00",
+    "lab_status": "healthy",
+    "active_faults": 0,
+    "services": {
+      "oracle": {
+        "status": "healthy"
+      },
+      "fastapi": {
+        "status": "healthy"
+      },
+      "toxiproxy": {
+        "status": "healthy",
+        "proxy_present": true,
+        "enabled": true,
+        "active_faults": 0
+      },
+      "prometheus": {
+        "status": "healthy"
+      },
+      "grafana": {
+        "status": "healthy"
+      }
+    }
+  }
+}
