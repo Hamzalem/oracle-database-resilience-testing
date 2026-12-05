@@ -57,3 +57,21 @@ def signal_shutdown_cancel():
 
     with _shutdown_cancel_lock:
         _shutdown_cancel_generation += 1
+
+
+def network_recovery_pending(dossier=None):
+    """Bloque les experiences si un secours reseau reste arme."""
+
+    if dossier is None:
+        dossier = (
+            Path(__file__).resolve().parent.parent
+            / "results" / "watchdog"
+        )
+
+    try:
+        (Path(dossier) / "network_latency.rescue.json").lstat()
+        return True
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return True

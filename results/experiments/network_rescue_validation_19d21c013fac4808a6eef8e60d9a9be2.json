@@ -1,0 +1,19 @@
+{
+  "test_id": "19d21c013fac4808a6eef8e60d9a9be2",
+  "scenario": "network_latency",
+  "test_type": "watchdog_loss",
+  "timestamp_utc": "2026-12-05T19:33:37.859487+00:00",
+  "status": "validated",
+  "experiment_id": "4a167ba4b5ec4470aa508e0c59d43d70",
+  "watchdog_pid": 21472,
+  "observed_recovery_after_kill_s": 98.34,
+  "rescue_log": "2026-12-05T19:34:20.659075+00:00 | NETWORK RESCUE : wait\r\n2026-12-05T19:35:20.770137+00:00 | NETWORK RESCUE : restored\r\n",
+  "closure": {
+    "experiment_id": "4a167ba4b5ec4470aa508e0c59d43d70",
+    "scenario": "network_latency",
+    "status": "closed",
+    "manifest_archived": true,
+    "proxy_restored": true,
+    "oracle_health": "healthy"
+  }
+}

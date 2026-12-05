@@ -1,0 +1,11 @@
+{
+  "title": "Orders - HTTP 4xx",
+  "query": "(sum(rate(http_requests_total{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\",handler=\"/orders\",method=\"POST\",status=\"4xx\"}[5m])) or (0 * sum(rate(http_requests_total{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\",handler=\"/orders\",method=\"POST\"}[5m])))) and (sum(rate(http_requests_total{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\",handler=\"/orders\",method=\"POST\"}[5m])) > 0) and on() (up{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\"} == 1)",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "matrix",
+      "result": []
+    }
+  }
+}

@@ -155,6 +155,88 @@ def options_arret_urgence(request: Request, response: Response):
     response.status_code = 204
 
 
+def restaurer_reseau():
+    if not SCRIPT.is_file():
+        raise HTTPException(
+            503,
+            "Emergency stop script missing"
+        )
+
+    try:
+        resultat = subprocess.run(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                str(SCRIPT)
+            ],
+            cwd=str(PROJECT_DIR),
+            capture_output=True,
+            text=True,
+            errors="replace",
+            timeout=45,
+            shell=False
+        )
+
+    except subprocess.TimeoutExpired:
+        raise HTTPException(
+            503,
+            "Emergency stop timed out"
+        )
+
+    if resultat.returncode != 0:
+        raise HTTPException(
+            503,
+            "Emergency stop script failed"
+        )
+
+    try:
+        retabli = verifier_retablissement()
+    except Exception:
+        retabli = False
+
+    if not retabli:
+        raise HTTPException(
+            503,
+            "Network restoration not confirmed"
+        )
+
+
+
+
+def restaurer_reseau_coordonne():
+
+    import time
+
+    from scripts import ccc_network_rescue as r
+    from scripts.ccc_shutdown_coordination import CoordinationBusy
+
+    limite = time.monotonic() + 10
+
+    while True:
+
+        try:
+            with r.verrou_docker(
+                r.WATCHDOG_DIR / r.LOCK_NAME
+            ):
+                restaurer_reseau()
+
+            return
+
+        except CoordinationBusy:
+
+            if time.monotonic() >= limite:
+                raise HTTPException(
+                    503,
+                    "Network recovery lock unavailable"
+                )
+
+            time.sleep(0.5)
+
+
 @router.post("/emergency-stop")
 def arret_urgence(request: Request, response: Response):
 
@@ -207,53 +289,7 @@ def arret_urgence(request: Request, response: Response):
                 "Oracle shutdown cancellation not confirmed"
             )
 
-        if not SCRIPT.is_file():
-            raise HTTPException(
-                503,
-                "Emergency stop script missing"
-            )
-
-        try:
-            resultat = subprocess.run(
-                [
-                    "powershell.exe",
-                    "-NoProfile",
-                    "-NonInteractive",
-                    "-ExecutionPolicy",
-                    "Bypass",
-                    "-File",
-                    str(SCRIPT)
-                ],
-                cwd=str(PROJECT_DIR),
-                capture_output=True,
-                text=True,
-                errors="replace",
-                timeout=45,
-                shell=False
-            )
-
-        except subprocess.TimeoutExpired:
-            raise HTTPException(
-                503,
-                "Emergency stop timed out"
-            )
-
-        if resultat.returncode != 0:
-            raise HTTPException(
-                503,
-                "Emergency stop script failed"
-            )
-
-        try:
-            retabli = verifier_retablissement()
-        except Exception:
-            retabli = False
-
-        if not retabli:
-            raise HTTPException(
-                503,
-                "Network restoration not confirmed"
-            )
+        restaurer_reseau_coordonne()
 
         if shutdown_id is not None:
 

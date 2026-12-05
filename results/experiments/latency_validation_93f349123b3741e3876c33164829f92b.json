@@ -1,0 +1,140 @@
+{
+  "test_id": "93f349123b3741e3876c33164829f92b",
+  "scenario": "network_latency",
+  "test_type": "watchdog_regression",
+  "timestamp_utc": "2026-12-05T19:30:10.074107+00:00",
+  "status": "validated",
+  "observations": [
+    {
+      "elapsed_s": 2.879,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 3.95,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 5.005,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 6.072,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 7.129,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 8.237,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 9.306,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 10.377,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 11.45,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 12.516,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 13.566,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 14.624,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 15.671,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 16.731,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 17.778,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 18.843,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 19.887,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 20.934,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 21.977,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 23.02,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 24.077,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 25.119,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 26.189,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 27.249,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 28.304,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 29.35,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 30.392,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 31.436,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 32.477,
+      "active_faults": 1
+    },
+    {
+      "elapsed_s": 33.518,
+      "active_faults": 0
+    }
+  ],
+  "experiment_id": "274e324fdce242d393be297d132814c1",
+  "observed_fault_duration_s": 30.638,
+  "watchdog_log": "WATCHDOG_READY\nWATCHDOG : delai maximal atteint.\nWATCHDOG : restauration coordonnee...\nWATCHDOG : restauration confirmee.\nResultat : restored\n",
+  "closure": {
+    "experiment_id": "274e324fdce242d393be297d132814c1",
+    "scenario": "network_latency",
+    "status": "closed",
+    "manifest_archived": true,
+    "proxy_restored": true,
+    "oracle_health": "healthy"
+  }
+}

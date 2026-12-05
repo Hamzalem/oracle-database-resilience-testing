@@ -5,7 +5,7 @@ import os
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
-from backend.lab_experiment_guard import shutdown_active
+from backend.lab_experiment_guard import shutdown_active, network_recovery_pending
 
 
 router = APIRouter(
@@ -270,6 +270,9 @@ def lancer_experience_shutdown(request: Request, rehearsal=True):
 
         if not urgence_acquise:
             raise RuntimeError("Emergency Stop active")
+
+        if network_recovery_pending():
+            raise RuntimeError("Network recovery pending")
 
         if shutdown_active():
             raise RuntimeError("Shutdown active")

@@ -35,6 +35,8 @@ CONFIRMATION = "START_LOCAL_LATENCY"
 LATENCY_MS = 150
 MAX_DURATION = 30
 
+LIVE_NETWORK_LATENCY_ENABLED = False
+
 from backend.lab_experiment_guard import launch_lock as lock
 watchdog_process = None
 
@@ -46,6 +48,9 @@ def verifier_autorisation(request):
 
     if adresse not in ("127.0.0.1", "::1"):
         raise HTTPException(403, "Local laboratory only")
+
+    if not LIVE_NETWORK_LATENCY_ENABLED:
+        raise HTTPException(403, "Network safety validation pending")
 
     if os.getenv("ENABLE_LOCAL_CHAOS") != "1":
         raise HTTPException(403, "Chaos experiments disabled")
@@ -113,6 +118,36 @@ def verifier_oracle():
         raise HTTPException(503, "Oracle health check failed")
 
 
+
+def verifier_secours_windows():
+
+    pythonw = Path(
+        sys._base_executable
+    ).resolve(strict=True).with_name("pythonw.exe")
+
+    script = ROOT / "scripts" / "ccc_network_check_rescue.ps1"
+
+    if not pythonw.is_file() or not script.is_file():
+        raise RuntimeError("Network rescue protection missing")
+
+    subprocess.run(
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy", "Bypass",
+            "-File", str(script),
+            "-Pythonw", str(pythonw)
+        ],
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        timeout=30,
+        check=True,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+        shell=False
+    )
+
+
 def demarrer_watchdog(identifiant):
     dossier = ROOT / "results" / "watchdog"
     dossier.mkdir(parents=True, exist_ok=True)
@@ -132,13 +167,14 @@ def demarrer_watchdog(identifiant):
     with journal.open("x", encoding="utf-8") as sortie:
         processus = subprocess.Popen(
             [
-                sys.executable,
+                str(Path(sys._base_executable).resolve(strict=True)),
                 "-u",
                 str(WATCHDOG),
                 "--watch"
             ],
             cwd=str(ROOT),
             env=environnement,
+            stdin=subprocess.DEVNULL,
             stdout=sortie,
             stderr=subprocess.STDOUT,
             creationflags=flags,
@@ -218,6 +254,54 @@ def restauration_secours():
         pass
 
 
+
+def injecter_latence_protegee(identifiant, processus, token):
+
+    from scripts import ccc_network_rescue as r
+    from backend.lab_experiment_guard import shutdown_cancel_token
+
+    if shutdown_cancel_token() != token:
+        raise RuntimeError("Emergency cancellation requested")
+
+    if processus.poll() is not None:
+        raise RuntimeError("Watchdog inactive")
+
+    r.armer_secours(identifiant)
+
+    with r.verrou_docker(r.WATCHDOG_DIR / r.LOCK_NAME):
+
+        manifest = r.lire_manifest()
+        now = time.time()
+
+        if not r.autorisation_valide(manifest, now):
+            raise RuntimeError("Invalid recovery authorization")
+
+        if manifest["experiment_id"] != identifiant:
+            raise RuntimeError("Wrong experiment identity")
+
+        if now - manifest["armed_epoch"] > 10:
+            raise RuntimeError("Injection authorization expired")
+
+        if processus.poll() is not None:
+            raise RuntimeError("Watchdog inactive")
+
+        if shutdown_cancel_token() != token:
+            raise RuntimeError("Emergency cancellation requested")
+
+        verifier_proxy_libre()
+
+        if processus.poll() is not None:
+            raise RuntimeError("Watchdog inactive")
+
+        if shutdown_cancel_token() != token:
+            raise RuntimeError("Emergency cancellation requested")
+
+        injecter_latence()
+
+        if shutdown_cancel_token() != token:
+            raise RuntimeError("Emergency cancellation requested")
+
+
 @router.options("/latency/start", include_in_schema=False)
 def options_latency(request: Request, response: Response):
     adresse = request.client.host if request.client else None
@@ -255,12 +339,28 @@ def lancer_latency(request: Request, response: Response):
 
     verifier_autorisation(request)
 
+    from backend import lab_safety
+    from backend.lab_experiment_guard import shutdown_cancel_token
+
+    token = shutdown_cancel_token()
+    operation_acquise = False
+
     if not lock.acquire(blocking=False):
         raise HTTPException(409, "Experiment operation in progress")
 
     try:
+        operation_acquise = lab_safety.operation_lock.acquire(
+            blocking=False
+        )
+
+        if not operation_acquise:
+            raise HTTPException(409, "Emergency Stop active")
+
         from backend import lab_pool_safety
-        from backend.lab_experiment_guard import shutdown_active
+        from backend.lab_experiment_guard import shutdown_active, network_recovery_pending
+
+        if network_recovery_pending():
+            raise HTTPException(409, "Network recovery pending")
 
         if shutdown_active():
             raise HTTPException(
@@ -306,6 +406,11 @@ def lancer_latency(request: Request, response: Response):
         if not WATCHDOG.is_file() or not EMERGENCY.is_file():
             raise HTTPException(503, "Safety scripts missing")
 
+        try:
+            verifier_secours_windows()
+        except Exception:
+            raise HTTPException(503, "Network rescue preflight failed")
+
         identifiant = uuid.uuid4().hex
 
         try:
@@ -316,9 +421,24 @@ def lancer_latency(request: Request, response: Response):
             raise HTTPException(503, "Watchdog startup failed")
 
         try:
-            injecter_latence()
+            injecter_latence_protegee(
+                identifiant, watchdog_process, token
+            )
+
         except Exception:
-            restauration_secours()
+            from scripts import ccc_network_rescue as r
+
+            try:
+                resultat = r.restaurer_latence_autorisee(
+                    identifiant
+                )
+                print("Network fallback :", resultat, flush=True)
+
+            except Exception:
+                print(
+                    "Network fallback pending; rescue required",
+                    flush=True
+                )
             raise HTTPException(
                 503,
                 "Injection not confirmed; recovery attempted. "
@@ -356,4 +476,91 @@ def lancer_latency(request: Request, response: Response):
         return rapport
 
     finally:
+        if operation_acquise:
+            lab_safety.operation_lock.release()
+
         lock.release()
+
+
+def cloturer_experience_latence(identifiant):
+
+    import re
+
+    from backend import lab_safety
+    from scripts import ccc_network_rescue as r
+
+    if not re.fullmatch(r"[0-9a-f]{32}", identifiant):
+        raise HTTPException(400, "Invalid experiment ID")
+
+    if not lock.acquire(blocking=False):
+        raise HTTPException(409, "Experiment operation in progress")
+
+    operation_acquise = False
+
+    try:
+
+        operation_acquise = lab_safety.operation_lock.acquire(
+            blocking=False
+        )
+
+        if not operation_acquise:
+            raise HTTPException(409, "Emergency Stop active")
+
+        if (
+            watchdog_process is not None
+            and watchdog_process.poll() is None
+        ):
+            raise HTTPException(409, "Watchdog still active")
+
+        verifier_oracle()
+
+        try:
+            resultat = r.cloturer_secours(identifiant)
+
+        except Exception:
+            raise HTTPException(503, "Closure not confirmed")
+
+        if resultat == "wait":
+            raise HTTPException(409, "Recovery delay not elapsed")
+
+        if resultat == "no_authorization":
+            raise HTTPException(404, "No active recovery manifest")
+
+        if resultat != "closed":
+            raise HTTPException(409, "Closure refused")
+
+        return {
+            "experiment_id": identifiant,
+            "scenario": "network_latency",
+            "status": "closed",
+            "manifest_archived": True,
+            "proxy_restored": True,
+            "oracle_health": "healthy"
+        }
+
+    finally:
+
+        if operation_acquise:
+            lab_safety.operation_lock.release()
+
+        lock.release()
+
+
+@router.post("/latency/close/{experiment_id}")
+def fermer_latence(
+    experiment_id: str,
+    request: Request
+):
+
+    adresse = request.client.host if request.client else None
+
+    if adresse not in ("127.0.0.1", "::1"):
+        raise HTTPException(403, "Local laboratory only")
+
+    if request.headers.get("origin") != ORIGIN:
+        raise HTTPException(403, "Origin not authorized")
+
+    if request.headers.get("x-lab-confirm") != "CLOSE_LOCAL_LATENCY":
+        raise HTTPException(403, "Confirmation required")
+
+    return cloturer_experience_latence(experiment_id)

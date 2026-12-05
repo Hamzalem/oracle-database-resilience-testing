@@ -15,6 +15,16 @@ import time
 from pathlib import Path
 from urllib.request import ProxyHandler, build_opener
 
+import re
+
+if __package__:
+    from . import ccc_network_rescue as recuperation
+    from .ccc_shutdown_coordination import CoordinationBusy
+else:
+    import ccc_network_rescue as recuperation
+    from ccc_shutdown_coordination import CoordinationBusy
+
+
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 SCRIPT_URGENCE = PROJECT_DIR / "scripts" / "arret_urgence.ps1"
@@ -52,41 +62,54 @@ def verifier_proxy(propre=False):
     return proxy
 
 
+
 def restaurer():
-    if not SCRIPT_URGENCE.is_file():
-        raise RuntimeError("Script d'urgence introuvable.")
 
-    print("WATCHDOG : restauration automatique...", flush=True)
+    valeur = os.environ.get("CCC_WATCHDOG_READY_FILE")
 
-    resultat = subprocess.run(
-        [
-            "powershell.exe",
-            "-NoProfile",
-            "-NonInteractive",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-File",
-            str(SCRIPT_URGENCE)
-        ],
-        cwd=str(PROJECT_DIR),
-        capture_output=True,
-        text=True,
-        errors="replace",
-        timeout=50,
-        shell=False
-    )
+    if not valeur:
+        raise RuntimeError("Identifiant experience absent")
 
-    if resultat.returncode != 0:
+    signal = Path(valeur).resolve()
+
+    dossier = (PROJECT_DIR / "results" / "watchdog").resolve()
+
+    if signal.parent != dossier or signal.suffix != ".ready":
+        raise RuntimeError("Signal experience invalide")
+
+    identifiant = signal.stem
+
+    if not re.fullmatch(r"[0-9a-f]{32}", identifiant):
+        raise RuntimeError("Identifiant experience invalide")
+
+    print("WATCHDOG : restauration coordonnee...", flush=True)
+
+    limite = time.monotonic() + 10
+
+    while True:
+
+        try:
+            resultat = recuperation.restaurer_latence_autorisee(
+                identifiant
+            )
+            break
+
+        except CoordinationBusy:
+
+            if time.monotonic() >= limite:
+                raise RuntimeError("Verrou reseau indisponible")
+
+            time.sleep(0.5)
+
+    if resultat not in ("restored", "already_restored"):
         raise RuntimeError(
-            "Restauration automatique echouee : "
-            + resultat.stderr[-500:]
+            "Restauration non autorisee : " + resultat
         )
 
-    proxy = verifier_proxy(propre=True)
-
     print("WATCHDOG : restauration confirmee.", flush=True)
-    print("Proxy actif :", proxy["enabled"], flush=True)
-    print("Perturbations restantes : 0", flush=True)
+    print("Resultat :", resultat, flush=True)
+
+    return resultat
 
 
 def surveiller():

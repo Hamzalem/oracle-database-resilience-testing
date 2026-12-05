@@ -116,7 +116,10 @@ def verifier_autorisation_pool(request):
 
 def verifier_preconditions_pool():
 
-    from backend.lab_experiment_guard import shutdown_active
+    from backend.lab_experiment_guard import shutdown_active, network_recovery_pending
+
+    if network_recovery_pending():
+        raise HTTPException(409, "Network recovery pending")
 
     if shutdown_active():
         raise HTTPException(

@@ -1,0 +1,89 @@
+{
+  "title": "Temps de reponse moyen",
+  "query": "1000 * sum(rate(http_request_duration_seconds_sum{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\",handler=\"/inventory\"}[5m])) / sum(rate(http_request_duration_seconds_count{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\",handler=\"/inventory\"}[5m])) and (sum(rate(http_request_duration_seconds_count{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\",handler=\"/inventory\"}[5m])) > 0) and on() (up{job=\"fastapi_oracle\",instance=\"host.docker.internal:8001\"} == 1)",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "matrix",
+      "result": [
+        {
+          "metric": {},
+          "values": [
+            [
+              1796499472.581,
+              "17.397899999195943"
+            ],
+            [
+              1796499477.581,
+              "17.325155555833284"
+            ],
+            [
+              1796499482.581,
+              "17.41103076962575"
+            ],
+            [
+              1796499487.581,
+              "17.767827777990735"
+            ],
+            [
+              1796499492.581,
+              "18.138690908844264"
+            ],
+            [
+              1796499497.581,
+              "64.50389130433273"
+            ],
+            [
+              1796499502.581,
+              "147.21824399981415"
+            ],
+            [
+              1796499507.581,
+              "216.25888148129752"
+            ],
+            [
+              1796499512.581,
+              "275.63477241346845"
+            ],
+            [
+              1796499517.581,
+              "350.8936187497511"
+            ],
+            [
+              1796499522.581,
+              "393.64969999994224"
+            ],
+            [
+              1796499527.581,
+              "411.21528378386535"
+            ],
+            [
+              1796499532.581,
+              "372.932587804737"
+            ],
+            [
+              1796499537.581,
+              "334.53613260850113"
+            ],
+            [
+              1796499542.581,
+              "309.4846379997034"
+            ],
+            [
+              1796499547.581,
+              "282.96768181793266"
+            ],
+            [
+              1796499552.581,
+              "265.07059321985423"
+            ],
+            [
+              1796499557.581,
+              "249.63360476133872"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
