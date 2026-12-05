@@ -1,0 +1,608 @@
+{
+  "test_id": "4472e52802704113b6e0968d7be042e3",
+  "scenario": "connection_timeout",
+  "nominal_duration_s": 15,
+  "status": "validated",
+  "observations": [
+    {
+      "timestamp_utc": "2026-12-05T21:35:12.918979+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 97.691,
+      "started_elapsed_s": 0.143,
+      "finished_elapsed_s": 0.24,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:14.203199+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 27.31,
+      "started_elapsed_s": 1.427,
+      "finished_elapsed_s": 1.454,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:15.443260+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 25.418,
+      "started_elapsed_s": 2.667,
+      "finished_elapsed_s": 2.692,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:16.658367+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 37.678,
+      "started_elapsed_s": 3.882,
+      "finished_elapsed_s": 3.92,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:17.899203+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 24.143,
+      "started_elapsed_s": 5.123,
+      "finished_elapsed_s": 5.147,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:19.152240+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 23.909,
+      "started_elapsed_s": 6.376,
+      "finished_elapsed_s": 6.4,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:20.355803+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.945,
+      "started_elapsed_s": 7.58,
+      "finished_elapsed_s": 7.601,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:21.579015+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 28.934,
+      "started_elapsed_s": 8.803,
+      "finished_elapsed_s": 8.832,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:22.811501+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 24.674,
+      "started_elapsed_s": 10.035,
+      "finished_elapsed_s": 10.06,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:24.293847+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 284.724,
+      "started_elapsed_s": 11.518,
+      "finished_elapsed_s": 11.802,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:26.133986+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 112.664,
+      "started_elapsed_s": 13.358,
+      "finished_elapsed_s": 13.47,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:27.751786+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 77.564,
+      "started_elapsed_s": 14.975,
+      "finished_elapsed_s": 15.053,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:29.083319+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 25.611,
+      "started_elapsed_s": 16.307,
+      "finished_elapsed_s": 16.333,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:30.301600+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 25.807,
+      "started_elapsed_s": 17.525,
+      "finished_elapsed_s": 17.551,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:31.533275+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 29.609,
+      "started_elapsed_s": 18.757,
+      "finished_elapsed_s": 18.787,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:32.778391+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 25.395,
+      "started_elapsed_s": 20.002,
+      "finished_elapsed_s": 20.027,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:33.994541+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 35.445,
+      "started_elapsed_s": 21.218,
+      "finished_elapsed_s": 21.254,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:35.248243+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 26.719,
+      "started_elapsed_s": 22.472,
+      "finished_elapsed_s": 22.499,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:36.462429+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 35.482,
+      "started_elapsed_s": 23.686,
+      "finished_elapsed_s": 23.722,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:37.692549+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 21.514,
+      "started_elapsed_s": 24.916,
+      "finished_elapsed_s": 24.938,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:38.881729+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 23.662,
+      "started_elapsed_s": 26.105,
+      "finished_elapsed_s": 26.129,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:40.227970+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 48.483,
+      "started_elapsed_s": 27.452,
+      "finished_elapsed_s": 27.5,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:41.675223+00:00",
+      "phase": "baseline",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 52.036,
+      "started_elapsed_s": 28.899,
+      "finished_elapsed_s": 28.951,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:35:51.142194+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 10031.898,
+      "started_elapsed_s": 38.366,
+      "finished_elapsed_s": 48.398,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:02.372811+00:00",
+      "phase": "injection",
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 3008.482,
+      "started_elapsed_s": 49.596,
+      "finished_elapsed_s": 52.605,
+      "proxy_before": "fault",
+      "proxy_after": "fault"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:06.699157+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 275.927,
+      "started_elapsed_s": 53.923,
+      "finished_elapsed_s": 54.199,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:08.287294+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 56.608,
+      "started_elapsed_s": 55.511,
+      "finished_elapsed_s": 55.568,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:09.633811+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 26.825,
+      "started_elapsed_s": 56.857,
+      "finished_elapsed_s": 56.884,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:10.915472+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 36.087,
+      "started_elapsed_s": 58.139,
+      "finished_elapsed_s": 58.175,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:12.152157+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 25.437,
+      "started_elapsed_s": 59.376,
+      "finished_elapsed_s": 59.401,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:13.433280+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 38.37,
+      "started_elapsed_s": 60.657,
+      "finished_elapsed_s": 60.695,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:14.795515+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 45.081,
+      "started_elapsed_s": 62.019,
+      "finished_elapsed_s": 62.064,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:16.152043+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 48.039,
+      "started_elapsed_s": 63.376,
+      "finished_elapsed_s": 63.424,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:17.634079+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 62.349,
+      "started_elapsed_s": 64.858,
+      "finished_elapsed_s": 64.92,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:19.049232+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 42.275,
+      "started_elapsed_s": 66.273,
+      "finished_elapsed_s": 66.315,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:20.340370+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 30.405,
+      "started_elapsed_s": 67.564,
+      "finished_elapsed_s": 67.594,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:21.614242+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 35.483,
+      "started_elapsed_s": 68.838,
+      "finished_elapsed_s": 68.873,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:22.967520+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 32.64,
+      "started_elapsed_s": 70.191,
+      "finished_elapsed_s": 70.224,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:24.271913+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 28.642,
+      "started_elapsed_s": 71.496,
+      "finished_elapsed_s": 71.524,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:25.564276+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 34.167,
+      "started_elapsed_s": 72.788,
+      "finished_elapsed_s": 72.822,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:26.799922+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 24.911,
+      "started_elapsed_s": 74.024,
+      "finished_elapsed_s": 74.048,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:28.058966+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 38.304,
+      "started_elapsed_s": 75.283,
+      "finished_elapsed_s": 75.321,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:29.356062+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 29.366,
+      "started_elapsed_s": 76.58,
+      "finished_elapsed_s": 76.609,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:30.686801+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 56.776,
+      "started_elapsed_s": 77.91,
+      "finished_elapsed_s": 77.967,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:31.966963+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 26.576,
+      "started_elapsed_s": 79.191,
+      "finished_elapsed_s": 79.217,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:33.178707+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 32.764,
+      "started_elapsed_s": 80.402,
+      "finished_elapsed_s": 80.435,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:34.431832+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 31.526,
+      "started_elapsed_s": 81.655,
+      "finished_elapsed_s": 81.687,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    },
+    {
+      "timestamp_utc": "2026-12-05T21:36:35.672542+00:00",
+      "phase": "recovery",
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 31.923,
+      "started_elapsed_s": 82.896,
+      "finished_elapsed_s": 82.928,
+      "proxy_before": "healthy",
+      "proxy_after": "healthy"
+    }
+  ],
+  "timestamp_utc": "2026-12-05T21:35:12.776313+00:00",
+  "grafana_from_ms": 1796506497776,
+  "experiment_id": "5332d1af1feb4844911765f5dfdeab37",
+  "observed_fault_duration_s": 15.736,
+  "proxy_restored_elapsed_s": 53.786,
+  "watchdog_log": "TIMEOUT_WATCHDOG_READY\nTIMEOUT_WATCHDOG : timeout detecte.\nTIMEOUT_WATCHDOG : delai maximal atteint.\nWATCHDOG : restauration confirmee.\nResultat : restored\n",
+  "final_health": {
+    "timestamp_utc": "2026-12-05T21:36:37.170196+00:00",
+    "lab_status": "healthy",
+    "active_faults": 0,
+    "services": {
+      "oracle": {
+        "status": "healthy"
+      },
+      "fastapi": {
+        "status": "healthy"
+      },
+      "toxiproxy": {
+        "status": "healthy",
+        "proxy_present": true,
+        "enabled": true,
+        "active_faults": 0
+      },
+      "prometheus": {
+        "status": "healthy"
+      },
+      "grafana": {
+        "status": "healthy"
+      }
+    }
+  },
+  "manifest_archived": true,
+  "summary": {
+    "baseline": {
+      "requests": 23,
+      "success_rate_pct": 100.0,
+      "errors": 0,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 49.409,
+      "median_ms": 27.31,
+      "p95_ms": 112.664,
+      "max_ms": 284.724
+    },
+    "injection": {
+      "requests": 2,
+      "success_rate_pct": 0.0,
+      "errors": 2,
+      "http_503": 2,
+      "transport_errors": 0,
+      "mean_ms": 6520.19,
+      "median_ms": 6520.19,
+      "p95_ms": 10031.898,
+      "max_ms": 10031.898
+    },
+    "transition": {
+      "requests": 0
+    },
+    "recovery": {
+      "requests": 23,
+      "success_rate_pct": 100.0,
+      "errors": 0,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 47.412,
+      "median_ms": 34.167,
+      "p95_ms": 62.349,
+      "max_ms": 275.927
+    }
+  },
+  "first_error_to_recovery_success_s": 5.801,
+  "grafana_to_ms": 1796506612183
+}
