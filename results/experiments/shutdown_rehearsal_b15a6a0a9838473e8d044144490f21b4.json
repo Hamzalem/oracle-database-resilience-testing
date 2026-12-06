@@ -1,0 +1,13 @@
+{
+  "scenario": "oracle_shutdown_rehearsal",
+  "rehearsal": true,
+  "experiment_id": "b15a6a0a9838473e8d044144490f21b4",
+  "timestamp_utc": "2026-12-06T14:47:13.565150+00:00",
+  "container": "oracle-lab",
+  "outage_seconds_requested": 12,
+  "recovery_confirmed": false,
+  "status": "rehearsal_completed",
+  "handshake_confirmed": true,
+  "injection_performed": false,
+  "finished_at_utc": "2026-12-06T14:47:14.177155+00:00"
+}

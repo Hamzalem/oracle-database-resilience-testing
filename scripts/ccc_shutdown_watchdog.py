@@ -50,6 +50,10 @@ def docker(*args, timeout=90):
         text=True,
         errors="replace",
         timeout=timeout,
+        creationflags=(
+            subprocess.CREATE_NO_WINDOW
+            if os.name == "nt" else 0
+        ),
         shell=False
     )
 

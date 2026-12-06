@@ -1,0 +1,17 @@
+{
+  "scenario": "oracle_shutdown",
+  "rehearsal": false,
+  "experiment_id": "65b4006f50f44350af555789d41e8f1f",
+  "timestamp_utc": "2026-12-06T14:59:17.602299+00:00",
+  "container": "oracle-lab",
+  "outage_seconds_requested": 12,
+  "recovery_confirmed": true,
+  "status": "completed",
+  "rescue_preflight_confirmed": true,
+  "stop_requested_at_utc": "2026-12-06T14:59:21.044228+00:00",
+  "stopped_at_utc": "2026-12-06T14:59:42.580372+00:00",
+  "outage_seconds_observed": 12.03,
+  "recovery_started_at_utc": "2026-12-06T14:59:54.620234+00:00",
+  "recovery_seconds": 45.203,
+  "finished_at_utc": "2026-12-06T15:00:39.823549+00:00"
+}

@@ -3,8 +3,21 @@
 $nom = "CCC-Oracle-Shutdown-Rescue"
 $racine = Split-Path $PSScriptRoot -Parent
 
-$python = (Resolve-Path "$racine\.venv\Scripts\python.exe").Path
-$script = (Resolve-Path "$PSScriptRoot\ccc_shutdown_rescue.py").Path
+$venv = (Resolve-Path "$racine\.venv\Scripts\python.exe").Path
+
+$base = & $venv -c 'import sys; print(sys._base_executable)'
+
+if ($LASTEXITCODE -ne 0 -or -not $base) {
+    throw "REFUS : Python de base introuvable"
+}
+
+$python = (Resolve-Path (
+    Join-Path (Split-Path $base -Parent) "pythonw.exe"
+)).Path
+
+$script = (Resolve-Path "$PSScriptRoot\ccc_shutdown_rescue_silent.py").Path
+
+$rescue = (Resolve-Path "$PSScriptRoot\ccc_shutdown_rescue.py").Path
 
 function Verifier($condition, $message) {
 
@@ -45,7 +58,7 @@ function Test-ProtectionSecours {
         "Executable Python conforme"
 
     Verifier `
-        ($action.Arguments -eq ('"' + $script + '" --rescue')) `
+        ($action.Arguments -eq ('"' + $script + '"')) `
         "Script secours conforme"
 
     Verifier `

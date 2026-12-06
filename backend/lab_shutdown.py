@@ -384,7 +384,7 @@ def lancer_experience_shutdown(request: Request, rehearsal=True):
 
             processus = subprocess.Popen(
                 [
-                    sys.executable,
+                    str(Path(sys._base_executable).resolve(strict=True)),
                     str(scripts / "ccc_shutdown_watchdog.py"),
                     "--rehearse" if rehearsal else "--run",
                     identifiant
@@ -394,7 +394,10 @@ def lancer_experience_shutdown(request: Request, rehearsal=True):
                 stdin=subprocess.DEVNULL,
                 stdout=sortie,
                 stderr=subprocess.STDOUT,
-                creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
+                creationflags=(
+                    subprocess.CREATE_NEW_PROCESS_GROUP
+                    | subprocess.CREATE_NO_WINDOW
+                ),
                 shell=False
             )
 
