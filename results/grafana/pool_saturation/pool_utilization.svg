@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<rect width="100%" height="100%" fill="#111827"/>
+<g font-family="Arial" fill="#e5e7eb">
+<text x="500" y="38" font-size="25" font-weight="bold" text-anchor="middle">Oracle Connection Pool Saturation</text>
+<text x="500" y="65" font-size="14" text-anchor="middle" fill="#9ca3af">Controlled experiment - 45 real samples - December 5, 2026</text>
+<line x1="90" y1="480.0" x2="960" y2="480.0" stroke="#374151"/>
+<text x="70" y="485.0" text-anchor="end" font-size="14">0</text>
+<line x1="90" y1="404.0" x2="960" y2="404.0" stroke="#374151"/>
+<text x="70" y="409.0" text-anchor="end" font-size="14">1</text>
+<line x1="90" y1="328.0" x2="960" y2="328.0" stroke="#374151"/>
+<text x="70" y="333.0" text-anchor="end" font-size="14">2</text>
+<line x1="90" y1="252.0" x2="960" y2="252.0" stroke="#374151"/>
+<text x="70" y="257.0" text-anchor="end" font-size="14">3</text>
+<line x1="90" y1="176.0" x2="960" y2="176.0" stroke="#374151"/>
+<text x="70" y="181.0" text-anchor="end" font-size="14">4</text>
+<line x1="90" y1="100.0" x2="960" y2="100.0" stroke="#374151"/>
+<text x="70" y="105.0" text-anchor="end" font-size="14">5</text>
+<line x1="90.0" y1="100" x2="90.0" y2="480.0" stroke="#263244"/>
+<text x="90.0" y="507.0" text-anchor="middle" font-size="13">0s</text>
+<line x1="191.19767800880476" y1="100" x2="191.19767800880476" y2="480.0" stroke="#263244"/>
+<text x="191.19767800880476" y="507.0" text-anchor="middle" font-size="13">1s</text>
+<line x1="292.3953560176095" y1="100" x2="292.3953560176095" y2="480.0" stroke="#263244"/>
+<text x="292.3953560176095" y="507.0" text-anchor="middle" font-size="13">2s</text>
+<line x1="393.5930340264143" y1="100" x2="393.5930340264143" y2="480.0" stroke="#263244"/>
+<text x="393.5930340264143" y="507.0" text-anchor="middle" font-size="13">3s</text>
+<line x1="494.79071203521903" y1="100" x2="494.79071203521903" y2="480.0" stroke="#263244"/>
+<text x="494.79071203521903" y="507.0" text-anchor="middle" font-size="13">4s</text>
+<line x1="595.9883900440238" y1="100" x2="595.9883900440238" y2="480.0" stroke="#263244"/>
+<text x="595.9883900440238" y="507.0" text-anchor="middle" font-size="13">5s</text>
+<line x1="697.1860680528285" y1="100" x2="697.1860680528285" y2="480.0" stroke="#263244"/>
+<text x="697.1860680528285" y="507.0" text-anchor="middle" font-size="13">6s</text>
+<line x1="798.3837460616332" y1="100" x2="798.3837460616332" y2="480.0" stroke="#263244"/>
+<text x="798.3837460616332" y="507.0" text-anchor="middle" font-size="13">7s</text>
+<line x1="899.5814240704381" y1="100" x2="899.5814240704381" y2="480.0" stroke="#263244"/>
+<text x="899.5814240704381" y="507.0" text-anchor="middle" font-size="13">8s</text>
+<line x1="90" y1="100.0" x2="960" y2="100.0" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="960" y="88.0" font-size="14" fill="#f87171" text-anchor="end">Maximum capacity: 5 connections</text>
+<polyline points="90.00,480.00 90.19,404.00 109.54,328.00 116.35,328.00 124.52,252.00 136.01,176.00 142.65,176.00 148.42,100.00 168.98,100.00 195.67,100.00 222.09,100.00 248.78,100.00 275.03,100.00 301.54,100.00 328.19,100.00 354.91,100.00 381.46,100.00 407.75,100.00 434.55,100.00 461.33,100.00 488.21,100.00 514.60,100.00 540.13,100.00 565.45,100.00 592.25,100.00 618.85,100.00 644.31,100.00 669.70,100.00 696.43,100.00 723.06,100.00 749.57,100.00 775.00,100.00 800.31,100.00 827.14,100.00 854.01,100.00 880.74,100.00 901.67,176.00 907.52,176.00 920.28,252.00 932.85,252.00 936.37,328.00 947.32,404.00 959.58,404.00 959.92,480.00 960.00,480.00" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="90.00" cy="480.00" r="3.5" fill="#38bdf8"/>
+<circle cx="90.19" cy="404.00" r="3.5" fill="#38bdf8"/>
+<circle cx="109.54" cy="328.00" r="3.5" fill="#38bdf8"/>
+<circle cx="116.35" cy="328.00" r="3.5" fill="#38bdf8"/>
+<circle cx="124.52" cy="252.00" r="3.5" fill="#38bdf8"/>
+<circle cx="136.01" cy="176.00" r="3.5" fill="#38bdf8"/>
+<circle cx="142.65" cy="176.00" r="3.5" fill="#38bdf8"/>
+<circle cx="148.42" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="168.98" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="195.67" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="222.09" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="248.78" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="275.03" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="301.54" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="328.19" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="354.91" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="381.46" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="407.75" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="434.55" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="461.33" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="488.21" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="514.60" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="540.13" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="565.45" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="592.25" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="618.85" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="644.31" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="669.70" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="696.43" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="723.06" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="749.57" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="775.00" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="800.31" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="827.14" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="854.01" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="880.74" cy="100.00" r="3.5" fill="#ef4444"/>
+<circle cx="901.67" cy="176.00" r="3.5" fill="#38bdf8"/>
+<circle cx="907.52" cy="176.00" r="3.5" fill="#38bdf8"/>
+<circle cx="920.28" cy="252.00" r="3.5" fill="#38bdf8"/>
+<circle cx="932.85" cy="252.00" r="3.5" fill="#38bdf8"/>
+<circle cx="936.37" cy="328.00" r="3.5" fill="#38bdf8"/>
+<circle cx="947.32" cy="404.00" r="3.5" fill="#38bdf8"/>
+<circle cx="959.58" cy="404.00" r="3.5" fill="#38bdf8"/>
+<circle cx="959.92" cy="480.00" r="3.5" fill="#38bdf8"/>
+<circle cx="960.00" cy="480.00" r="3.5" fill="#38bdf8"/>
+<text x="500" y="535" text-anchor="middle" font-size="15">Elapsed time (seconds)</text>
+<text transform="translate(25 290) rotate(-90)" text-anchor="middle" font-size="15">Busy connections</text>
+<text x="500" y="565" text-anchor="middle" font-size="13" fill="#9ca3af">Peak: 5/5 | Final: 0/5 | Observed saturation span: 7.236 s</text>
+</g>
+</svg>
