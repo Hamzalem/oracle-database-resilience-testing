@@ -1,0 +1,9 @@
+{
+  "experiment_id": "9b46f02212884e66b8e75ee1a295c851",
+  "timestamp_utc": "2026-12-06T16:09:30.896369+00:00",
+  "scenario": "connection_timeout",
+  "maximum_duration_s": 15,
+  "schema": "LOGISTIQUE_LOAD_TEST",
+  "status": "started",
+  "watchdog_log": "results\\watchdog\\9b46f02212884e66b8e75ee1a295c851.log"
+}

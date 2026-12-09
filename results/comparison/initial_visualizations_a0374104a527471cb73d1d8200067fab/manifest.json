@@ -1,0 +1,99 @@
+{
+  "status": "validated",
+  "created_at_utc": "2026-12-09T17:21:41.040911+00:00",
+  "campaign_type": "initial",
+  "source_commit": "674507b1550e95517a344cbd32cd836cf2614b3e",
+  "sources": [
+    {
+      "file": "results/comparison/resilience_analysis_v2.json",
+      "sha256": "2a00d39d728a447f066e69ddb76098c20266dd04a9304d76166560f9c16d7e48"
+    },
+    {
+      "file": "results/comparison/resilience_analysis_v2.csv",
+      "sha256": "c38bd04fb39d92b3a7ca4df2a80eec0316872c16236650ec1342d138fba2d1c4"
+    }
+  ],
+  "matplotlib_version": "3.11.2",
+  "campaign_count": 5,
+  "total_requests": 352,
+  "http_200": 284,
+  "http_503": 68,
+  "successful_recovery_requests": 128,
+  "figure_count": 6,
+  "export_count": 12,
+  "formats": [
+    "png",
+    "svg"
+  ],
+  "png_dpi": 300,
+  "files": [
+    {
+      "file": "07_http_response_distribution.png",
+      "size_bytes": 117442,
+      "sha256": "ad372358e6e2815d60096362666a66f340a49df64e6af896bd86b14bef089a6e"
+    },
+    {
+      "file": "07_http_response_distribution.svg",
+      "size_bytes": 18911,
+      "sha256": "f5949015c6f6397bd216f56debfb913d6512ef016b93c2ce223e7a0eedd94e63"
+    },
+    {
+      "file": "08_success_rate_by_phase.png",
+      "size_bytes": 125107,
+      "sha256": "8b30e0307905eaedd8ca28da35793038a4219f2cc3f4f70452e5876c346729f6"
+    },
+    {
+      "file": "08_success_rate_by_phase.svg",
+      "size_bytes": 20232,
+      "sha256": "45f246fefe2f0c5a929f6e605817a3d4add0257ef7cc3ea4dd8141aefdc225e8"
+    },
+    {
+      "file": "09_baseline_recovery_mean.png",
+      "size_bytes": 115527,
+      "sha256": "2ab5ded27758a0f248074c5e30f501fa913a850516b8fbb403e15b0705acd46d"
+    },
+    {
+      "file": "09_baseline_recovery_mean.svg",
+      "size_bytes": 15625,
+      "sha256": "5f215ca96a3c99a812486dfcbf9c5055b06d05a7fd08fbb411b204e775cc5d3e"
+    },
+    {
+      "file": "10_baseline_recovery_p95.png",
+      "size_bytes": 113451,
+      "sha256": "2bd620a67ef4ec154f37d33db1c61221a34a80da761c1a358944f160efaeafee"
+    },
+    {
+      "file": "10_baseline_recovery_p95.svg",
+      "size_bytes": 17205,
+      "sha256": "e07ad7a17a65a82f374b90c21677e593198a80230800be9e2913732b2f824d41"
+    },
+    {
+      "file": "11_injection_latency_by_http_status.png",
+      "size_bytes": 119306,
+      "sha256": "1f69b4633380f5789c6e6d57c0479abaf4c196868b2ba2e19745767487a26912"
+    },
+    {
+      "file": "11_injection_latency_by_http_status.svg",
+      "size_bytes": 17059,
+      "sha256": "ceffb377765c59579926e6758f60136b4393f1c8b0cda09846ca23cb9a935301"
+    },
+    {
+      "file": "12_recovery_success.png",
+      "size_bytes": 132198,
+      "sha256": "d12ce940441260c2ff8e232c00be780bb7544bed8ab50bcaa22b6a6ae9f6ec58"
+    },
+    {
+      "file": "12_recovery_success.svg",
+      "size_bytes": 16679,
+      "sha256": "e61e8afa09f282401804121c034f6fe980aed75d5043371d65ed95927899f7c7"
+    }
+  ],
+  "limitations": [
+    "One initial campaign per scenario.",
+    "Observed success rates are not continuous availability.",
+    "Missing latency measurements are represented as N/A.",
+    "HTTP 200 and HTTP 503 latencies are separated.",
+    "Initial and complementary campaigns are not pooled.",
+    "Read-only workload does not prove write resilience."
+  ]
+}

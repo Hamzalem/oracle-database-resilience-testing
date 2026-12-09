@@ -1,0 +1,517 @@
+{
+  "series_id": "330e5f105d6c4c6cb65505c61cb9d18d",
+  "repetition": 4,
+  "scenario": "connection_timeout",
+  "timestamp_utc": "2026-12-06T16:12:43.604467+00:00",
+  "status": "incomplete",
+  "observations": [
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:44.512674+00:00",
+      "finished_at_utc": "2026-12-06T16:12:44.868811+00:00",
+      "started_monotonic": 139507.637687,
+      "finished_monotonic": 139507.9937993,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 356.112
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:44.513689+00:00",
+      "finished_at_utc": "2026-12-06T16:12:44.869165+00:00",
+      "started_monotonic": 139507.6386957,
+      "finished_monotonic": 139507.9941546,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 355.459
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:44.543504+00:00",
+      "finished_at_utc": "2026-12-06T16:12:44.841396+00:00",
+      "started_monotonic": 139507.6685137,
+      "finished_monotonic": 139507.9663835,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 297.87
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:46.044604+00:00",
+      "finished_at_utc": "2026-12-06T16:12:46.417699+00:00",
+      "started_monotonic": 139509.1696204,
+      "finished_monotonic": 139509.542688,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 373.068
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:46.045306+00:00",
+      "finished_at_utc": "2026-12-06T16:12:46.393408+00:00",
+      "started_monotonic": 139509.1703861,
+      "finished_monotonic": 139509.5183958,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 348.01
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:46.045963+00:00",
+      "finished_at_utc": "2026-12-06T16:12:46.417345+00:00",
+      "started_monotonic": 139509.1709732,
+      "finished_monotonic": 139509.5423317,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 371.359
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:47.484636+00:00",
+      "finished_at_utc": "2026-12-06T16:12:47.735659+00:00",
+      "started_monotonic": 139510.6096495,
+      "finished_monotonic": 139510.8606485,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 250.999
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:47.485776+00:00",
+      "finished_at_utc": "2026-12-06T16:12:47.775443+00:00",
+      "started_monotonic": 139510.6107803,
+      "finished_monotonic": 139510.9004307,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 289.65
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:47.485343+00:00",
+      "finished_at_utc": "2026-12-06T16:12:47.743917+00:00",
+      "started_monotonic": 139510.6103527,
+      "finished_monotonic": 139510.868904,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 258.551
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:48.973237+00:00",
+      "finished_at_utc": "2026-12-06T16:12:49.974682+00:00",
+      "started_monotonic": 139512.0982882,
+      "finished_monotonic": 139513.0996691,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1001.381
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:48.974130+00:00",
+      "finished_at_utc": "2026-12-06T16:12:49.942621+00:00",
+      "started_monotonic": 139512.0991815,
+      "finished_monotonic": 139513.0676074,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 968.426
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:48.975414+00:00",
+      "finished_at_utc": "2026-12-06T16:12:49.845549+00:00",
+      "started_monotonic": 139512.1004296,
+      "finished_monotonic": 139512.9705361,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 870.107
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:51.312025+00:00",
+      "finished_at_utc": "2026-12-06T16:12:52.086059+00:00",
+      "started_monotonic": 139514.4370439,
+      "finished_monotonic": 139515.2110267,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 773.983
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:51.256476+00:00",
+      "finished_at_utc": "2026-12-06T16:12:52.104222+00:00",
+      "started_monotonic": 139514.3814944,
+      "finished_monotonic": 139515.2292082,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 847.714
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:51.257610+00:00",
+      "finished_at_utc": "2026-12-06T16:12:52.122704+00:00",
+      "started_monotonic": 139514.382632,
+      "finished_monotonic": 139515.2476908,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 865.059
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:53.218815+00:00",
+      "finished_at_utc": "2026-12-06T16:12:53.512308+00:00",
+      "started_monotonic": 139516.3438276,
+      "finished_monotonic": 139516.6372976,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 293.47
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:53.219642+00:00",
+      "finished_at_utc": "2026-12-06T16:12:53.481214+00:00",
+      "started_monotonic": 139516.3446578,
+      "finished_monotonic": 139516.6061994,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 261.542
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:53.220273+00:00",
+      "finished_at_utc": "2026-12-06T16:12:53.512049+00:00",
+      "started_monotonic": 139516.3453702,
+      "finished_monotonic": 139516.6370367,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 291.667
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:54.643638+00:00",
+      "finished_at_utc": "2026-12-06T16:12:55.236730+00:00",
+      "started_monotonic": 139517.7686553,
+      "finished_monotonic": 139518.3617174,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 593.062
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:54.644319+00:00",
+      "finished_at_utc": "2026-12-06T16:12:55.650238+00:00",
+      "started_monotonic": 139517.7694253,
+      "finished_monotonic": 139518.7752257,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1005.8
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:54.713065+00:00",
+      "finished_at_utc": "2026-12-06T16:12:55.620001+00:00",
+      "started_monotonic": 139517.8380899,
+      "finished_monotonic": 139518.7449888,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 906.899
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:56.846057+00:00",
+      "finished_at_utc": "2026-12-06T16:12:57.441593+00:00",
+      "started_monotonic": 139519.9710721,
+      "finished_monotonic": 139520.5665803,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 595.508
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:56.845127+00:00",
+      "finished_at_utc": "2026-12-06T16:12:57.482456+00:00",
+      "started_monotonic": 139519.9701444,
+      "finished_monotonic": 139520.6074449,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 637.301
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:56.904478+00:00",
+      "finished_at_utc": "2026-12-06T16:12:57.482114+00:00",
+      "started_monotonic": 139520.0294987,
+      "finished_monotonic": 139520.6071019,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 577.603
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:58.632191+00:00",
+      "finished_at_utc": "2026-12-06T16:12:59.160078+00:00",
+      "started_monotonic": 139521.7572121,
+      "finished_monotonic": 139522.2850653,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 527.853
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:58.632956+00:00",
+      "finished_at_utc": "2026-12-06T16:12:59.277450+00:00",
+      "started_monotonic": 139521.7579707,
+      "finished_monotonic": 139522.4024361,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 644.465
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:12:58.633535+00:00",
+      "finished_at_utc": "2026-12-06T16:12:59.284083+00:00",
+      "started_monotonic": 139521.7585476,
+      "finished_monotonic": 139522.4090685,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 650.521
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:00.681228+00:00",
+      "finished_at_utc": "2026-12-06T16:13:01.949797+00:00",
+      "started_monotonic": 139523.8062461,
+      "finished_monotonic": 139525.0747827,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1268.537
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:00.682157+00:00",
+      "finished_at_utc": "2026-12-06T16:13:02.134560+00:00",
+      "started_monotonic": 139523.8071744,
+      "finished_monotonic": 139525.2595425,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1452.368
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:00.791620+00:00",
+      "finished_at_utc": "2026-12-06T16:13:02.159460+00:00",
+      "started_monotonic": 139523.9166416,
+      "finished_monotonic": 139525.2844478,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1367.806
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:03.350070+00:00",
+      "finished_at_utc": "2026-12-06T16:13:04.039207+00:00",
+      "started_monotonic": 139526.4750873,
+      "finished_monotonic": 139527.1641917,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 689.104
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:03.350943+00:00",
+      "finished_at_utc": "2026-12-06T16:13:04.091264+00:00",
+      "started_monotonic": 139526.4759581,
+      "finished_monotonic": 139527.2162496,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 740.291
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:03.351665+00:00",
+      "finished_at_utc": "2026-12-06T16:13:04.067933+00:00",
+      "started_monotonic": 139526.476679,
+      "finished_monotonic": 139527.1929091,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 716.23
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:05.226285+00:00",
+      "finished_at_utc": "2026-12-06T16:13:05.864093+00:00",
+      "started_monotonic": 139528.351296,
+      "finished_monotonic": 139528.988999,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 637.703
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:05.226775+00:00",
+      "finished_at_utc": "2026-12-06T16:13:05.916729+00:00",
+      "started_monotonic": 139528.3517831,
+      "finished_monotonic": 139529.0417166,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 689.934
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:05.227441+00:00",
+      "finished_at_utc": "2026-12-06T16:13:05.966964+00:00",
+      "started_monotonic": 139528.3524516,
+      "finished_monotonic": 139529.0919515,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 739.5
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:07.175370+00:00",
+      "finished_at_utc": "2026-12-06T16:13:08.538131+00:00",
+      "started_monotonic": 139530.3004618,
+      "finished_monotonic": 139531.6631165,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1362.655
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:07.173291+00:00",
+      "finished_at_utc": "2026-12-06T16:13:08.644159+00:00",
+      "started_monotonic": 139530.2983088,
+      "finished_monotonic": 139531.7691475,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1470.839
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:07.174150+00:00",
+      "finished_at_utc": "2026-12-06T16:13:08.643990+00:00",
+      "started_monotonic": 139530.2992861,
+      "finished_monotonic": 139531.7689747,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 1469.689
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:09.757624+00:00",
+      "finished_at_utc": "2026-12-06T16:13:10.078794+00:00",
+      "started_monotonic": 139532.8826397,
+      "finished_monotonic": 139533.2037798,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 321.14
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:09.758268+00:00",
+      "finished_at_utc": "2026-12-06T16:13:10.080002+00:00",
+      "started_monotonic": 139532.8832784,
+      "finished_monotonic": 139533.2049907,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 321.712
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:09.758809+00:00",
+      "finished_at_utc": "2026-12-06T16:13:10.035307+00:00",
+      "started_monotonic": 139532.8838158,
+      "finished_monotonic": 139533.1602957,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 276.48
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:11.386083+00:00",
+      "finished_at_utc": "2026-12-06T16:13:12.252493+00:00",
+      "started_monotonic": 139534.5110995,
+      "finished_monotonic": 139535.3774809,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 866.381
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:11.385367+00:00",
+      "finished_at_utc": "2026-12-06T16:13:12.285910+00:00",
+      "started_monotonic": 139534.5104325,
+      "finished_monotonic": 139535.410897,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 900.464
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:11.388996+00:00",
+      "finished_at_utc": "2026-12-06T16:13:12.286449+00:00",
+      "started_monotonic": 139534.5140204,
+      "finished_monotonic": 139535.4114382,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 897.418
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:13.408078+00:00",
+      "finished_at_utc": "2026-12-06T16:13:13.784348+00:00",
+      "started_monotonic": 139536.5330952,
+      "finished_monotonic": 139536.9093346,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 376.239
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:13.408703+00:00",
+      "finished_at_utc": "2026-12-06T16:13:13.814571+00:00",
+      "started_monotonic": 139536.5337199,
+      "finished_monotonic": 139536.9395567,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 405.837
+    },
+    {
+      "phase": "baseline",
+      "timestamp_utc": "2026-12-06T16:13:13.450562+00:00",
+      "finished_at_utc": "2026-12-06T16:13:13.814159+00:00",
+      "started_monotonic": 139536.5756124,
+      "finished_monotonic": 139536.9391453,
+      "status": 200,
+      "transport_error": null,
+      "response_time_ms": 363.533
+    }
+  ],
+  "proxy_samples": [],
+  "concurrent_probes": 3,
+  "error_type": "HTTPError",
+  "summary": {
+    "baseline": {
+      "requests": 48,
+      "http_200": 48,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 678.069,
+      "median_ms": 641.084,
+      "p95_ms": 1452.368,
+      "max_ms": 1470.839
+    },
+    "injection": {
+      "requests": 0
+    },
+    "transition": {
+      "requests": 0
+    },
+    "recovery": {
+      "requests": 0
+    },
+    "pending": {
+      "requests": 0
+    }
+  },
+  "finished_at_utc": "2026-12-06T16:13:26.152840+00:00"
+}

@@ -1,0 +1,7 @@
+scenario,initial_scenario_id,phase,http_status,initial_campaigns,complementary_repetitions,initial_requests,complementary_requests,initial_mean_ms,complementary_mean_ms,initial_median_ms,complementary_median_ms,initial_p95_ms,complementary_p95_ms,descriptive_mean_ratio,descriptive_mean_change_pct
+connection_timeout,connection_timeout,baseline,200,1,5,23,360,49.409,202.057,27.31,164.428,112.664,345.204,4.089478,308.947763
+connection_timeout,connection_timeout,injection,503,1,5,2,15,6520.19,9344.377,6520.19,10276.836,10031.898,10331.169,1.433145,43.314489
+connection_timeout,connection_timeout,recovery,200,1,5,23,357,47.412,200.903,34.167,168.08,62.349,364.697,4.237387,323.738716
+connection_pool_saturation,pool_saturation,baseline,200,1,5,25,390,36.282,154.437,35.169,147.865,46.655,182.812,4.256574,325.657351
+connection_pool_saturation,pool_saturation,injection,503,1,5,1,15,3019.869,3126.256,3019.869,3132.566,3019.869,3140.83,1.035229,3.522901
+connection_pool_saturation,pool_saturation,recovery,200,1,5,25,390,32.883,154.439,33.986,146.575,46.727,233.64,4.696621,369.662135

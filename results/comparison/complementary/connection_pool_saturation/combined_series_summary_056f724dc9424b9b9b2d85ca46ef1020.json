@@ -1,0 +1,690 @@
+{
+  "scenario": "connection_pool_saturation",
+  "status": "validated",
+  "created_at_utc": "2026-12-09T16:57:26.073563+00:00",
+  "successful_repetitions": 5,
+  "concurrent_probes": 3,
+  "pool_max": 5,
+  "hold_seconds": 8,
+  "wait_timeout_ms": 3000,
+  "total_requests": 795,
+  "http_200": 780,
+  "http_503": 15,
+  "transport_errors": 0,
+  "total_workers": 25,
+  "released_workers": 25,
+  "internal_samples": 212,
+  "external_samples": 140,
+  "saturation_confirmed_repetitions": 5,
+  "observed_saturation_spans_s": [
+    7.615,
+    7.723,
+    7.767,
+    7.795,
+    7.801
+  ],
+  "recovery_success_percent": 100.0,
+  "recovery_mean_change_percent": 0.0013,
+  "percentile_method": "nearest_rank",
+  "summary": {
+    "baseline": {
+      "requests": 390,
+      "http_200": 390,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 154.437,
+      "median_ms": 147.865,
+      "p95_ms": 182.812,
+      "min_ms": 106.45,
+      "max_ms": 592.607
+    },
+    "injection": {
+      "requests": 15,
+      "http_200": 0,
+      "http_503": 15,
+      "transport_errors": 0,
+      "mean_ms": 3126.256,
+      "median_ms": 3132.566,
+      "p95_ms": 3140.83,
+      "min_ms": 3081.599,
+      "max_ms": 3140.83
+    },
+    "transition": {
+      "requests": 0,
+      "http_200": 0,
+      "http_503": 0,
+      "transport_errors": 0
+    },
+    "recovery": {
+      "requests": 390,
+      "http_200": 390,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 154.439,
+      "median_ms": 146.575,
+      "p95_ms": 233.64,
+      "min_ms": 91.117,
+      "max_ms": 338.258
+    },
+    "pending": {
+      "requests": 0,
+      "http_200": 0,
+      "http_503": 0,
+      "transport_errors": 0
+    }
+  },
+  "repetitions": [
+    {
+      "repetition": 1,
+      "experiment_id": "1e4efa99bebc49079849deb0dd48bbb0",
+      "source": "results/comparison/complementary/connection_pool_saturation/cb773b7b766f4b23a57e68cdd9949290/run_01.json",
+      "sha256": "27a464603f7d456c3c5c4b5d30409ce15e54aad7c554a4bf59f4ba582dba6dc3",
+      "backend_report": "results/experiments/pool_1e4efa99bebc49079849deb0dd48bbb0.json",
+      "backend_sha256": "6f1b2a361ffc157a60ce6b65d4dc660875fb43d84cdaa91228f19b65a19d48c7",
+      "summary": {
+        "baseline": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 158.121,
+          "median_ms": 151.613,
+          "p95_ms": 202.103,
+          "min_ms": 116.095,
+          "max_ms": 353.15
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 3137.175,
+          "median_ms": 3139.528,
+          "p95_ms": 3140.83,
+          "min_ms": 3131.167,
+          "max_ms": 3140.83
+        },
+        "transition": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        },
+        "recovery": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 182.182,
+          "median_ms": 154.695,
+          "p95_ms": 261.201,
+          "min_ms": 98.815,
+          "max_ms": 338.258
+        },
+        "pending": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        }
+      },
+      "backend_duration_s": 8.17,
+      "observed_saturation_span_s": 7.615,
+      "internal_samples": 43,
+      "external_samples": 28,
+      "peak_busy": 5,
+      "peak_utilization_pct": 100.0,
+      "pool_busy_after": 0,
+      "ram_before_injection_gb": 1.328,
+      "workers": [
+        {
+          "connection": 1,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.01
+        },
+        {
+          "connection": 2,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.01
+        },
+        {
+          "connection": 3,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.01
+        },
+        {
+          "connection": 4,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.089
+        },
+        {
+          "connection": 5,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.167
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "experiment_id": "6ff86a4d12ad4825b28516c09b75185f",
+      "source": "results/comparison/complementary/connection_pool_saturation/21677b636b3646f684944185b0d242ad/run_01.json",
+      "sha256": "ec9b9698c618f707cead8371fe2409236eba4d9bdf98b3d0f1433ce05ffdd637",
+      "backend_report": "results/experiments/pool_6ff86a4d12ad4825b28516c09b75185f.json",
+      "backend_sha256": "57c6e2502a9aaeebac4e4faa03a9e29132148ed9c2094cadbaa985e3436430a6",
+      "summary": {
+        "baseline": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 170.347,
+          "median_ms": 151.77,
+          "p95_ms": 194.031,
+          "min_ms": 132.765,
+          "max_ms": 592.607
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 3119.909,
+          "median_ms": 3136.705,
+          "p95_ms": 3136.867,
+          "min_ms": 3086.155,
+          "max_ms": 3136.867
+        },
+        "transition": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        },
+        "recovery": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 147.343,
+          "median_ms": 145.73,
+          "p95_ms": 169.893,
+          "min_ms": 123.931,
+          "max_ms": 174.657
+        },
+        "pending": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        }
+      },
+      "backend_duration_s": 8.121,
+      "observed_saturation_span_s": 7.723,
+      "internal_samples": 43,
+      "external_samples": 28,
+      "peak_busy": 5,
+      "peak_utilization_pct": 100.0,
+      "pool_busy_after": 0,
+      "ram_before_injection_gb": 1.6,
+      "workers": [
+        {
+          "connection": 1,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.011
+        },
+        {
+          "connection": 2,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.011
+        },
+        {
+          "connection": 3,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.011
+        },
+        {
+          "connection": 4,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.056
+        },
+        {
+          "connection": 5,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.118
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "experiment_id": "191fbd65e40346b0b33739116ecb537f",
+      "source": "results/comparison/complementary/connection_pool_saturation/f1d4a35de7b349bba7ff1c37b8e88a61/run_01.json",
+      "sha256": "e1e4db9a7643cc8c3bade0f076bb6e8010c446e5533a7a9b02b8a33e050790d7",
+      "backend_report": "results/experiments/pool_191fbd65e40346b0b33739116ecb537f.json",
+      "backend_sha256": "fdf7e051eb85330db649bd77f2b5118130722a7f1ab6d9f33b7df0cb1aab1fc9",
+      "summary": {
+        "baseline": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 147.604,
+          "median_ms": 146.512,
+          "p95_ms": 170.655,
+          "min_ms": 106.45,
+          "max_ms": 188.046
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 3136.02,
+          "median_ms": 3138.42,
+          "p95_ms": 3138.999,
+          "min_ms": 3130.641,
+          "max_ms": 3138.999
+        },
+        "transition": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        },
+        "recovery": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 147.875,
+          "median_ms": 144.368,
+          "p95_ms": 185.402,
+          "min_ms": 122.525,
+          "max_ms": 205.683
+        },
+        "pending": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        }
+      },
+      "backend_duration_s": 8.045,
+      "observed_saturation_span_s": 7.767,
+      "internal_samples": 42,
+      "external_samples": 28,
+      "peak_busy": 5,
+      "peak_utilization_pct": 100.0,
+      "pool_busy_after": 0,
+      "ram_before_injection_gb": 1.884,
+      "workers": [
+        {
+          "connection": 1,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.012
+        },
+        {
+          "connection": 2,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.011
+        },
+        {
+          "connection": 3,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.011
+        },
+        {
+          "connection": 4,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.026
+        },
+        {
+          "connection": 5,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.042
+        }
+      ]
+    },
+    {
+      "repetition": 4,
+      "experiment_id": "3fd93e31824242c9b3ca222574cdde0e",
+      "source": "results/comparison/complementary/connection_pool_saturation/482d84df25b249c2bde1c7f23f895921/run_01.json",
+      "sha256": "185c55d771d4dcb597fd09245c013af9af70583096d43f3b8cb44b4ec8b294ae",
+      "backend_report": "results/experiments/pool_3fd93e31824242c9b3ca222574cdde0e.json",
+      "backend_sha256": "27ccf0256fd537eb6f06977f27cf3d34297af51474dd6352e48780d1d0936d0e",
+      "summary": {
+        "baseline": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 146.637,
+          "median_ms": 144.752,
+          "p95_ms": 171.716,
+          "min_ms": 130.889,
+          "max_ms": 208.877
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 3111.032,
+          "median_ms": 3124.453,
+          "p95_ms": 3127.044,
+          "min_ms": 3081.599,
+          "max_ms": 3127.044
+        },
+        "transition": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        },
+        "recovery": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 147.255,
+          "median_ms": 145.28,
+          "p95_ms": 169.0,
+          "min_ms": 125.256,
+          "max_ms": 180.6
+        },
+        "pending": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        }
+      },
+      "backend_duration_s": 8.037,
+      "observed_saturation_span_s": 7.795,
+      "internal_samples": 42,
+      "external_samples": 28,
+      "peak_busy": 5,
+      "peak_utilization_pct": 100.0,
+      "pool_busy_after": 0,
+      "ram_before_injection_gb": 1.898,
+      "workers": [
+        {
+          "connection": 1,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.025
+        },
+        {
+          "connection": 2,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.02
+        },
+        {
+          "connection": 3,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.02
+        },
+        {
+          "connection": 4,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.018
+        },
+        {
+          "connection": 5,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.033
+        }
+      ]
+    },
+    {
+      "repetition": 5,
+      "experiment_id": "9a0061a05bd54acdbce175c7a6afdd0a",
+      "source": "results/comparison/complementary/connection_pool_saturation/024385b270e54214a5ceb50a2d898e4c/run_01.json",
+      "sha256": "daafc26469909e9211871d389b7884251b0251d1f5f75743fffd4049b496ea7e",
+      "backend_report": "results/experiments/pool_9a0061a05bd54acdbce175c7a6afdd0a.json",
+      "backend_sha256": "308b8a3f7598cf7f8e339e593ca82cd2d1c8debbeb26cea71b7268275b675557",
+      "summary": {
+        "baseline": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 149.478,
+          "median_ms": 147.82,
+          "p95_ms": 181.258,
+          "min_ms": 107.859,
+          "max_ms": 187.768
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 3127.143,
+          "median_ms": 3132.566,
+          "p95_ms": 3132.769,
+          "min_ms": 3116.093,
+          "max_ms": 3132.769
+        },
+        "transition": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        },
+        "recovery": {
+          "requests": 78,
+          "http_200": 78,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 147.539,
+          "median_ms": 146.858,
+          "p95_ms": 174.102,
+          "min_ms": 91.117,
+          "max_ms": 182.464
+        },
+        "pending": {
+          "requests": 0,
+          "http_200": 0,
+          "http_503": 0,
+          "transport_errors": 0
+        }
+      },
+      "backend_duration_s": 8.022,
+      "observed_saturation_span_s": 7.801,
+      "internal_samples": 42,
+      "external_samples": 28,
+      "peak_busy": 5,
+      "peak_utilization_pct": 100.0,
+      "pool_busy_after": 0,
+      "ram_before_injection_gb": 1.77,
+      "workers": [
+        {
+          "connection": 1,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.021
+        },
+        {
+          "connection": 2,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.02
+        },
+        {
+          "connection": 3,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.02
+        },
+        {
+          "connection": 4,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.02
+        },
+        {
+          "connection": 5,
+          "acquired": true,
+          "released": true,
+          "cancelled": false,
+          "status": "completed",
+          "release_failed": false,
+          "duration_s": 8.019
+        }
+      ]
+    }
+  ],
+  "additional_recorded_attempts": [],
+  "final_safety": {
+    "health": {
+      "timestamp_utc": "2026-12-09T16:57:25.905658+00:00",
+      "lab_status": "healthy",
+      "active_faults": 0,
+      "services": {
+        "oracle": {
+          "status": "healthy"
+        },
+        "fastapi": {
+          "status": "healthy"
+        },
+        "toxiproxy": {
+          "status": "healthy",
+          "proxy_present": true,
+          "enabled": true,
+          "active_faults": 0
+        },
+        "prometheus": {
+          "status": "healthy"
+        },
+        "grafana": {
+          "status": "healthy"
+        }
+      }
+    },
+    "controls": {
+      "network_manifest_pending": false,
+      "network_latency_enabled": false,
+      "network_disconnection_enabled": false,
+      "network_timeout_enabled": false,
+      "connection_pool_saturation_enabled": false,
+      "emergency_stop_enabled": true,
+      "oracle_shutdown_enabled": false,
+      "oracle_shutdown_active": false,
+      "network_recovery_state": "idle",
+      "network_recovery_required": false,
+      "experiment_active": false
+    },
+    "pool": {
+      "scenario": "connection_pool_saturation",
+      "pool_min": 1,
+      "pool_max": 5,
+      "pool_opened": 1,
+      "pool_busy": 0,
+      "wait_timeout_ms": 3000.0,
+      "hold_seconds": 8,
+      "stop_requested": false,
+      "execution_enabled": false
+    }
+  },
+  "limitations": [
+    "Five repetitions on one local laboratory.",
+    "Concurrent requests are not independent observations.",
+    "Only fifteen injection probes were measured.",
+    "Host resource optimization between repetitions.",
+    "Preflight RAM blocks occurred before injection.",
+    "Sampled saturation does not prove continuous saturation.",
+    "Observed saturation span is not exact outage duration.",
+    "Read-only workload does not prove write resilience."
+  ]
+}

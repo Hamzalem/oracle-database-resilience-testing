@@ -1,0 +1,55 @@
+{
+  "protocol_version": 1,
+  "source_commit": "674507b1550e95517a344cbd32cd836cf2614b3e",
+  "purpose": "Complementary resilience experiments",
+  "original_campaigns_preserved": true,
+  "environment": "local_lab_only",
+  "workload": {
+    "method": "GET",
+    "endpoint": "/inventory",
+    "read_only": true,
+    "concurrent_requests": 3,
+    "pause_between_normal_batches_s": 1,
+    "baseline_seconds": 30,
+    "recovery_seconds": 30,
+    "client_timeout_seconds": 20
+  },
+  "scenarios": [
+    {
+      "scenario": "connection_timeout",
+      "repetitions": 5,
+      "nominal_fault_seconds": 15,
+      "probe_requests_per_repetition": 3
+    },
+    {
+      "scenario": "connection_pool_saturation",
+      "repetitions": 5,
+      "hold_seconds": 8,
+      "pool_max": 5,
+      "pool_wait_timeout_ms": 3000,
+      "probe_requests_per_repetition": 3
+    }
+  ],
+  "measurement": {
+    "state_sampling_target_ms": 250,
+    "separate_http_success_and_failure": true,
+    "separate_transition_requests": true,
+    "preserve_transport_errors": true,
+    "statistics_per_repetition": true,
+    "aggregate_statistics": true,
+    "p95_method": "nearest_rank",
+    "report_sample_size": true,
+    "no_population_independence_assumption": true
+  },
+  "safety": {
+    "maximum_simultaneous_experiments": 1,
+    "require_emergency_stop": true,
+    "require_healthy_baseline": true,
+    "require_confirmed_fault": true,
+    "require_automatic_recovery": true,
+    "require_healthy_final_state": true,
+    "require_empty_recovery_markers": true,
+    "abort_series_on_incomplete_recovery": true,
+    "no_automatic_retry_of_injections": true
+  }
+}

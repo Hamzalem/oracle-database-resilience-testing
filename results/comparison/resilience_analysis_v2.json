@@ -1,0 +1,1025 @@
+{
+  "source_commit": "674507b1550e95517a344cbd32cd836cf2614b3e",
+  "totals": {
+    "campaigns": 5,
+    "requests": 352,
+    "http_200": 284,
+    "http_503": 68,
+    "recovery_requests": 128,
+    "recovery_successful": 128,
+    "prometheus_exports": 40,
+    "prometheus_points": 640
+  },
+  "campaigns": [
+    {
+      "scenario": "network_latency",
+      "source": "results/grafana/network_latency/campaign_08dab35382854db283c1d985c30a2bce.json",
+      "campaign_id": "08dab35382854db283c1d985c30a2bce",
+      "experiment_id": "a174d644dd87478cbf017f66e7a4d083",
+      "global": {
+        "requests": 67,
+        "http_200": 67,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 251.901,
+        "median_ms": 21.682,
+        "p95_ms": 1084.911,
+        "max_ms": 1115.365
+      },
+      "phases": {
+        "baseline": {
+          "all": {
+            "requests": 26,
+            "http_200": 26,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 54.033,
+            "median_ms": 19.855,
+            "p95_ms": 31.166,
+            "max_ms": 885.097
+          },
+          "200": {
+            "requests": 26,
+            "http_200": 26,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 54.033,
+            "median_ms": 19.855,
+            "p95_ms": 31.166,
+            "max_ms": 885.097
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "injection": {
+          "all": {
+            "requests": 13,
+            "http_200": 13,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 1085.239,
+            "median_ms": 1080.433,
+            "p95_ms": 1115.365,
+            "max_ms": 1115.365
+          },
+          "200": {
+            "requests": 13,
+            "http_200": 13,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 1085.239,
+            "median_ms": 1080.433,
+            "p95_ms": 1115.365,
+            "max_ms": 1115.365
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "transition": {
+          "all": {
+            "requests": 1,
+            "http_200": 1,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 722.441,
+            "median_ms": 722.441,
+            "p95_ms": 722.441,
+            "max_ms": 722.441
+          },
+          "200": {
+            "requests": 1,
+            "http_200": 1,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 722.441,
+            "median_ms": 722.441,
+            "p95_ms": 722.441,
+            "max_ms": 722.441
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "recovery": {
+          "all": {
+            "requests": 27,
+            "http_200": 27,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 23.777,
+            "median_ms": 20.813,
+            "p95_ms": 40.543,
+            "max_ms": 40.96
+          },
+          "200": {
+            "requests": 27,
+            "http_200": 27,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 23.777,
+            "median_ms": 20.813,
+            "p95_ms": 40.543,
+            "max_ms": 40.96
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        }
+      },
+      "prometheus_points": 122,
+      "recovery_indicators": {
+        "observed_fault_duration_s": 31.422,
+        "observed_saturation_span_s": null,
+        "outage_seconds_observed": null,
+        "watchdog_recovery_seconds": null,
+        "first_error_to_first_success_s": null,
+        "first_error_to_recovery_success_s": null
+      }
+    },
+    {
+      "scenario": "network_disconnection",
+      "source": "results/grafana/network_disconnection/campaign_0b30bbcb043543799b10c3a5916f2dbd.json",
+      "campaign_id": "0b30bbcb043543799b10c3a5916f2dbd",
+      "experiment_id": "438f0ba4d2c24e3f9dd87195463b6164",
+      "global": {
+        "requests": 62,
+        "http_200": 49,
+        "http_503": 13,
+        "success_rate_pct": 79.03,
+        "mean_ms": 31.81,
+        "median_ms": 22.224,
+        "p95_ms": 61.271,
+        "max_ms": 259.798
+      },
+      "phases": {
+        "baseline": {
+          "all": {
+            "requests": 25,
+            "http_200": 25,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 25.778,
+            "median_ms": 21.747,
+            "p95_ms": 32.063,
+            "max_ms": 101.829
+          },
+          "200": {
+            "requests": 25,
+            "http_200": 25,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 25.778,
+            "median_ms": 21.747,
+            "p95_ms": 32.063,
+            "max_ms": 101.829
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "injection": {
+          "all": {
+            "requests": 13,
+            "http_200": 0,
+            "http_503": 13,
+            "success_rate_pct": 0.0,
+            "mean_ms": 11.185,
+            "median_ms": 6.643,
+            "p95_ms": 29.093,
+            "max_ms": 29.093
+          },
+          "200": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "503": {
+            "requests": 13,
+            "http_200": 0,
+            "http_503": 13,
+            "success_rate_pct": 0.0,
+            "mean_ms": 11.185,
+            "median_ms": 6.643,
+            "p95_ms": 29.093,
+            "max_ms": 29.093
+          }
+        },
+        "transition": {
+          "all": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "200": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "recovery": {
+          "all": {
+            "requests": 24,
+            "http_200": 24,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 49.265,
+            "median_ms": 34.861,
+            "p95_ms": 179.688,
+            "max_ms": 259.798
+          },
+          "200": {
+            "requests": 24,
+            "http_200": 24,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 49.265,
+            "median_ms": 34.861,
+            "p95_ms": 179.688,
+            "max_ms": 259.798
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        }
+      },
+      "prometheus_points": 113,
+      "recovery_indicators": {
+        "observed_fault_duration_s": 15.767,
+        "observed_saturation_span_s": null,
+        "outage_seconds_observed": null,
+        "watchdog_recovery_seconds": null,
+        "first_error_to_first_success_s": null,
+        "first_error_to_recovery_success_s": 15.858
+      }
+    },
+    {
+      "scenario": "connection_timeout",
+      "source": "results/grafana/connection_timeout/campaign_4472e52802704113b6e0968d7be042e3.json",
+      "campaign_id": "4472e52802704113b6e0968d7be042e3",
+      "experiment_id": "5332d1af1feb4844911765f5dfdeab37",
+      "global": {
+        "requests": 48,
+        "http_200": 46,
+        "http_503": 2,
+        "success_rate_pct": 95.83,
+        "mean_ms": 318.068,
+        "median_ms": 32.702,
+        "p95_ms": 284.724,
+        "max_ms": 10031.898
+      },
+      "phases": {
+        "baseline": {
+          "all": {
+            "requests": 23,
+            "http_200": 23,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 49.409,
+            "median_ms": 27.31,
+            "p95_ms": 112.664,
+            "max_ms": 284.724
+          },
+          "200": {
+            "requests": 23,
+            "http_200": 23,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 49.409,
+            "median_ms": 27.31,
+            "p95_ms": 112.664,
+            "max_ms": 284.724
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "injection": {
+          "all": {
+            "requests": 2,
+            "http_200": 0,
+            "http_503": 2,
+            "success_rate_pct": 0.0,
+            "mean_ms": 6520.19,
+            "median_ms": 6520.19,
+            "p95_ms": 10031.898,
+            "max_ms": 10031.898
+          },
+          "200": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "503": {
+            "requests": 2,
+            "http_200": 0,
+            "http_503": 2,
+            "success_rate_pct": 0.0,
+            "mean_ms": 6520.19,
+            "median_ms": 6520.19,
+            "p95_ms": 10031.898,
+            "max_ms": 10031.898
+          }
+        },
+        "transition": {
+          "all": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "200": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "recovery": {
+          "all": {
+            "requests": 23,
+            "http_200": 23,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 47.412,
+            "median_ms": 34.167,
+            "p95_ms": 62.349,
+            "max_ms": 275.927
+          },
+          "200": {
+            "requests": 23,
+            "http_200": 23,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 47.412,
+            "median_ms": 34.167,
+            "p95_ms": 62.349,
+            "max_ms": 275.927
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        }
+      },
+      "prometheus_points": 113,
+      "recovery_indicators": {
+        "observed_fault_duration_s": 15.736,
+        "observed_saturation_span_s": null,
+        "outage_seconds_observed": null,
+        "watchdog_recovery_seconds": null,
+        "first_error_to_first_success_s": null,
+        "first_error_to_recovery_success_s": 5.801
+      }
+    },
+    {
+      "scenario": "pool_saturation",
+      "source": "results/grafana/pool_saturation/campaign_e1fa37a5653044cbb60d290df250146b.json",
+      "campaign_id": "e1fa37a5653044cbb60d290df250146b",
+      "experiment_id": "af8671448dcb494b9a6df44d0087b958",
+      "global": {
+        "requests": 51,
+        "http_200": 50,
+        "http_503": 1,
+        "success_rate_pct": 98.04,
+        "mean_ms": 93.118,
+        "median_ms": 35.169,
+        "p95_ms": 50.498,
+        "max_ms": 3019.869
+      },
+      "phases": {
+        "baseline": {
+          "all": {
+            "requests": 25,
+            "http_200": 25,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 36.282,
+            "median_ms": 35.169,
+            "p95_ms": 46.655,
+            "max_ms": 116.028
+          },
+          "200": {
+            "requests": 25,
+            "http_200": 25,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 36.282,
+            "median_ms": 35.169,
+            "p95_ms": 46.655,
+            "max_ms": 116.028
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "injection": {
+          "all": {
+            "requests": 1,
+            "http_200": 0,
+            "http_503": 1,
+            "success_rate_pct": 0.0,
+            "mean_ms": 3019.869,
+            "median_ms": 3019.869,
+            "p95_ms": 3019.869,
+            "max_ms": 3019.869
+          },
+          "200": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "503": {
+            "requests": 1,
+            "http_200": 0,
+            "http_503": 1,
+            "success_rate_pct": 0.0,
+            "mean_ms": 3019.869,
+            "median_ms": 3019.869,
+            "p95_ms": 3019.869,
+            "max_ms": 3019.869
+          }
+        },
+        "transition": {
+          "all": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "200": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "recovery": {
+          "all": {
+            "requests": 25,
+            "http_200": 25,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 32.883,
+            "median_ms": 33.986,
+            "p95_ms": 46.727,
+            "max_ms": 50.498
+          },
+          "200": {
+            "requests": 25,
+            "http_200": 25,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 32.883,
+            "median_ms": 33.986,
+            "p95_ms": 46.727,
+            "max_ms": 50.498
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        }
+      },
+      "prometheus_points": 95,
+      "recovery_indicators": {
+        "observed_fault_duration_s": null,
+        "observed_saturation_span_s": 7.236,
+        "outage_seconds_observed": null,
+        "watchdog_recovery_seconds": null,
+        "first_error_to_first_success_s": null,
+        "first_error_to_recovery_success_s": 4.952
+      }
+    },
+    {
+      "scenario": "oracle_shutdown",
+      "source": "results/grafana/oracle_shutdown/campaign_52039750603c4ff4b6391e666517d210.json",
+      "campaign_id": "52039750603c4ff4b6391e666517d210",
+      "experiment_id": "65b4006f50f44350af555789d41e8f1f",
+      "global": {
+        "requests": 124,
+        "http_200": 72,
+        "http_503": 52,
+        "success_rate_pct": 58.06,
+        "mean_ms": 160.776,
+        "median_ms": 33.73,
+        "p95_ms": 520.614,
+        "max_ms": 3029.623
+      },
+      "phases": {
+        "baseline": {
+          "all": {
+            "requests": 29,
+            "http_200": 29,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 52.042,
+            "median_ms": 34.9,
+            "p95_ms": 56.452,
+            "max_ms": 520.614
+          },
+          "200": {
+            "requests": 29,
+            "http_200": 29,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 52.042,
+            "median_ms": 34.9,
+            "p95_ms": 56.452,
+            "max_ms": 520.614
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "injection": {
+          "all": {
+            "requests": 62,
+            "http_200": 10,
+            "http_503": 52,
+            "success_rate_pct": 16.13,
+            "mean_ms": 269.282,
+            "median_ms": 29.811,
+            "p95_ms": 3005.445,
+            "max_ms": 3029.623
+          },
+          "200": {
+            "requests": 10,
+            "http_200": 10,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 111.996,
+            "median_ms": 52.182,
+            "p95_ms": 291.778,
+            "max_ms": 291.778
+          },
+          "503": {
+            "requests": 52,
+            "http_200": 0,
+            "http_503": 52,
+            "success_rate_pct": 0.0,
+            "mean_ms": 299.53,
+            "median_ms": 24.37,
+            "p95_ms": 3013.709,
+            "max_ms": 3029.623
+          }
+        },
+        "transition": {
+          "all": {
+            "requests": 4,
+            "http_200": 4,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 37.83,
+            "median_ms": 38.101,
+            "p95_ms": 47.938,
+            "max_ms": 47.938
+          },
+          "200": {
+            "requests": 4,
+            "http_200": 4,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 37.83,
+            "median_ms": 38.101,
+            "p95_ms": 47.938,
+            "max_ms": 47.938
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        },
+        "recovery": {
+          "all": {
+            "requests": 29,
+            "http_200": 29,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 54.489,
+            "median_ms": 37.522,
+            "p95_ms": 115.322,
+            "max_ms": 314.844
+          },
+          "200": {
+            "requests": 29,
+            "http_200": 29,
+            "http_503": 0,
+            "success_rate_pct": 100.0,
+            "mean_ms": 54.489,
+            "median_ms": 37.522,
+            "p95_ms": 115.322,
+            "max_ms": 314.844
+          },
+          "503": {
+            "requests": 0,
+            "http_200": 0,
+            "http_503": 0,
+            "success_rate_pct": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          }
+        }
+      },
+      "prometheus_points": 197,
+      "recovery_indicators": {
+        "observed_fault_duration_s": null,
+        "observed_saturation_span_s": null,
+        "outage_seconds_observed": 12.03,
+        "watchdog_recovery_seconds": 45.203,
+        "first_error_to_first_success_s": 67.813,
+        "first_error_to_recovery_success_s": 76.149
+      }
+    }
+  ],
+  "oracle_shutdown_stages": {
+    "baseline": {
+      "all": {
+        "requests": 29,
+        "http_200": 29,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 52.042,
+        "median_ms": 34.9,
+        "p95_ms": 56.452,
+        "max_ms": 520.614
+      },
+      "200": {
+        "requests": 29,
+        "http_200": 29,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 52.042,
+        "median_ms": 34.9,
+        "p95_ms": 56.452,
+        "max_ms": 520.614
+      },
+      "503": {
+        "requests": 0,
+        "http_200": 0,
+        "http_503": 0,
+        "success_rate_pct": null,
+        "mean_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      }
+    },
+    "stopping": {
+      "all": {
+        "requests": 20,
+        "http_200": 3,
+        "http_503": 17,
+        "success_rate_pct": 15.0,
+        "mean_ms": 30.099,
+        "median_ms": 21.843,
+        "p95_ms": 97.326,
+        "max_ms": 135.433
+      },
+      "200": {
+        "requests": 3,
+        "http_200": 3,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 52.305,
+        "median_ms": 33.109,
+        "p95_ms": 97.326,
+        "max_ms": 97.326
+      },
+      "503": {
+        "requests": 17,
+        "http_200": 0,
+        "http_503": 17,
+        "success_rate_pct": 0.0,
+        "mean_ms": 26.18,
+        "median_ms": 15.585,
+        "p95_ms": 135.433,
+        "max_ms": 135.433
+      }
+    },
+    "stopped": {
+      "all": {
+        "requests": 2,
+        "http_200": 0,
+        "http_503": 2,
+        "success_rate_pct": 0.0,
+        "mean_ms": 3009.577,
+        "median_ms": 3009.577,
+        "p95_ms": 3013.709,
+        "max_ms": 3013.709
+      },
+      "200": {
+        "requests": 0,
+        "http_200": 0,
+        "http_503": 0,
+        "success_rate_pct": null,
+        "mean_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      },
+      "503": {
+        "requests": 2,
+        "http_200": 0,
+        "http_503": 2,
+        "success_rate_pct": 0.0,
+        "mean_ms": 3009.577,
+        "median_ms": 3009.577,
+        "p95_ms": 3013.709,
+        "max_ms": 3013.709
+      }
+    },
+    "restarting": {
+      "all": {
+        "requests": 38,
+        "http_200": 7,
+        "http_503": 31,
+        "success_rate_pct": 18.42,
+        "mean_ms": 105.878,
+        "median_ms": 30.591,
+        "p95_ms": 547.639,
+        "max_ms": 1366.156
+      },
+      "200": {
+        "requests": 7,
+        "http_200": 7,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 137.577,
+        "median_ms": 55.919,
+        "p95_ms": 291.778,
+        "max_ms": 291.778
+      },
+      "503": {
+        "requests": 31,
+        "http_200": 0,
+        "http_503": 31,
+        "success_rate_pct": 0.0,
+        "mean_ms": 98.72,
+        "median_ms": 24.465,
+        "p95_ms": 547.639,
+        "max_ms": 1366.156
+      }
+    },
+    "internal_transition": {
+      "all": {
+        "requests": 2,
+        "http_200": 0,
+        "http_503": 2,
+        "success_rate_pct": 0.0,
+        "mean_ms": 3025.506,
+        "median_ms": 3025.506,
+        "p95_ms": 3029.623,
+        "max_ms": 3029.623
+      },
+      "200": {
+        "requests": 0,
+        "http_200": 0,
+        "http_503": 0,
+        "success_rate_pct": null,
+        "mean_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      },
+      "503": {
+        "requests": 2,
+        "http_200": 0,
+        "http_503": 2,
+        "success_rate_pct": 0.0,
+        "mean_ms": 3025.506,
+        "median_ms": 3025.506,
+        "p95_ms": 3029.623,
+        "max_ms": 3029.623
+      }
+    },
+    "external_transition": {
+      "all": {
+        "requests": 4,
+        "http_200": 4,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 37.83,
+        "median_ms": 38.101,
+        "p95_ms": 47.938,
+        "max_ms": 47.938
+      },
+      "200": {
+        "requests": 4,
+        "http_200": 4,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 37.83,
+        "median_ms": 38.101,
+        "p95_ms": 47.938,
+        "max_ms": 47.938
+      },
+      "503": {
+        "requests": 0,
+        "http_200": 0,
+        "http_503": 0,
+        "success_rate_pct": null,
+        "mean_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      }
+    },
+    "recovered": {
+      "all": {
+        "requests": 29,
+        "http_200": 29,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 54.489,
+        "median_ms": 37.522,
+        "p95_ms": 115.322,
+        "max_ms": 314.844
+      },
+      "200": {
+        "requests": 29,
+        "http_200": 29,
+        "http_503": 0,
+        "success_rate_pct": 100.0,
+        "mean_ms": 54.489,
+        "median_ms": 37.522,
+        "p95_ms": 115.322,
+        "max_ms": 314.844
+      },
+      "503": {
+        "requests": 0,
+        "http_200": 0,
+        "http_503": 0,
+        "success_rate_pct": null,
+        "mean_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      }
+    }
+  },
+  "methodology": {
+    "p95": "nearest_rank",
+    "http_status_groups": [
+      "200",
+      "503"
+    ],
+    "missing_statistics": null,
+    "original_evidence_modified": false
+  }
+}

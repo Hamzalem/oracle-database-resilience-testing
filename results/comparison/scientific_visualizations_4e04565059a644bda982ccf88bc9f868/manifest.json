@@ -1,0 +1,85 @@
+{
+  "status": "validated",
+  "created_at_utc": "2026-12-09T17:12:12.082104+00:00",
+  "source": "results/comparison/complementary_statistics_be9e4bb7a61d422f87580661f0df9f59/statistical_comparison.json",
+  "source_sha256": "06b9a78034a0a5a609937785a1e371a0fdc54a82c1fdffb9b1e01f158278afbd",
+  "matplotlib_version": "3.11.2",
+  "validated_repetitions": 10,
+  "total_requests": 1527,
+  "figure_count": 6,
+  "export_count": 12,
+  "formats": [
+    "png",
+    "svg"
+  ],
+  "png_dpi": 300,
+  "files": [
+    {
+      "file": "01_timeout_baseline_recovery.png",
+      "sha256": "11c7b1fff7d3266bddbe26aa05e3b0a4e1a9ab4bfc5b392d0e4d2955d975619e",
+      "size_bytes": 141469
+    },
+    {
+      "file": "01_timeout_baseline_recovery.svg",
+      "sha256": "60db2eb2bce2b32766beb67c906f3811751f9ce928ae720f0063f2b50c5f0280",
+      "size_bytes": 16362
+    },
+    {
+      "file": "02_pool_baseline_recovery.png",
+      "sha256": "f107f54379987f86e853a33c48ebb4222f09cfee7e315becf90c13b94a46cd3e",
+      "size_bytes": 108389
+    },
+    {
+      "file": "02_pool_baseline_recovery.svg",
+      "sha256": "5584b8e21f4c5ebb67fd3610fc2237c0b1ae1e440a25c8ed46724dee7f052864",
+      "size_bytes": 17145
+    },
+    {
+      "file": "03_injection_response_times.png",
+      "sha256": "833a3d2ce77dacc1794871bbaf5ac164732570befc38b9318c7f1b045468e5cc",
+      "size_bytes": 80651
+    },
+    {
+      "file": "03_injection_response_times.svg",
+      "sha256": "e293a4c64b968722364e236b111c8ab910bfbda175042100b212b2196dc71977",
+      "size_bytes": 14859
+    },
+    {
+      "file": "04_recovery_performance_change.png",
+      "sha256": "3a5b18cd8337b1ced966bc81351aef1f6db58a6abf007f02995238ed58757cfb",
+      "size_bytes": 88470
+    },
+    {
+      "file": "04_recovery_performance_change.svg",
+      "sha256": "9abbed34784f7f1bc656fd449eb931e31792c26364ff571e77b67fd803a822bd",
+      "size_bytes": 17442
+    },
+    {
+      "file": "05_coefficient_of_variation.png",
+      "sha256": "fd08edc52ecdb70ac6ebdb5e2f888a6d1e4590a3cf65a55ee97399db4018a10d",
+      "size_bytes": 82247
+    },
+    {
+      "file": "05_coefficient_of_variation.svg",
+      "sha256": "ffff44e7527d902c8cf4740e0f693233db341e255e494b673d86c37eeb797bab",
+      "size_bytes": 13359
+    },
+    {
+      "file": "06_recovery_p95_comparison.png",
+      "sha256": "69d981bbb3f6a8870ce6b1cde89286d379fa08608b701579be45c34998b7fe15",
+      "size_bytes": 90338
+    },
+    {
+      "file": "06_recovery_p95_comparison.svg",
+      "sha256": "3434ec329da2dada99691d5178a8a3b223e6a0026725a5172cd7a21bf3be6b49",
+      "size_bytes": 13182
+    }
+  ],
+  "limitations": [
+    "Descriptive analysis only.",
+    "Five repetitions per scenario.",
+    "Concurrent requests are not independent.",
+    "Host resources changed between repetitions.",
+    "Initial and complementary campaigns remain separate."
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "status": "validated",
+  "created_at_utc": "2026-12-09T17:23:43.924123+00:00",
+  "analysis_type": "descriptive_protocol_comparison",
+  "source_commit": "674507b1550e95517a344cbd32cd836cf2614b3e",
+  "sources": [
+    {
+      "file": "results/comparison/resilience_analysis_v2.json",
+      "sha256": "2a00d39d728a447f066e69ddb76098c20266dd04a9304d76166560f9c16d7e48"
+    },
+    {
+      "file": "results/comparison/resilience_analysis_v2.csv",
+      "sha256": "c38bd04fb39d92b3a7ca4df2a80eec0316872c16236650ec1342d138fba2d1c4"
+    },
+    {
+      "file": "results/comparison/complementary_statistics_be9e4bb7a61d422f87580661f0df9f59/statistical_comparison.json",
+      "sha256": "06b9a78034a0a5a609937785a1e371a0fdc54a82c1fdffb9b1e01f158278afbd"
+    }
+  ],
+  "visualization_manifests": [
+    {
+      "file": "results/comparison/scientific_visualizations_4e04565059a644bda982ccf88bc9f868/manifest.json",
+      "sha256": "6db665cbd0eb7fd82d92fd0f8e3b04232ca8317e51b49822df803a882fbeb724"
+    },
+    {
+      "file": "results/comparison/initial_visualizations_a0374104a527471cb73d1d8200067fab/manifest.json",
+      "sha256": "a9558f28a5eecf3274267e2e71c6f92a0fff4f9660c1256c8b4c1de8b881fe1a"
+    }
+  ],
+  "verified_figures": 12,
+  "verified_exports": 24,
+  "protocol_totals": {
+    "initial": {
+      "campaigns": 5,
+      "requests": 352,
+      "http_200": 284,
+      "http_503": 68,
+      "recovery_requests": 128,
+      "recovery_successful": 128
+    },
+    "complementary": {
+      "repetitions": 10,
+      "requests": 1527,
+      "http_200": 1497,
+      "http_503": 30,
+      "recovery_requests": 747,
+      "recovery_successful": 747
+    }
+  },
+  "global_counts_only": {
+    "requests": 1879,
+    "http_200": 1781,
+    "http_503": 98,
+    "recovery_requests": 875,
+    "recovery_successful": 875
+  },
+  "comparisons": [
+    {
+      "scenario": "connection_timeout",
+      "initial_scenario_id": "connection_timeout",
+      "phase": "baseline",
+      "http_status": 200,
+      "initial_campaigns": 1,
+      "complementary_repetitions": 5,
+      "initial_requests": 23,
+      "complementary_requests": 360,
+      "initial_mean_ms": 49.409,
+      "complementary_mean_ms": 202.057,
+      "initial_median_ms": 27.31,
+      "complementary_median_ms": 164.428,
+      "initial_p95_ms": 112.664,
+      "complementary_p95_ms": 345.204,
+      "descriptive_mean_ratio": 4.089478,
+      "descriptive_mean_change_pct": 308.947763
+    },
+    {
+      "scenario": "connection_timeout",
+      "initial_scenario_id": "connection_timeout",
+      "phase": "injection",
+      "http_status": 503,
+      "initial_campaigns": 1,
+      "complementary_repetitions": 5,
+      "initial_requests": 2,
+      "complementary_requests": 15,
+      "initial_mean_ms": 6520.19,
+      "complementary_mean_ms": 9344.377,
+      "initial_median_ms": 6520.19,
+      "complementary_median_ms": 10276.836,
+      "initial_p95_ms": 10031.898,
+      "complementary_p95_ms": 10331.169,
+      "descriptive_mean_ratio": 1.433145,
+      "descriptive_mean_change_pct": 43.314489
+    },
+    {
+      "scenario": "connection_timeout",
+      "initial_scenario_id": "connection_timeout",
+      "phase": "recovery",
+      "http_status": 200,
+      "initial_campaigns": 1,
+      "complementary_repetitions": 5,
+      "initial_requests": 23,
+      "complementary_requests": 357,
+      "initial_mean_ms": 47.412,
+      "complementary_mean_ms": 200.903,
+      "initial_median_ms": 34.167,
+      "complementary_median_ms": 168.08,
+      "initial_p95_ms": 62.349,
+      "complementary_p95_ms": 364.697,
+      "descriptive_mean_ratio": 4.237387,
+      "descriptive_mean_change_pct": 323.738716
+    },
+    {
+      "scenario": "connection_pool_saturation",
+      "initial_scenario_id": "pool_saturation",
+      "phase": "baseline",
+      "http_status": 200,
+      "initial_campaigns": 1,
+      "complementary_repetitions": 5,
+      "initial_requests": 25,
+      "complementary_requests": 390,
+      "initial_mean_ms": 36.282,
+      "complementary_mean_ms": 154.437,
+      "initial_median_ms": 35.169,
+      "complementary_median_ms": 147.865,
+      "initial_p95_ms": 46.655,
+      "complementary_p95_ms": 182.812,
+      "descriptive_mean_ratio": 4.256574,
+      "descriptive_mean_change_pct": 325.657351
+    },
+    {
+      "scenario": "connection_pool_saturation",
+      "initial_scenario_id": "pool_saturation",
+      "phase": "injection",
+      "http_status": 503,
+      "initial_campaigns": 1,
+      "complementary_repetitions": 5,
+      "initial_requests": 1,
+      "complementary_requests": 15,
+      "initial_mean_ms": 3019.869,
+      "complementary_mean_ms": 3126.256,
+      "initial_median_ms": 3019.869,
+      "complementary_median_ms": 3132.566,
+      "initial_p95_ms": 3019.869,
+      "complementary_p95_ms": 3140.83,
+      "descriptive_mean_ratio": 1.035229,
+      "descriptive_mean_change_pct": 3.522901
+    },
+    {
+      "scenario": "connection_pool_saturation",
+      "initial_scenario_id": "pool_saturation",
+      "phase": "recovery",
+      "http_status": 200,
+      "initial_campaigns": 1,
+      "complementary_repetitions": 5,
+      "initial_requests": 25,
+      "complementary_requests": 390,
+      "initial_mean_ms": 32.883,
+      "complementary_mean_ms": 154.439,
+      "initial_median_ms": 33.986,
+      "complementary_median_ms": 146.575,
+      "initial_p95_ms": 46.727,
+      "complementary_p95_ms": 233.64,
+      "descriptive_mean_ratio": 4.696621,
+      "descriptive_mean_change_pct": 369.662135
+    }
+  ],
+  "limitations": [
+    "Initial and complementary latency statistics are not pooled.",
+    "Initial protocol uses sequential application requests.",
+    "Complementary protocol uses three concurrent requests.",
+    "One initial campaign versus five complementary repetitions.",
+    "Only two scenarios support direct protocol comparison.",
+    "HTTP response statuses are compared separately.",
+    "Initial injection samples are small.",
+    "Host resource conditions changed between campaigns.",
+    "Latency ratios do not establish causal effects of concurrency.",
+    "Successful recovery probes do not prove continuous availability.",
+    "One incomplete timeout attempt is preserved separately.",
+    "Read-only workload does not prove write resilience."
+  ]
+}

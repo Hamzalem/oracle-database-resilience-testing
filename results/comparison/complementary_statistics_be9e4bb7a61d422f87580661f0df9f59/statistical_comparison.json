@@ -1,0 +1,393 @@
+{
+  "status": "validated",
+  "created_at_utc": "2026-12-09T17:09:45.532032+00:00",
+  "analysis_type": "descriptive_statistics",
+  "validated_repetitions": 10,
+  "total_requests": 1527,
+  "http_200": 1497,
+  "http_503": 30,
+  "scenarios": {
+    "connection_timeout": {
+      "source": "results/comparison/complementary/connection_timeout/combined_series_summary_e2cd26e8f1524414a9d227b490d6f1e3.json",
+      "source_sha256": "667f51cd78a4e0c80f2a15e26b8a214d2ceeda808e494b190ad5581e0cf1049b",
+      "validated_repetitions": 5,
+      "total_requests": 732,
+      "http_200": 717,
+      "http_503": 15,
+      "transport_errors": 0,
+      "recovery_success_percent": 100.0,
+      "phase_statistics": {
+        "baseline": {
+          "pooled_request_statistics": {
+            "requests": 360,
+            "http_200": 360,
+            "http_503": 0,
+            "transport_errors": 0,
+            "mean_ms": 202.057,
+            "median_ms": 164.428,
+            "p95_ms": 345.204,
+            "min_ms": 105.992,
+            "max_ms": 1789.467
+          },
+          "repetition_mean_statistics": {
+            "n": 5,
+            "mean": 204.6064,
+            "median": 204.369,
+            "sample_standard_deviation": 62.485626,
+            "min": 151.241,
+            "max": 305.472,
+            "range": 154.231,
+            "coefficient_of_variation_pct": 30.539429
+          },
+          "repetition_means_ms": [
+            305.472,
+            208.17,
+            204.369,
+            153.78,
+            151.241
+          ]
+        },
+        "injection": {
+          "pooled_request_statistics": {
+            "requests": 15,
+            "http_200": 0,
+            "http_503": 15,
+            "transport_errors": 0,
+            "mean_ms": 9344.377,
+            "median_ms": 10276.836,
+            "p95_ms": 10331.169,
+            "min_ms": 3293.252,
+            "max_ms": 10331.169
+          },
+          "repetition_mean_statistics": {
+            "n": 5,
+            "mean": 9344.3766,
+            "median": 10259.719,
+            "sample_standard_deviation": 2066.488719,
+            "min": 5648.013,
+            "max": 10309.485,
+            "range": 4661.472,
+            "coefficient_of_variation_pct": 22.114784
+          },
+          "repetition_means_ms": [
+            10309.485,
+            10239.236,
+            10265.43,
+            10259.719,
+            5648.013
+          ]
+        },
+        "recovery": {
+          "pooled_request_statistics": {
+            "requests": 357,
+            "http_200": 357,
+            "http_503": 0,
+            "transport_errors": 0,
+            "mean_ms": 200.903,
+            "median_ms": 168.08,
+            "p95_ms": 364.697,
+            "min_ms": 82.719,
+            "max_ms": 1041.353
+          },
+          "repetition_mean_statistics": {
+            "n": 5,
+            "mean": 204.5724,
+            "median": 188.994,
+            "sample_standard_deviation": 67.878914,
+            "min": 148.653,
+            "max": 313.431,
+            "range": 164.778,
+            "coefficient_of_variation_pct": 33.180876
+          },
+          "repetition_means_ms": [
+            221.335,
+            188.994,
+            313.431,
+            150.449,
+            148.653
+          ]
+        }
+      },
+      "paired_recovery_changes_pct": [
+        -27.543277,
+        -9.211702,
+        53.365236,
+        -2.166081,
+        -1.711176
+      ],
+      "paired_recovery_difference_statistics_ms": {
+        "n": 5,
+        "mean": -0.034,
+        "median": -3.331,
+        "sample_standard_deviation": 69.568422,
+        "min": -84.137,
+        "max": 109.062,
+        "range": 193.199,
+        "coefficient_of_variation_pct": 204613.004591
+      },
+      "mean_paired_recovery_change_pct": 2.5466,
+      "pooled_recovery_mean_change_pct": -0.571126,
+      "pooled_recovery_p95_change_pct": 5.646806,
+      "pooled_injection_slowdown_factor": 46.246242,
+      "repetitions": [
+        {
+          "scenario": "connection_timeout",
+          "repetition": 1,
+          "experiment_id": "5f679ac2a16540929e289640518f58a4",
+          "baseline_mean_ms": 305.472,
+          "injection_mean_ms": 10309.485,
+          "recovery_mean_ms": 221.335,
+          "recovery_change_pct": -27.543277,
+          "recovery_difference_ms": -84.137,
+          "injection_slowdown_factor": 33.749362
+        },
+        {
+          "scenario": "connection_timeout",
+          "repetition": 2,
+          "experiment_id": "9b46f02212884e66b8e75ee1a295c851",
+          "baseline_mean_ms": 208.17,
+          "injection_mean_ms": 10239.236,
+          "recovery_mean_ms": 188.994,
+          "recovery_change_pct": -9.211702,
+          "recovery_difference_ms": -19.176,
+          "injection_slowdown_factor": 49.186895
+        },
+        {
+          "scenario": "connection_timeout",
+          "repetition": 3,
+          "experiment_id": "2b1579b5f18e4b389b4985f63c71d16b",
+          "baseline_mean_ms": 204.369,
+          "injection_mean_ms": 10265.43,
+          "recovery_mean_ms": 313.431,
+          "recovery_change_pct": 53.365236,
+          "recovery_difference_ms": 109.062,
+          "injection_slowdown_factor": 50.229878
+        },
+        {
+          "scenario": "connection_timeout",
+          "repetition": 4,
+          "experiment_id": "5964d758ba984e7d9661c993ce7e880a",
+          "baseline_mean_ms": 153.78,
+          "injection_mean_ms": 10259.719,
+          "recovery_mean_ms": 150.449,
+          "recovery_change_pct": -2.166081,
+          "recovery_difference_ms": -3.331,
+          "injection_slowdown_factor": 66.716862
+        },
+        {
+          "scenario": "connection_timeout",
+          "repetition": 5,
+          "experiment_id": "75f0c9a328fe425cb8276d8c4ea1fe29",
+          "baseline_mean_ms": 151.241,
+          "injection_mean_ms": 5648.013,
+          "recovery_mean_ms": 148.653,
+          "recovery_change_pct": -1.711176,
+          "recovery_difference_ms": -2.588,
+          "injection_slowdown_factor": 37.344457
+        }
+      ]
+    },
+    "connection_pool_saturation": {
+      "source": "results/comparison/complementary/connection_pool_saturation/combined_series_summary_056f724dc9424b9b9b2d85ca46ef1020.json",
+      "source_sha256": "4897ea628fdbd82d1e03e3c94f6e4476c450b96de85a18b2f48778bbe37e1415",
+      "validated_repetitions": 5,
+      "total_requests": 795,
+      "http_200": 780,
+      "http_503": 15,
+      "transport_errors": 0,
+      "recovery_success_percent": 100.0,
+      "phase_statistics": {
+        "baseline": {
+          "pooled_request_statistics": {
+            "requests": 390,
+            "http_200": 390,
+            "http_503": 0,
+            "transport_errors": 0,
+            "mean_ms": 154.437,
+            "median_ms": 147.865,
+            "p95_ms": 182.812,
+            "min_ms": 106.45,
+            "max_ms": 592.607
+          },
+          "repetition_mean_statistics": {
+            "n": 5,
+            "mean": 154.4374,
+            "median": 149.478,
+            "sample_standard_deviation": 9.985258,
+            "min": 146.637,
+            "max": 170.347,
+            "range": 23.71,
+            "coefficient_of_variation_pct": 6.46557
+          },
+          "repetition_means_ms": [
+            158.121,
+            170.347,
+            147.604,
+            146.637,
+            149.478
+          ]
+        },
+        "injection": {
+          "pooled_request_statistics": {
+            "requests": 15,
+            "http_200": 0,
+            "http_503": 15,
+            "transport_errors": 0,
+            "mean_ms": 3126.256,
+            "median_ms": 3132.566,
+            "p95_ms": 3140.83,
+            "min_ms": 3081.599,
+            "max_ms": 3140.83
+          },
+          "repetition_mean_statistics": {
+            "n": 5,
+            "mean": 3126.2558,
+            "median": 3127.143,
+            "sample_standard_deviation": 11.038587,
+            "min": 3111.032,
+            "max": 3137.175,
+            "range": 26.143,
+            "coefficient_of_variation_pct": 0.353093
+          },
+          "repetition_means_ms": [
+            3137.175,
+            3119.909,
+            3136.02,
+            3111.032,
+            3127.143
+          ]
+        },
+        "recovery": {
+          "pooled_request_statistics": {
+            "requests": 390,
+            "http_200": 390,
+            "http_503": 0,
+            "transport_errors": 0,
+            "mean_ms": 154.439,
+            "median_ms": 146.575,
+            "p95_ms": 233.64,
+            "min_ms": 91.117,
+            "max_ms": 338.258
+          },
+          "repetition_mean_statistics": {
+            "n": 5,
+            "mean": 154.4388,
+            "median": 147.539,
+            "sample_standard_deviation": 15.510748,
+            "min": 147.255,
+            "max": 182.182,
+            "range": 34.927,
+            "coefficient_of_variation_pct": 10.043297
+          },
+          "repetition_means_ms": [
+            182.182,
+            147.343,
+            147.875,
+            147.255,
+            147.539
+          ]
+        }
+      },
+      "paired_recovery_changes_pct": [
+        15.216828,
+        -13.5042,
+        0.183599,
+        0.421449,
+        -1.297181
+      ],
+      "paired_recovery_difference_statistics_ms": {
+        "n": 5,
+        "mean": 0.0014,
+        "median": 0.271,
+        "sample_standard_deviation": 16.675812,
+        "min": -23.004,
+        "max": 24.061,
+        "range": 47.065,
+        "coefficient_of_variation_pct": 1191129.42309
+      },
+      "mean_paired_recovery_change_pct": 0.204099,
+      "pooled_recovery_mean_change_pct": 0.001295,
+      "pooled_recovery_p95_change_pct": 27.803426,
+      "pooled_injection_slowdown_factor": 20.242921,
+      "repetitions": [
+        {
+          "scenario": "connection_pool_saturation",
+          "repetition": 1,
+          "experiment_id": "1e4efa99bebc49079849deb0dd48bbb0",
+          "baseline_mean_ms": 158.121,
+          "injection_mean_ms": 3137.175,
+          "recovery_mean_ms": 182.182,
+          "recovery_change_pct": 15.216828,
+          "recovery_difference_ms": 24.061,
+          "injection_slowdown_factor": 19.840344
+        },
+        {
+          "scenario": "connection_pool_saturation",
+          "repetition": 2,
+          "experiment_id": "6ff86a4d12ad4825b28516c09b75185f",
+          "baseline_mean_ms": 170.347,
+          "injection_mean_ms": 3119.909,
+          "recovery_mean_ms": 147.343,
+          "recovery_change_pct": -13.5042,
+          "recovery_difference_ms": -23.004,
+          "injection_slowdown_factor": 18.315022
+        },
+        {
+          "scenario": "connection_pool_saturation",
+          "repetition": 3,
+          "experiment_id": "191fbd65e40346b0b33739116ecb537f",
+          "baseline_mean_ms": 147.604,
+          "injection_mean_ms": 3136.02,
+          "recovery_mean_ms": 147.875,
+          "recovery_change_pct": 0.183599,
+          "recovery_difference_ms": 0.271,
+          "injection_slowdown_factor": 21.246172
+        },
+        {
+          "scenario": "connection_pool_saturation",
+          "repetition": 4,
+          "experiment_id": "3fd93e31824242c9b3ca222574cdde0e",
+          "baseline_mean_ms": 146.637,
+          "injection_mean_ms": 3111.032,
+          "recovery_mean_ms": 147.255,
+          "recovery_change_pct": 0.421449,
+          "recovery_difference_ms": 0.618,
+          "injection_slowdown_factor": 21.215873
+        },
+        {
+          "scenario": "connection_pool_saturation",
+          "repetition": 5,
+          "experiment_id": "9a0061a05bd54acdbce175c7a6afdd0a",
+          "baseline_mean_ms": 149.478,
+          "injection_mean_ms": 3127.143,
+          "recovery_mean_ms": 147.539,
+          "recovery_change_pct": -1.297181,
+          "recovery_difference_ms": -1.939,
+          "injection_slowdown_factor": 20.920423
+        }
+      ],
+      "observed_saturation_span_s": {
+        "n": 5,
+        "mean": 7.7402,
+        "median": 7.767,
+        "sample_standard_deviation": 0.076467,
+        "min": 7.615,
+        "max": 7.801,
+        "range": 0.186,
+        "coefficient_of_variation_pct": 0.98792
+      }
+    }
+  },
+  "timeout_to_pool_injection_latency_ratio": 2.988999,
+  "limitations": [
+    "Five repetitions per scenario on one local host.",
+    "Concurrent probes are not independent observations.",
+    "Run-level calculations use rounded source means.",
+    "Host resources changed between repetitions.",
+    "One incomplete timeout attempt is preserved separately.",
+    "RAM preflight blocks occurred before injection.",
+    "Initial campaigns use a different workload protocol.",
+    "No causal inference or statistical significance claimed.",
+    "Read-only workload does not establish write resilience."
+  ]
+}

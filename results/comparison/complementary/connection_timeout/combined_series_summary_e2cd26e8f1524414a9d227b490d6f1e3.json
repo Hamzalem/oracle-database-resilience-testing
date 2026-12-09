@@ -1,0 +1,322 @@
+{
+  "scenario": "connection_timeout",
+  "status": "validated",
+  "created_at_utc": "2026-12-06T19:22:42.574118+00:00",
+  "successful_repetitions": 5,
+  "incomplete_attempts": 1,
+  "total_recorded_attempts": 6,
+  "preflight_ram_block_observed": true,
+  "concurrent_probes": 3,
+  "total_requests": 732,
+  "http_200": 717,
+  "http_503": 15,
+  "transport_errors": 0,
+  "recovery_success_percent": 100.0,
+  "percentile_method": "nearest_rank",
+  "summary": {
+    "baseline": {
+      "requests": 360,
+      "http_200": 360,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 202.057,
+      "median_ms": 164.428,
+      "p95_ms": 345.204,
+      "min_ms": 105.992,
+      "max_ms": 1789.467
+    },
+    "injection": {
+      "requests": 15,
+      "http_200": 0,
+      "http_503": 15,
+      "transport_errors": 0,
+      "mean_ms": 9344.377,
+      "median_ms": 10276.836,
+      "p95_ms": 10331.169,
+      "min_ms": 3293.252,
+      "max_ms": 10331.169
+    },
+    "transition": {
+      "requests": 0,
+      "http_200": 0,
+      "http_503": 0,
+      "transport_errors": 0
+    },
+    "recovery": {
+      "requests": 357,
+      "http_200": 357,
+      "http_503": 0,
+      "transport_errors": 0,
+      "mean_ms": 200.903,
+      "median_ms": 168.08,
+      "p95_ms": 364.697,
+      "min_ms": 82.719,
+      "max_ms": 1041.353
+    },
+    "pending": {
+      "requests": 0,
+      "http_200": 0,
+      "http_503": 0,
+      "transport_errors": 0
+    }
+  },
+  "repetitions": [
+    {
+      "repetition": 1,
+      "experiment_id": "5f679ac2a16540929e289640518f58a4",
+      "source": "results/comparison/complementary/connection_timeout/330e5f105d6c4c6cb65505c61cb9d18d/run_01.json",
+      "sha256": "f9aedbbbf5a3cb8a8ac1dd81d00b8f5e51618a70b518b722e684da145b818498",
+      "summary": {
+        "baseline": {
+          "requests": 66,
+          "http_200": 66,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 305.472,
+          "median_ms": 194.5,
+          "p95_ms": 806.062,
+          "max_ms": 1789.467
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 10309.485,
+          "median_ms": 10308.925,
+          "p95_ms": 10317.173,
+          "max_ms": 10317.173
+        },
+        "transition": {
+          "requests": 0
+        },
+        "recovery": {
+          "requests": 72,
+          "http_200": 72,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 221.335,
+          "median_ms": 202.703,
+          "p95_ms": 348.589,
+          "max_ms": 406.896
+        },
+        "pending": {
+          "requests": 0
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "experiment_id": "9b46f02212884e66b8e75ee1a295c851",
+      "source": "results/comparison/complementary/connection_timeout/330e5f105d6c4c6cb65505c61cb9d18d/run_02.json",
+      "sha256": "50985fcf8fa3c9c7cd4038a6c8216e284fe11aeccb657b945ce6a7b1f322b0a1",
+      "summary": {
+        "baseline": {
+          "requests": 72,
+          "http_200": 72,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 208.17,
+          "median_ms": 175.615,
+          "p95_ms": 415.479,
+          "max_ms": 440.472
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 10239.236,
+          "median_ms": 10276.836,
+          "p95_ms": 10299.373,
+          "max_ms": 10299.373
+        },
+        "transition": {
+          "requests": 0
+        },
+        "recovery": {
+          "requests": 72,
+          "http_200": 72,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 188.994,
+          "median_ms": 179.428,
+          "p95_ms": 290.418,
+          "max_ms": 364.697
+        },
+        "pending": {
+          "requests": 0
+        }
+      }
+    },
+    {
+      "repetition": 3,
+      "experiment_id": "2b1579b5f18e4b389b4985f63c71d16b",
+      "source": "results/comparison/complementary/connection_timeout/330e5f105d6c4c6cb65505c61cb9d18d/run_03.json",
+      "sha256": "663067a73388876ba39a29194d45a1d57e6b650b3915957d8348a9d989894b71",
+      "summary": {
+        "baseline": {
+          "requests": 72,
+          "http_200": 72,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 204.369,
+          "median_ms": 195.572,
+          "p95_ms": 319.848,
+          "max_ms": 397.391
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 10265.43,
+          "median_ms": 10289.892,
+          "p95_ms": 10290.813,
+          "max_ms": 10290.813
+        },
+        "transition": {
+          "requests": 0
+        },
+        "recovery": {
+          "requests": 63,
+          "http_200": 63,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 313.431,
+          "median_ms": 296.165,
+          "p95_ms": 456.13,
+          "max_ms": 1041.353
+        },
+        "pending": {
+          "requests": 0
+        }
+      }
+    },
+    {
+      "repetition": 4,
+      "experiment_id": "5964d758ba984e7d9661c993ce7e880a",
+      "source": "results/comparison/complementary/connection_timeout/291928a4296b4d4fb772ba84d3ef0e82/run_01.json",
+      "sha256": "8f3a729f862510b56ff591d170d68a7d1dee178fe58f8df7fe3a48bfc365c2c4",
+      "summary": {
+        "baseline": {
+          "requests": 75,
+          "http_200": 75,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 153.78,
+          "median_ms": 146.194,
+          "p95_ms": 222.742,
+          "max_ms": 247.368
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 10259.719,
+          "median_ms": 10259.688,
+          "p95_ms": 10260.888,
+          "max_ms": 10260.888
+        },
+        "transition": {
+          "requests": 0
+        },
+        "recovery": {
+          "requests": 75,
+          "http_200": 75,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 150.449,
+          "median_ms": 144.886,
+          "p95_ms": 183.979,
+          "max_ms": 252.96
+        },
+        "pending": {
+          "requests": 0
+        }
+      }
+    },
+    {
+      "repetition": 5,
+      "experiment_id": "75f0c9a328fe425cb8276d8c4ea1fe29",
+      "source": "results/comparison/complementary/connection_timeout/630da4decb5540f59c50d78b70a4b842/run_01.json",
+      "sha256": "b191370569a48e479fc6336bff081300fe5b0f17ad7e8f8e6e517fa19b9055d1",
+      "summary": {
+        "baseline": {
+          "requests": 75,
+          "http_200": 75,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 151.241,
+          "median_ms": 146.315,
+          "p95_ms": 173.398,
+          "max_ms": 252.124
+        },
+        "injection": {
+          "requests": 3,
+          "http_200": 0,
+          "http_503": 3,
+          "transport_errors": 0,
+          "mean_ms": 5648.013,
+          "median_ms": 3319.619,
+          "p95_ms": 10331.169,
+          "max_ms": 10331.169
+        },
+        "transition": {
+          "requests": 0
+        },
+        "recovery": {
+          "requests": 75,
+          "http_200": 75,
+          "http_503": 0,
+          "transport_errors": 0,
+          "mean_ms": 148.653,
+          "median_ms": 145.013,
+          "p95_ms": 207.446,
+          "max_ms": 224.738
+        },
+        "pending": {
+          "requests": 0
+        }
+      }
+    }
+  ],
+  "excluded_incomplete_attempt": {
+    "source": "results/comparison/complementary/connection_timeout/330e5f105d6c4c6cb65505c61cb9d18d/run_04.json",
+    "sha256": "10f565dc15c810599ba9179a23ac618eb0eac581a5ecd821e19645c88a5807ab",
+    "status": "incomplete",
+    "summary": {
+      "baseline": {
+        "requests": 48,
+        "http_200": 48,
+        "http_503": 0,
+        "transport_errors": 0,
+        "mean_ms": 678.069,
+        "median_ms": 641.084,
+        "p95_ms": 1452.368,
+        "max_ms": 1470.839
+      },
+      "injection": {
+        "requests": 0
+      },
+      "transition": {
+        "requests": 0
+      },
+      "recovery": {
+        "requests": 0
+      },
+      "pending": {
+        "requests": 0
+      }
+    }
+  },
+  "limitations": [
+    "Five repetitions on one local laboratory.",
+    "Concurrent requests are not independent observations.",
+    "Only fifteen injection probes were measured.",
+    "Host resource optimization between repetitions.",
+    "RAM threshold is an empirical precaution.",
+    "Read-only workload does not prove write resilience."
+  ]
+}
