@@ -1,0 +1,871 @@
+{
+  "launch_submitted": true,
+  "pool_samples": [
+    {
+      "timestamp_utc": "2026-12-09T18:06:53.380909+00:00",
+      "before": 169921.6705748,
+      "after": 169921.7533672,
+      "busy": 0,
+      "opened": 1,
+      "ram_gb": 1.538,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:53.704394+00:00",
+      "before": 169922.0039026,
+      "after": 169922.0768572,
+      "busy": 4,
+      "opened": 4,
+      "ram_gb": 1.541,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:54.002942+00:00",
+      "before": 169922.3271392,
+      "after": 169922.3754032,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:54.437250+00:00",
+      "before": 169922.7371722,
+      "after": 169922.8097019,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:54.733268+00:00",
+      "before": 169923.0602411,
+      "after": 169923.1057151,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:55.026937+00:00",
+      "before": 169923.3563741,
+      "after": 169923.3993786,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.535,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:55.343177+00:00",
+      "before": 169923.6498581,
+      "after": 169923.7156115,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.535,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:55.637528+00:00",
+      "before": 169923.9657631,
+      "after": 169924.0099508,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:55.928112+00:00",
+      "before": 169924.2603383,
+      "after": 169924.3005341,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.535,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:56.225939+00:00",
+      "before": 169924.5509704,
+      "after": 169924.5983566,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.535,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:56.528927+00:00",
+      "before": 169924.8485589,
+      "after": 169924.9013349,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:56.820727+00:00",
+      "before": 169925.151631,
+      "after": 169925.1931326,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:57.124767+00:00",
+      "before": 169925.4434355,
+      "after": 169925.4971631,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.534,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:57.420085+00:00",
+      "before": 169925.7479059,
+      "after": 169925.7924748,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.533,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:57.713492+00:00",
+      "before": 169926.0429458,
+      "after": 169926.0858766,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.523,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:58.005841+00:00",
+      "before": 169926.3361435,
+      "after": 169926.3782231,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.521,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:58.297895+00:00",
+      "before": 169926.628578,
+      "after": 169926.6702727,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.52,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:58.589722+00:00",
+      "before": 169926.9207965,
+      "after": 169926.9620937,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.519,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:58.894189+00:00",
+      "before": 169927.2127036,
+      "after": 169927.2665541,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.519,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:59.184583+00:00",
+      "before": 169927.5167574,
+      "after": 169927.5569416,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.519,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:59.501659+00:00",
+      "before": 169927.8072845,
+      "after": 169927.8740054,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.518,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:06:59.812007+00:00",
+      "before": 169928.1243484,
+      "after": 169928.1843485,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.519,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:00.124170+00:00",
+      "before": 169928.4349847,
+      "after": 169928.4965095,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.517,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:00.414833+00:00",
+      "before": 169928.7471642,
+      "after": 169928.7871704,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.515,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:00.706311+00:00",
+      "before": 169929.0378315,
+      "after": 169929.0786384,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.515,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:01.016303+00:00",
+      "before": 169929.3291866,
+      "after": 169929.3886267,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.513,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:01.328352+00:00",
+      "before": 169929.6392959,
+      "after": 169929.7006642,
+      "busy": 5,
+      "opened": 5,
+      "ram_gb": 1.512,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:01.618931+00:00",
+      "before": 169929.9509668,
+      "after": 169929.9912443,
+      "busy": 3,
+      "opened": 5,
+      "ram_gb": 1.512,
+      "stop_requested": false
+    },
+    {
+      "timestamp_utc": "2026-12-09T18:07:01.912735+00:00",
+      "before": 169930.2416166,
+      "after": 169930.2850427,
+      "busy": 0,
+      "opened": 5,
+      "ram_gb": 1.51,
+      "stop_requested": false
+    }
+  ],
+  "observations": [
+    {
+      "phase": "injection",
+      "timestamp_utc": "2026-12-09T18:06:54.003661+00:00",
+      "finished_at_utc": "2026-12-09T18:06:57.145107+00:00",
+      "started_monotonic": 169922.3761468,
+      "finished_monotonic": 169925.5175051,
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 3141.358
+    },
+    {
+      "phase": "injection",
+      "timestamp_utc": "2026-12-09T18:06:54.004621+00:00",
+      "finished_at_utc": "2026-12-09T18:06:57.170348+00:00",
+      "started_monotonic": 169922.3771004,
+      "finished_monotonic": 169925.5427468,
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 3165.646
+    },
+    {
+      "phase": "injection",
+      "timestamp_utc": "2026-12-09T18:06:54.062176+00:00",
+      "finished_at_utc": "2026-12-09T18:06:57.144185+00:00",
+      "started_monotonic": 169922.4346511,
+      "finished_monotonic": 169925.5165813,
+      "status": 503,
+      "transport_error": null,
+      "response_time_ms": 3081.93
+    }
+  ],
+  "errors": [],
+  "status": "validated",
+  "purpose": "observability_validation",
+  "counter_before": 0,
+  "launch_response": {
+    "scenario": "connection_pool_saturation",
+    "workers": 5,
+    "duration_s": 8.325,
+    "stop_requested": false,
+    "results": [
+      {
+        "connection": 1,
+        "acquired": true,
+        "released": true,
+        "cancelled": false,
+        "status": "completed",
+        "release_failed": false,
+        "duration_s": 8.018
+      },
+      {
+        "connection": 2,
+        "acquired": true,
+        "released": true,
+        "cancelled": false,
+        "status": "completed",
+        "release_failed": false,
+        "duration_s": 8.157
+      },
+      {
+        "connection": 3,
+        "acquired": true,
+        "released": true,
+        "cancelled": false,
+        "status": "completed",
+        "release_failed": false,
+        "duration_s": 8.219
+      },
+      {
+        "connection": 4,
+        "acquired": true,
+        "released": true,
+        "cancelled": false,
+        "status": "completed",
+        "release_failed": false,
+        "duration_s": 8.266
+      },
+      {
+        "connection": 5,
+        "acquired": true,
+        "released": true,
+        "cancelled": false,
+        "status": "completed",
+        "release_failed": false,
+        "duration_s": 8.312
+      }
+    ],
+    "pool_busy_after": 0,
+    "monitoring": {
+      "samples": 44,
+      "peak_busy": 5,
+      "peak_utilization_pct": 100.0,
+      "saturation_detected": true
+    },
+    "monitoring_interval_s": 0.25,
+    "monitoring_mode": "hybrid",
+    "monitoring_errors": [],
+    "pool_samples": [
+      {
+        "timestamp_monotonic": 169921.797361,
+        "pool_max": 5,
+        "pool_opened": 1,
+        "pool_busy": 0,
+        "pool_available": 5,
+        "utilization_pct": 0.0,
+        "saturated": false,
+        "event": "initial",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169921.8091753,
+        "pool_max": 5,
+        "pool_opened": 1,
+        "pool_busy": 1,
+        "pool_available": 4,
+        "utilization_pct": 20.0,
+        "saturated": false,
+        "event": "acquired",
+        "worker": 1
+      },
+      {
+        "timestamp_monotonic": 169921.948689,
+        "pool_max": 5,
+        "pool_opened": 2,
+        "pool_busy": 2,
+        "pool_available": 3,
+        "utilization_pct": 40.0,
+        "saturated": false,
+        "event": "acquired",
+        "worker": 2
+      },
+      {
+        "timestamp_monotonic": 169922.011877,
+        "pool_max": 5,
+        "pool_opened": 3,
+        "pool_busy": 3,
+        "pool_available": 2,
+        "utilization_pct": 60.0,
+        "saturated": false,
+        "event": "acquired",
+        "worker": 3
+      },
+      {
+        "timestamp_monotonic": 169922.0595682,
+        "pool_max": 5,
+        "pool_opened": 3,
+        "pool_busy": 3,
+        "pool_available": 2,
+        "utilization_pct": 60.0,
+        "saturated": false,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169922.0671143,
+        "pool_max": 5,
+        "pool_opened": 4,
+        "pool_busy": 4,
+        "pool_available": 1,
+        "utilization_pct": 80.0,
+        "saturated": false,
+        "event": "acquired",
+        "worker": 4
+      },
+      {
+        "timestamp_monotonic": 169922.1169541,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "acquired",
+        "worker": 5
+      },
+      {
+        "timestamp_monotonic": 169922.3246247,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169922.5899215,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169922.8551665,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169923.1187845,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169923.3701667,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169923.6355626,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169923.9003219,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169924.1650424,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169924.4283265,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169924.6795264,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169924.9305281,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169925.180996,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169925.4328076,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169925.6972031,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169925.9482763,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169926.1997947,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169926.4515523,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169926.7028386,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169926.9673496,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169927.2181727,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169927.4826114,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169927.7470552,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169928.0104686,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169928.2609009,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169928.5259973,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169928.77639,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169929.0268195,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169929.2768508,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169929.5418574,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169929.792061,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 5,
+        "pool_available": 0,
+        "utilization_pct": 100.0,
+        "saturated": true,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169929.8263487,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 4,
+        "pool_available": 1,
+        "utilization_pct": 80.0,
+        "saturated": false,
+        "event": "released",
+        "worker": 1
+      },
+      {
+        "timestamp_monotonic": 169929.9664654,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 3,
+        "pool_available": 2,
+        "utilization_pct": 60.0,
+        "saturated": false,
+        "event": "released",
+        "worker": 2
+      },
+      {
+        "timestamp_monotonic": 169930.0286982,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 2,
+        "pool_available": 3,
+        "utilization_pct": 40.0,
+        "saturated": false,
+        "event": "released",
+        "worker": 3
+      },
+      {
+        "timestamp_monotonic": 169930.0424579,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 2,
+        "pool_available": 3,
+        "utilization_pct": 40.0,
+        "saturated": false,
+        "event": "periodic",
+        "worker": null
+      },
+      {
+        "timestamp_monotonic": 169930.0760872,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 1,
+        "pool_available": 4,
+        "utilization_pct": 20.0,
+        "saturated": false,
+        "event": "released",
+        "worker": 4
+      },
+      {
+        "timestamp_monotonic": 169930.1223362,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 0,
+        "pool_available": 5,
+        "utilization_pct": 0.0,
+        "saturated": false,
+        "event": "released",
+        "worker": 5
+      },
+      {
+        "timestamp_monotonic": 169930.1230868,
+        "pool_max": 5,
+        "pool_opened": 5,
+        "pool_busy": 0,
+        "pool_available": 5,
+        "utilization_pct": 0.0,
+        "saturated": false,
+        "event": "final",
+        "worker": null
+      }
+    ],
+    "monitoring_events": {
+      "initial": 1,
+      "periodic": 32,
+      "acquired": 5,
+      "released": 5,
+      "final": 1
+    },
+    "experiment_id": "bb3e42897f6b41e99eaaa50d31b88a87",
+    "timestamp_utc": "2026-12-09T18:07:01.750992+00:00",
+    "schema": "LOGISTIQUE_LOAD_TEST",
+    "pool_max_configured": 5,
+    "hold_seconds_configured": 8,
+    "status": "completed",
+    "result_file": "results\\experiments\\pool_bb3e42897f6b41e99eaaa50d31b88a87.json"
+  },
+  "submitted_probes": 3,
+  "collected_probes": 3,
+  "experiment_id": "bb3e42897f6b41e99eaaa50d31b88a87",
+  "backend_report": "results\\experiments\\pool_bb3e42897f6b41e99eaaa50d31b88a87.json",
+  "counter_after": 3.0,
+  "error_rate": 0.054092190199109005
+}

@@ -6,7 +6,7 @@ import os
 import time
 import oracledb
 from pydantic import BaseModel, Field
-from prometheus_fastapi_instrumentator import Instrumentator
+from backend.observability import configure_observability
 from fastapi import FastAPI, HTTPException, Request
 from backend import database
 
@@ -41,9 +41,11 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
-Instrumentator().instrument(app).expose(
-    app,
-    endpoint="/metrics"
+from backend.pool_metrics import OraclePoolCollector
+
+observability_registry = configure_observability(app)
+observability_registry.register(
+    OraclePoolCollector(lambda: database.pool)
 )
 # ==========================================
 # 3. MODELES PYDANTIC

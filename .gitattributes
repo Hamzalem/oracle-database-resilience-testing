@@ -66,3 +66,9 @@
 /scripts/ccc_pool_runner.py -text !eol
 /scripts/ccc_scientific_visualizations.py -text !eol
 /scripts/ccc_timeout_complementary.py -text !eol
+
+# CCC observability evidence - Phase 59
+/results/observability/http_counter_3050328370084682b6162317d1314ff1.json -text !eol
+/results/observability/pool_metrics_30e8bbe4103d44c79924da6cdc91be43.json -text !eol
+/results/experiments/pool_bb3e42897f6b41e99eaaa50d31b88a87.json -text !eol
+/results/experiments/pool_3a98a1a97252435c83726e3297e5fcd1.json -text !eol
