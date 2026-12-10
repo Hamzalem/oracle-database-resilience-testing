@@ -1,4 +1,4 @@
-﻿name: oracle-resilience
+name: oracle-resilience
 
 services:
 
@@ -18,6 +18,11 @@ services:
   toxiproxy:
     image: ghcr.io/shopify/toxiproxy:2.12.0
     container_name: toxiproxy-lab
+    command:
+      - "-host=0.0.0.0"
+      - "-config=/etc/toxiproxy/proxies.json"
+    volumes:
+      - ./monitoring/toxiproxy/proxies.json:/etc/toxiproxy/proxies.json:ro
     ports:
       - "127.0.0.1:8474:8474"
       - "127.0.0.1:21521:21521"

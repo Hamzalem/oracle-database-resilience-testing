@@ -1,0 +1,49 @@
+{
+  "status": "restored_pending_closure",
+  "launch": {
+    "experiment_id": "17469be40e3b4a7aabd6b853c4c69d2b",
+    "timestamp_utc": "2026-12-09T19:45:25.336842+00:00",
+    "scenario": "network_latency",
+    "latency_ms": 150,
+    "maximum_duration_s": 30,
+    "schema": "LOGISTIQUE_LOAD_TEST",
+    "status": "started",
+    "watchdog_log": "results\\watchdog\\17469be40e3b4a7aabd6b853c4c69d2b.log"
+  },
+  "active_proxy": {
+    "name": "oracle-proxy",
+    "listen": "[::]:21521",
+    "upstream": "oracle-lab:1521",
+    "enabled": true,
+    "Logger": {},
+    "toxics": [
+      {
+        "attributes": {
+          "latency": 150,
+          "jitter": 0
+        },
+        "name": "ccc_network_latency_150ms",
+        "type": "latency",
+        "stream": "downstream",
+        "toxicity": 1
+      }
+    ]
+  },
+  "emergency_response": {
+    "status": "restored",
+    "proxy": "oracle-proxy",
+    "proxy_enabled": true,
+    "active_faults": 0,
+    "oracle_health": "not_checked"
+  },
+  "restored_proxy": {
+    "name": "oracle-proxy",
+    "listen": "[::]:21521",
+    "upstream": "oracle-lab:1521",
+    "enabled": true,
+    "Logger": {},
+    "toxics": []
+  },
+  "emergency_duration_s": 0.9068635999865364,
+  "total_duration_s": 3.4902212000160944
+}

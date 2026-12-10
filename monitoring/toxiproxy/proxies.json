@@ -1,0 +1,8 @@
+[
+  {
+    "name": "oracle-proxy",
+    "listen": "[::]:21521",
+    "upstream": "oracle-lab:1521",
+    "enabled": true
+  }
+]
