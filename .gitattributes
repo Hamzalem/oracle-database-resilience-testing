@@ -75,3 +75,12 @@
 
 # CCC safety evidence - Phase 60
 /results/safety/network_emergency_efbb21d66b30467da256aee6d74dea2a.json -text !eol
+
+# Phase 61 evidence
+/results/resilience/read_retry_c5139e4f9bd54ffd9d96af3b48d9d937.json -text !eol
+/results/resilience/read_retry_validation_9b0041dd71934cc694f656fd8cfcd661.json -text !eol
+/results/resilience/write_resilience_validation.json -text !eol
+/results/resilience/write_test_fixture.json -text !eol
+/results/experiments/disconnection_9b0041dd71934cc694f656fd8cfcd661.json -text !eol
+/results/watchdog/9b0041dd71934cc694f656fd8cfcd661.log -text !eol
+/results/watchdog/network_disconnection_9b0041dd71934cc694f656fd8cfcd661.closed.json -text !eol

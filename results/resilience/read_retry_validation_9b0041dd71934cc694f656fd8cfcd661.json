@@ -1,0 +1,24 @@
+{
+  "experiment_id": "9b0041dd71934cc694f656fd8cfcd661",
+  "recorded_at_utc": "2026-12-10T18:13:57.403997+00:00",
+  "scenario": "network_disconnection",
+  "validation_type": "application_read_retry",
+  "status": "passed",
+  "observations_source": "recorded terminal outputs",
+  "http_during_failure": 503,
+  "retry_counter_before": 0,
+  "retry_counter_after": 1,
+  "retry_count": 1,
+  "response_duration_ms": 237,
+  "http_after_recovery": 200,
+  "proxy_restored": true,
+  "oracle_healthy": true,
+  "manifest_archived": true,
+  "error_codes_final_run": null,
+  "scientific_campaign": false,
+  "evidence": {
+    "results/experiments/disconnection_9b0041dd71934cc694f656fd8cfcd661.json": "2ae2a6e92c9a11b30d1467c10b0a80556232554a8bf70ef4192ddc2dea1cdd8f",
+    "results/watchdog/9b0041dd71934cc694f656fd8cfcd661.log": "479171427ad0741d2bde5d5b7a94e069e2bf1f7ffe4a1129ef564b705b5ca284",
+    "results/watchdog/network_disconnection_9b0041dd71934cc694f656fd8cfcd661.closed.json": "b638e7d6a23355c8028fc44cd74e16f014c32aea5eca194f6d15198e23d0f5f3"
+  }
+}

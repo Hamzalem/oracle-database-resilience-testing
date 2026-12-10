@@ -78,34 +78,20 @@ def accueil():
 # 5. CONSULTER LES PRODUITS
 # ==========================================
 
+from backend.resilience import retry_read, error_code
+from prometheus_client import Counter
+
+read_retries = Counter(
+    "ccc_oracle_read_retries_total",
+    "Number of application read retry attempts",
+    registry=observability_registry
+)
+
+
 @app.get("/inventory")
 def afficher_produits():
     try:
-        with database.pool.acquire() as connection:
-            connection.call_timeout = 5000
-
-            with connection.cursor() as cursor:
-                cursor.execute("""
-                    SELECT inventory_id,
-                           product_name,
-                           quantity,
-                           unit_price
-                    FROM INVENTORY
-                    ORDER BY inventory_id
-                """)
-
-                produits = []
-
-                for ligne in cursor:
-                    produits.append({
-                        "inventory_id": ligne[0],
-                        "product_name": ligne[1],
-                        "quantity": ligne[2],
-                        "unit_price": float(ligne[3])
-                    })
-
-                return produits
-
+        return retry_read(lire_produits_oracle, on_retry=read_retries.inc)
     except oracledb.Error:
         raise HTTPException(
             status_code=503,
@@ -113,9 +99,50 @@ def afficher_produits():
         )
 
 
+def lire_produits_oracle():
+    with database.pool.acquire() as connection:
+        connection.call_timeout = 5000
+
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT inventory_id,
+                       product_name,
+                       quantity,
+                       unit_price
+                FROM INVENTORY
+                ORDER BY inventory_id
+            """)
+
+            produits = []
+
+            for ligne in cursor:
+                produits.append({
+                    "inventory_id": ligne[0],
+                    "product_name": ligne[1],
+                    "quantity": ligne[2],
+                    "unit_price": float(ligne[3])
+                })
+
+            return produits
+
+
 # ==========================================
 # 6. CREER UNE COMMANDE
 # ==========================================
+
+
+def rollback_write(connection):
+    try:
+        connection.rollback()
+    except oracledb.Error as error:
+        print(
+            f"[WRITE ROLLBACK] Error={error_code(error)}",
+            flush=True
+        )
+        raise HTTPException(
+            status_code=503,
+            detail="Etat de la transaction non confirme"
+        ) from error
 
 
 @app.post("/orders", status_code=201)
@@ -173,7 +200,7 @@ def creer_commande(commande: Commande):
                 }
 
             except oracledb.IntegrityError as erreur:
-                connection.rollback()
+                rollback_write(connection)
 
                 # ORA-00001 : Contrainte UNIQUE violee
                 if erreur.args[0].code != 1:
@@ -219,7 +246,7 @@ def creer_commande(commande: Commande):
                     }
                 )
             except Exception:
-                connection.rollback()
+                rollback_write(connection)
                 raise
     except oracledb.Error:
         raise HTTPException(
@@ -231,6 +258,30 @@ def creer_commande(commande: Commande):
 # 7. CREER UNE EXPEDITION
 # ==========================================
 
+def lire_expedition_existante(cursor, order_id):
+    cursor.execute("""
+        SELECT shipment_id, tracking_number, shipment_status
+        FROM SHIPMENTS
+        WHERE order_id = :id
+    """, {"id": order_id})
+
+    row = cursor.fetchone()
+
+    if row is None:
+        return None
+
+    return JSONResponse(
+        status_code=200,
+        content={
+            "message": "Expedition deja enregistree",
+            "shipment_id": int(row[0]),
+            "order_id": order_id,
+            "tracking_number": row[1],
+            "status": row[2]
+        }
+    )
+
+
 @app.post("/shipments", status_code=201)
 def creer_expedition(expedition: Expedition):
     try:
@@ -239,6 +290,13 @@ def creer_expedition(expedition: Expedition):
 
             try:
                 with connection.cursor() as cursor:
+
+                    existante = lire_expedition_existante(
+                        cursor, expedition.order_id
+                    )
+
+                    if existante is not None:
+                        return existante
 
                     # Verifier la commande
                     cursor.execute("""
@@ -304,8 +362,24 @@ def creer_expedition(expedition: Expedition):
                     "tracking_number": tracking,
                     "status": "PREPARING"
                 }
+            except oracledb.IntegrityError as erreur:
+                rollback_write(connection)
+
+                if erreur.args[0].code != 1:
+                    raise
+
+                with connection.cursor() as cursor:
+                    existante = lire_expedition_existante(
+                        cursor, expedition.order_id
+                    )
+
+                if existante is not None:
+                    return existante
+
+                raise
+
             except Exception:
-                connection.rollback()
+                rollback_write(connection)
                 raise
 
     except oracledb.IntegrityError:

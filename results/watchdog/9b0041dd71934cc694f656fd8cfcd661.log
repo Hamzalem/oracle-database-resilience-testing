@@ -1,0 +1,5 @@
+DISCONNECT_WATCHDOG_READY
+DISCONNECT_WATCHDOG : coupure detectee.
+DISCONNECT_WATCHDOG : delai maximal atteint.
+WATCHDOG : restauration confirmee.
+Resultat : restored

@@ -1,0 +1,7 @@
+{
+  "experiment_id": "9b0041dd71934cc694f656fd8cfcd661",
+  "scenario": "network_disconnection",
+  "toxic_name": null,
+  "injection_intent": true,
+  "armed_epoch": 1796925542.2803888
+}

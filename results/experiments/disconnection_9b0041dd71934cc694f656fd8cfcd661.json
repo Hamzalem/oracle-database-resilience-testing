@@ -1,0 +1,9 @@
+{
+  "experiment_id": "9b0041dd71934cc694f656fd8cfcd661",
+  "timestamp_utc": "2026-12-10T17:59:02.387923+00:00",
+  "scenario": "network_disconnection",
+  "maximum_duration_s": 15,
+  "schema": "LOGISTIQUE_LOAD_TEST",
+  "status": "started",
+  "watchdog_log": "results\\watchdog\\9b0041dd71934cc694f656fd8cfcd661.log"
+}

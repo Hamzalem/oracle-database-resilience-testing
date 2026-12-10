@@ -1,0 +1,17 @@
+{
+  "status": "observed",
+  "counter_before": 0.0,
+  "launch": {
+    "experiment_id": "f3fd97c082854e51b9709cabb989a1af",
+    "timestamp_utc": "2026-12-10T17:19:49.478922+00:00",
+    "scenario": "network_disconnection",
+    "maximum_duration_s": 15,
+    "schema": "LOGISTIQUE_LOAD_TEST",
+    "status": "started",
+    "watchdog_log": "results\\watchdog\\f3fd97c082854e51b9709cabb989a1af.log"
+  },
+  "http_status": 503,
+  "duration_s": 0.025105099979555234,
+  "counter_after": 0.0,
+  "retry_count": 0.0
+}

@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-12-10T19:15:44.832597+00:00",
+  "validation_type": "write_resilience",
+  "status": "passed",
+  "schema": "LOGISTIQUE_LOAD_TEST",
+  "observations_source": "recorded terminal outputs",
+  "fixture": {
+    "tag": "CCC_WRITE_748cb6bc19be4311a6860d83928a99c4",
+    "warehouse_id": 21,
+    "inventory_id": 2221,
+    "initial_stock": 100
+  },
+  "orders": {
+    "creation_http": 201,
+    "duplicate_http": 200,
+    "conflict_http": 409,
+    "insufficient_stock_http": 409,
+    "concurrent_statuses": [
+      200,
+      200,
+      201
+    ],
+    "persisted_orders": 2,
+    "invalid_orders_persisted": 0,
+    "initial_stock": 100,
+    "ordered_quantity": 15,
+    "remaining_stock": 85,
+    "stock_consistency": true
+  },
+  "shipments": {
+    "creation_http": 201,
+    "duplicate_http": 200,
+    "concurrent_statuses": [
+      200,
+      200,
+      201
+    ],
+    "persisted_shipments": 2,
+    "created_events": 2,
+    "duplicate_shipments": 0,
+    "duplicate_events": 0
+  },
+  "rollback_failure_simulation": "passed",
+  "ambiguous_commit_simulation": "passed",
+  "real_network_failure_during_write": "not_tested",
+  "scientific_campaign": false,
+  "fixture_cleanup": "verified",
+  "remaining_test_rows": 0
+}
