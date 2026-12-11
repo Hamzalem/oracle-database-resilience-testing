@@ -94,3 +94,10 @@
 /tests/test_read_retry.py -text !eol
 /tests/test_write_resilience.py -text !eol
 /results/resilience/automated_tests_validation.json -text !eol
+
+# Phase 63 evidence
+/docker-compose.yml -text !eol
+/.env.example -text !eol
+/sql/creer_utilisateur_load_test.sql -text !eol
+/sql/initialiser_schema_load_test.sql -text !eol
+/results/deployment/deployment_validation.json -text !eol

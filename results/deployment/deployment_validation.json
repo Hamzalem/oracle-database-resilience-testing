@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-11T17:12:05.662872+00:00",
+  "docker_version": "29.1.5",
+  "compose_version": "5.0.1",
+  "compose_configuration": "passed",
+  "image_digest_pinning": "passed",
+  "bind_mounts": "passed",
+  "prometheus_configuration": "passed",
+  "prometheus_targets": "up",
+  "grafana_health": "healthy",
+  "fresh_deployment": "not_executed",
+  "observations_source": "recorded terminal outputs",
+  "available_ram_gib": 1.367,
+  "docker_memory_gib": 3.736,
+  "free_system_disk_gb": 6.79,
+  "file_hashes": {
+    "docker-compose.yml": "9e6f3230f9cff1012884e3a7012db2ac9c6fc1b4e3ee7f11e2b81fa9569f0b9f",
+    ".env.example": "177e9f653eecc6fc903aa7b6ade764c20319a5d605fc5c728e6fed391935ae85",
+    "sql/creer_utilisateur_load_test.sql": "d178bb6487f7495f68fd245f15db6de9845774a45f22add8fb95c2dc1531c202",
+    "sql/initialiser_schema_load_test.sql": "efa2fdfcfa04a2fbf489fd4e3ee64a3f86c60d8ba40ce9c7c55917fa60d4d26b"
+  }
+}
