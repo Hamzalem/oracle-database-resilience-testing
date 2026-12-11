@@ -84,3 +84,13 @@
 /results/experiments/disconnection_9b0041dd71934cc694f656fd8cfcd661.json -text !eol
 /results/watchdog/9b0041dd71934cc694f656fd8cfcd661.log -text !eol
 /results/watchdog/network_disconnection_9b0041dd71934cc694f656fd8cfcd661.closed.json -text !eol
+
+# Phase 62 evidence
+/tests/__init__.py -text !eol
+/tests/test_experiment_guard.py -text !eol
+/tests/test_http_metrics.py -text !eol
+/tests/test_network_safety.py -text !eol
+/tests/test_pool_metrics.py -text !eol
+/tests/test_read_retry.py -text !eol
+/tests/test_write_resilience.py -text !eol
+/results/resilience/automated_tests_validation.json -text !eol
