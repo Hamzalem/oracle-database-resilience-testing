@@ -73,7 +73,7 @@ The current laboratory uses:
 - Prometheus
 - Grafana 13.3.1
 
-The Oracle container uses the image `gvenzl/oracle-free:23-slim`. Image versions should be pinned more precisely before the final release.
+The Oracle container uses the image `gvenzl/oracle-free:23-slim`. All four Docker images are now pinned by SHA-256 digest.
 
 ### Local Service Ports
 
@@ -126,7 +126,7 @@ Docker Compose also requires the `ORACLE_PASSWORD` and `GRAFANA_ADMIN_PASSWORD` 
 
 **Never commit actual passwords or the `.env` file to Git.**
 
-A sanitized `.env.example` and a complete fresh-install procedure must be finalized before publication.
+A sanitized `.env.example` and installation instructions are available in `docs/FRESH_DEPLOYMENT.md`.
 
 ### 6.4 Docker Infrastructure
 
@@ -188,7 +188,7 @@ The schema and seed scripts are available as:
 - `sql/seed.sql`
 - `sql/migrations/001_add_orders_request_id.sql`
 
-Administrative setup, user creation, and migration procedures must be documented and validated for a fresh installation.
+Dedicated laboratory initialization scripts are available. Fresh installation remains unverified.
 
 ## 8. Resilience Testing Scenarios
 
@@ -366,7 +366,7 @@ It performs the following checks:
 
 The first GitHub Actions execution completed successfully.
 
-**Limitation:** The current CI workflow performs static validation only.
+The CI workflow includes static validation and automated unit tests. Remote execution of the new tests remains to be confirmed.
 It does not start Oracle Database or run integration tests against
 a live database.
 
@@ -450,3 +450,60 @@ Detailed documentation: [Oracle Shutdown](docs/oracle_shutdown.md).
 - Recovery depends on Windows and Docker Desktop.
 - Complete host failure recovery was not tested.
 - No production availability guarantees.
+
+
+## 22. Final Experimental Results
+
+| Indicator | Result |
+|---|---:|
+| Validated failure scenarios | 5 |
+| Scientific experiment runs | 15 |
+| Recorded HTTP requests | 1879 |
+| Successful HTTP responses | 1781 |
+| HTTP 503 responses | 98 |
+| Successful recovery requests | 875/875 |
+| Automated tests passed locally | 36/36 |
+
+The scientific campaigns remain separate from subsequent
+application resilience validation.
+
+See [Scientific Analysis](docs/SCIENTIFIC_ANALYSIS.md).
+
+## 23. Application Resilience
+
+- Bounded read retries: two attempts and 200 ms backoff.
+- Prometheus retry counter.
+- Order and shipment idempotency.
+- Transaction integrity and protected rollback.
+- Concurrent request validation.
+- No automatic write retries.
+- All dedicated write-test data removed.
+
+See [Application Resilience](docs/APPLICATION_RESILIENCE.md).
+
+## 24. Monitoring and Automated Testing
+
+- HTTP request counters and latency metrics.
+- Oracle connection pool utilization and saturation.
+- Grafana dashboard V3.
+- 36 automated regression tests.
+
+See:
+
+- [Observability](docs/OBSERVABILITY.md)
+- [Automated Tests](docs/AUTOMATED_TESTS.md)
+- [Safety Validation](docs/SAFETY_VALIDATION.md)
+
+## 25. Deployment and Final Limitations
+
+Docker image digests and configuration were validated.
+A fresh deployment was documented but not executed
+because of hardware resource limitations.
+
+Real connection failures during COMMIT remain untested
+in the final application version.
+
+Full code coverage and production high availability
+have not been established.
+
+See [Fresh Deployment](docs/FRESH_DEPLOYMENT.md).
