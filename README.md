@@ -507,3 +507,21 @@ Full code coverage and production high availability
 have not been established.
 
 See [Fresh Deployment](docs/FRESH_DEPLOYMENT.md).
+---
+
+## 26. Academic Deliverables
+
+The following academic documents provide a comprehensive overview
+of the Chaos Control Center project, including its architecture,
+implementation, controlled failure scenarios, safety mechanisms,
+experimental methodology, and scientific results.
+
+| Document | Format | Access |
+|---|---|---|
+| Final Technical Report | PDF | [View Report](docs/Oracle_Resilience_Report.pdf) |
+| Project Presentation | PDF | [View Presentation](docs/Oracle_Resilience_presentation.pdf) |
+| Editable Presentation | PPTX | [Download PowerPoint](docs/Oracle_Resilience_presentation.pptx) |
+
+These deliverables complement the source code, technical documentation,
+and experimental evidence available in this repository.
+
